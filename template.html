@@ -146,7 +146,7 @@ function applyFilters(skip){
     if(state.q&&!r.title.toLowerCase().includes(state.q.toLowerCase()))return false;
     if(state.quick==="open"&&!r.reviewOpen)return false;
     if(state.quick==="untagged"&&!r.untagged)return false;
-    if(state.quick==="recent"&&daysAgo(r.date)>DATA.recentDays)return false;
+    if(state.quick==="recent"&&(r.date>DATA.asOf||daysAgo(r.date)>DATA.recentDays))return false;
     return true});
 }
 function buildFilters(){
@@ -171,9 +171,9 @@ function counts(rows,k){const m=new Map();for(const r of rows)for(const v of val
 // ---- KPI cards
 function renderCards(rows){
   const mgrs=new Map();
-  for(const r of rows)for(const m of r.managers){const x=mgrs.get(m);if(!x||r.date>x)mgrs.set(m,r.date)}
+  for(const r of rows)if(r.date<=DATA.asOf)for(const m of r.managers){const x=mgrs.get(m);if(!x||r.date>x)mgrs.set(m,r.date)}
   const stale=[...mgrs.values()].filter(d=>daysAgo(d)>DATA.staleDays).length;
-  const recent=rows.filter(r=>daysAgo(r.date)<=DATA.recentDays).length;
+  const recent=rows.filter(r=>r.date<=DATA.asOf&&daysAgo(r.date)<=DATA.recentDays).length;
   const open=rows.filter(r=>r.reviewOpen).length, untagged=rows.filter(r=>r.untagged).length;
   const card=(cls,lbl,val,sub,quick)=>h("button",{class:"card",type:"button","aria-pressed":quick?String(state.quick===quick):false,style:"--c:var(--"+cls+")",
     onclick:quick?()=>{state.quick=state.quick===quick?null:quick;state.page=0;render()}:null},
@@ -225,15 +225,15 @@ let covSort=["days",-1];
 function renderCoverage(rows){
   const m=new Map();
   for(const r of rows)for(const n of r.managers){const x=m.get(n)||{name:n,count:0,last:"",recent:0};
-    x.count++;if(r.date>x.last)x.last=r.date;if(daysAgo(r.date)<=DATA.recentDays)x.recent++;m.set(n,x)}
-  const list=[...m.values()].map(x=>({...x,days:daysAgo(x.last)}));
+    x.count++;if(r.date<=DATA.asOf){if(r.date>x.last)x.last=r.date;if(daysAgo(r.date)<=DATA.recentDays)x.recent++}m.set(n,x)}
+  const list=[...m.values()].map(x=>({...x,days:x.last?daysAgo(x.last):9999}));
   list.sort((a,b)=>{const[k,d]=covSort;const av=a[k],bv=b[k];return(typeof av==="string"?av.localeCompare(bv):av-bv)*d});
   const status=d=>d>DATA.staleDays?["bad","Stale"]:d>DATA.coolingDays?["warn","Cooling"]:["ok","Active"];
   $("covnote").textContent=`Cooling >${DATA.coolingDays}d · Stale >${DATA.staleDays}d since last note`;
   const maxc=Math.max(1,...list.map(x=>x.count));
   $("coverage").replaceChildren(mkTable([
     {k:"name",l:"Manager",f:x=>h("a",{href:"#",onclick:e=>{e.preventDefault();state.sel.managers=x.name;state.page=0;render()}},x.name)},
-    {k:"days",l:"Last note",f:x=>x.last+" ("+x.days+"d)"},
+    {k:"days",l:"Last note",f:x=>x.last?x.last+" ("+x.days+"d)":"Upcoming only"},
     {k:"count",l:"Notes",num:true,f:x=>h("span",null,h("span",{class:"bar",style:`width:${Math.max(4,x.count/maxc*60)}px;margin-right:6px`}),x.count)},
     {k:"days",l:"Status",f:x=>{const[c,t]=status(x.days);return h("span",{class:"pill "+c},t)}}],
     list,covSort,k=>{covSort=[k,covSort[0]===k?-covSort[1]:(k==="name"?1:-1)];renderCoverage(rows)},"No managers in view."));
