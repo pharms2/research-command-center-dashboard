@@ -2,9 +2,9 @@
   "_readme": "Settings for the Research Command Center. Pulled from Bipsync with the Asset Owner MCP (searchResearch), rendered into one self-contained HTML file by build_dashboard.py.",
   "note_url": "https://assetowner.bipsync.com/#home/{id}",
   "search": {
-    "_comment": "Filters sent to searchResearch. Sort by updatedAt descending and page (pageSize 50) until hasNextPage is false or max_pages is hit. No note body is requested.",
+    "_comment": "Filters sent to searchResearch. Sort by updatedAt descending and page (pageSize 25-50) until hasNextPage is false or max_pages is hit. No note body is requested.",
     "type": "NOTE",
-    "since_days": 365,
+    "since_days": 90,
     "selected_fields": [
       "noteAssetClasses",
       "noteEffectiveDate",
@@ -63,6 +63,7 @@
   },
   "build": {
     "template": "template.html",
+    "window_days": 90,
     "output": "output/research-command-center.html"
   }
 }

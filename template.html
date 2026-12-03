@@ -53,7 +53,7 @@
 #rc .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:8px}
 #rc .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 #rc table{width:100%;border-collapse:collapse;font-size:13px}
-#rc th{text-align:left;padding:8px 10px;font-size:12px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel)}
+#rc th{text-align:left;padding:8px 10px;font-size:12px;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel);position:sticky;top:0;z-index:2;box-shadow:0 1px 0 var(--line)}
 #rc th button{background:none;border:0;padding:0;font-weight:700;color:var(--ink2)}
 #rc td{padding:7px 10px;border-bottom:1px solid var(--grid);vertical-align:top}
 #rc td.num,#rc th.num{text-align:right;font-variant-numeric:tabular-nums}
@@ -112,7 +112,7 @@
   <div class="panel">
     <div class="panel-h"><h2>Notes <span id="count" style="font-weight:400;color:var(--ink2)"></span></h2>
       <button class="btn" id="csv" type="button">Export CSV</button></div>
-    <div class="scroll" style="max-height:none" id="table"></div>
+    <div class="scroll" style="max-height:70vh" id="table"></div>
     <div class="pager"><button class="btn" id="prev" type="button">Prev</button><span id="pg"></span><button class="btn" id="next" type="button">Next</button></div>
   </div>
 </main>
@@ -217,7 +217,7 @@ function mkTable(cols,rows,sortKey,onSort,empty){
     onSort&&c.k?h("button",{type:"button",onclick:()=>onSort(c.k)},c.l+(sortKey&&sortKey[0]===c.k?(sortKey[1]>0?" ▲":" ▼"):"")):c.l)))),
     h("tbody",null,rows.map(r=>h("tr",null,cols.map(c=>h("td",{class:c.num?"num":""},c.f(r)))))));
 }
-const tags=a=>a.map(x=>h("span",{class:"tag"},x));
+const tags=(a,urls)=>a.map((x,i)=>h("span",{class:"tag"},urls&&urls[i]?h("a",{href:urls[i],target:"_blank",rel:"noopener"},x):x));
 const noteLink=r=>h("a",{href:r.url,target:"_blank",rel:"noopener"},r.title);
 
 // ---- manager coverage
@@ -265,8 +265,8 @@ function renderTable(rows){
   $("count").textContent="("+fmt(rows.length)+")";
   $("table").replaceChildren(mkTable([
     {k:"title",l:"Title",f:noteLink},{k:"date",l:"Date",f:r=>r.date},{k:"types",l:"Type",f:r=>tags(r.types)},
-    {k:"managers",l:"Managers",f:r=>tags(r.managers)},{k:"funds",l:"Funds",f:r=>tags(r.funds)},
-    {k:"assetClasses",l:"Asset class",f:r=>tags(r.assetClasses)},{k:"author",l:"Author",f:r=>r.author},{k:"review",l:"Review",f:r=>r.review||""}],
+    {k:"managers",l:"Managers",f:r=>tags(r.managers,r.managerUrls)},{k:"funds",l:"Funds",f:r=>tags(r.funds,r.fundUrls)},
+    {k:"assetClasses",l:"Asset class",f:r=>tags(r.assetClasses,r.assetClassUrls)},{k:"author",l:"Author",f:r=>r.author},{k:"review",l:"Review",f:r=>r.review||""}],
     slice,state.sort,c=>{state.sort=[c,state.sort[0]===c?-state.sort[1]:1];render()},"No notes match the current filters."));
   $("pg").textContent=`Page ${state.page+1} of ${pages}`;
   $("prev").disabled=state.page===0;$("next").disabled=state.page>=pages-1;
