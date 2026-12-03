@@ -20,6 +20,8 @@
   --link:var(--system-blue-hover); --focus:var(--system-blue-hover);
   /* chart series: neutrals + brand green only (green/teal/blue scales are for Marketing/HR) */
   --c1:var(--gray-900); --c2:var(--bipsync-green-30d); --c3:var(--gray-500); --c4:var(--bipsync-green-60l); --c5:var(--gray-300); --c6:var(--gray-700); --c7:var(--gray-400);
+  /* activity-chart series: one distinct hue per note type, ordered so neighbouring stacks never look alike */
+  --s1:#232327; --s2:#04A66B; --s3:#1966F6; --s4:#FFC248; --s5:#E96B69; --s6:#B230E5; --s7:#9A9AA1;
   --ok:var(--success-green); --warn:var(--warning-amber); --bad:var(--error-red);
 }
 #rc *{box-sizing:border-box}
@@ -153,7 +155,7 @@ const DATA=/*__RESEARCH_DATA__*/null;
 const ROWS=DATA.rows, ASOF=new Date(DATA.asOf+"T00:00:00");
 const $=id=>document.getElementById(id);
 const DAY=864e5, PAGE=25;
-const COLORS=["--c1","--c2","--c3","--c4","--c5","--c6","--c7"];
+const COLORS=["--s1","--s2","--s3","--s4","--s5","--s6","--s7"]; // activity-chart series: distinct hues, each also named in the legend and tooltips
 // element builder: text goes in as textContent, never as HTML
 function h(tag,attrs,...kids){const e=document.createElement(tag);
   for(const[k,v]of Object.entries(attrs||{})){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v)}

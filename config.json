@@ -2,9 +2,9 @@
   "_readme": "Settings for the Research Command Center. Pulled from Bipsync with the Asset Owner MCP (searchResearch), rendered into one self-contained HTML file by build_dashboard.py.",
   "note_url": "https://assetowner.bipsync.com/#home/{id}",
   "search": {
-    "_comment": "Filters sent to searchResearch. Sort by updatedAt descending and page (pageSize 25-50) until hasNextPage is false or max_pages is hit. No note body is requested.",
+    "_comment": "Filters sent to searchResearch: type NOTE and createdAt.greaterThan = today minus since_days (365 = one year back to today), sorted by createdAt descending. Page with pageSize 25 (50 can fail with Bad Gateway on large pages), passing endCursor as cursor, until hasNextPage is false or max_pages is hit. No note body is requested.",
     "type": "NOTE",
-    "since_days": 90,
+    "since_days": 365,
     "selected_fields": [
       "noteAssetClasses",
       "noteEffectiveDate",
@@ -15,10 +15,10 @@
       "noteSubType",
       "noteTopics"
     ],
-    "sort_by": "UPDATED_AT",
+    "sort_by": "CREATED_AT",
     "sort_direction": "Descending",
-    "page_size": 50,
-    "max_pages": 40
+    "page_size": 25,
+    "max_pages": 120
   },
   "coverage": {
     "_comment": "A manager is Stale when its most recent note is older than stale_days, Cooling when older than cooling_days.",
@@ -63,7 +63,7 @@
   },
   "build": {
     "template": "template.html",
-    "window_days": 90,
+    "window_days": 365,
     "output": "output/research-command-center.html"
   }
 }

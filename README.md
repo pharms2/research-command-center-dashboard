@@ -16,12 +16,20 @@ Research Command Center for Bipsync Asset Owner: one static dashboard showing re
 - Filters (Note type, Sub type, Manager, Fund, Asset class, Author, Review, dates, title search) narrow each other.
 
 ## Refresh
-Pull notes with the Asset Owner MCP `searchResearch` using the `search` block of `config.json` (sort by updated, `pageSize` 50, follow `endCursor` until `hasNextPage` is false), save each page to `pages/` (git-ignored), then:
+Pull one year of notes, from 365 days ago through today, with the Asset Owner MCP `searchResearch` tool (the `search` block of `config.json` holds the settings):
+
+1. Set `type` to `NOTE`, `createdAt.greaterThan` to today minus 365 days (for example `2025-12-03T00:00:00Z`), `sortBy` to `CREATED_AT` descending, and `selectedFields` to the list in `config.json`. Do not request note content.
+2. Use `pageSize` 25. Pass each response's `endCursor` as `cursor` and repeat until `hasNextPage` is false. A year can take well over 30 pages (bulk imports put many notes on one day); 50 per page can fail with Bad Gateway.
+3. Save each page, unchanged, as `pages/p01.json`, `pages/p02.json`, and so on (git-ignored). Large responses are saved to a file by the tool; copy that file instead of retyping it.
+4. Build and, optionally, publish:
 
 ```bash
 python3 build_dashboard.py "pages/*.json"     # writes output/research-command-center.html
 python3 build_dashboard.py "sample/*.json" -o output/demo.html   # demo
-python3 publish_to_app_engine.py --dry-run     # optional; set publish.enabled and credentials env vars first
+python3 publish_to_app_engine.py --preview-merge   # check only, nothing is posted
+python3 publish_to_app_engine.py                   # publish (publish.enabled, credentials in env vars)
 ```
+
+The build keeps notes whose own date falls within `build.window_days` (365) before today; upcoming (future-dated) notes are kept but not counted as recent or as volume. Pulling by created date can include notes whose effective date is older or newer, so the window is applied again at build time. Change `search.since_days` and `build.window_days` together to use a different window.
 
 Open the HTML from disk. Note content is never requested, only titles, tags, authors and dates. Credentials for publishing come from environment variables, never from files.
