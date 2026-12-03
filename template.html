@@ -68,6 +68,8 @@
 @media (max-width:1100px){#rc .grid3{grid-template-columns:1fr}}
 #rc .kv{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 8px;color:var(--ink2);font-size:12px}
 #rc .kv b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+#rc .fbtn{background:none;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;font-size:11px;color:var(--ink2);line-height:1.6}
+#rc .fbtn:hover{color:var(--ink);border-color:var(--ink2)}
 #rc .bar{display:inline-block;height:8px;border-radius:4px;background:var(--c1);vertical-align:middle}
 </style>
 </head>
@@ -266,9 +268,10 @@ function renderVolume(rows){
 function renderThemes(rows){
   const tagged=rows.filter(r=>r.topics.length).length;
   const c=counts(rows.filter(r=>r.topics.length),"topics").slice(0,12),max=Math.max(1,...c.map(x=>x[1]));
+  const url={};for(const r of rows)r.topics.forEach((t,i)=>{if(!url[t])url[t]=r.topicUrls[i]||""});
   $("themenote").textContent=`${fmt(tagged)} of ${fmt(rows.length)} notes have a theme`;
   $("bytheme").replaceChildren(c.length?h("table",null,h("tbody",null,c.map(([n,v])=>h("tr",null,
-    h("td",null,h("a",{href:"#",onclick:e=>{e.preventDefault();state.sel.topics=n;state.page=0;render()}},n)),
+    h("td",null,recLink(n,url[n]),filterBtn("topics",n)),
     h("td",{style:"width:45%"},h("span",{class:"bar",style:`width:${v/max*100}%`})),h("td",{class:"num"},fmt(v)))))):
     h("div",{class:"empty"},"No themes tagged on the notes in view. Add Topics to notes in Bipsync and they will appear here."));
 }
@@ -281,13 +284,16 @@ function mkTable(cols,rows,sortKey,onSort,empty){
     h("tbody",null,rows.map(r=>h("tr",null,cols.map(c=>h("td",{class:c.num?"num":""},c.f(r)))))));
 }
 const tags=(a,urls)=>a.map((x,i)=>h("span",{class:"tag"},urls&&urls[i]?h("a",{href:urls[i],target:"_blank",rel:"noopener"},x):x));
+const recLink=(name,url)=>url?h("a",{href:url,target:"_blank",rel:"noopener"},name):name;
+const filterBtn=(k,name)=>h("button",{type:"button",class:"fbtn",title:"Filter this page to "+name,"aria-label":"Filter this page to "+name,onclick:()=>{state.sel[k]=name;state.page=0;render()}},"Filter");
 const noteLink=r=>h("a",{href:r.url,target:"_blank",rel:"noopener"},r.title);
 
 // ---- manager coverage
 let covSort=["days",-1];
 function renderCoverage(rows){
   const m=new Map();
-  for(const r of rows)for(const n of r.managers){const x=m.get(n)||{name:n,count:0,last:"",recent:0};
+  for(const r of rows)for(const n of r.managers){const x=m.get(n)||{name:n,url:"",count:0,last:"",recent:0};
+    if(!x.url)x.url=r.managerUrls[r.managers.indexOf(n)]||"";
     x.count++;if(r.date<=DATA.asOf){if(r.date>x.last)x.last=r.date;if(daysAgo(r.date)<=DATA.recentDays)x.recent++}m.set(n,x)}
   const list=[...m.values()].map(x=>({...x,days:x.last?daysAgo(x.last):9999}));
   list.sort((a,b)=>{const[k,d]=covSort;const av=a[k],bv=b[k];return(typeof av==="string"?av.localeCompare(bv):av-bv)*d});
@@ -295,7 +301,7 @@ function renderCoverage(rows){
   $("covnote").textContent=`Cooling >${DATA.coolingDays}d · Stale >${DATA.staleDays}d since last note`;
   const maxc=Math.max(1,...list.map(x=>x.count));
   $("coverage").replaceChildren(mkTable([
-    {k:"name",l:"Manager",f:x=>h("a",{href:"#",onclick:e=>{e.preventDefault();state.sel.managers=x.name;state.page=0;render()}},x.name)},
+    {k:"name",l:"Manager",f:x=>h("span",null,recLink(x.name,x.url),filterBtn("managers",x.name))},
     {k:"days",l:"Last note",f:x=>x.last?x.last+" ("+x.days+"d)":"Upcoming only"},
     {k:"count",l:"Notes",num:true,f:x=>h("span",null,h("span",{class:"bar",style:`width:${Math.max(4,x.count/maxc*60)}px;margin-right:6px`}),x.count)},
     {k:"days",l:"Status",f:x=>{const[c,t]=status(x.days);return h("span",{class:"pill "+c},t)}}],

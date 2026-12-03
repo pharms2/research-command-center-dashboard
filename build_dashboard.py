@@ -77,6 +77,7 @@ def normalize(items: list[dict], cfg: dict) -> tuple[list[dict], dict]:
             "assetClasses": [a["name"] for a in refs(it.get("noteAssetClasses"))],
             "assetClassUrls": [a["url"] for a in refs(it.get("noteAssetClasses"))],
             "topics": [t["name"] for t in refs(it.get("noteTopics"))],
+            "topicUrls": [t["url"] for t in refs(it.get("noteTopics"))],
             "review": review,
             "reviewOpen": review in open_reviews,
             "untagged": not (it.get("noteManagers") or it.get("noteFunds") or it.get("noteAssetClasses")),
