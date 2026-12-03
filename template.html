@@ -85,6 +85,10 @@
 #rc .namecell .nm{min-width:0}
 #rc .fbtn{flex:none;background:none;border:1px solid var(--gray-300);border-radius:4px;padding:0 8px;margin-left:0;font:500 12px/15px var(--sans);color:var(--gray-700)}
 #rc .fbtn:hover{color:var(--ink);border-color:var(--gray-500);background:var(--gray-50)}
+#rc table.bars{table-layout:fixed;width:100%}
+#rc table.bars td:nth-child(2){width:34%}
+#rc table.bars td:nth-child(3){width:56px}
+#rc .cap{color:var(--ink2);font-size:12px;padding:0 24px 16px}
 #rc .bar{display:inline-block;height:8px;border-radius:4px;background:var(--bipsync-green-30d);vertical-align:middle}
 </style>
 </head>
@@ -137,7 +141,7 @@
   </div>
 
   <div class="grid3">
-    <div class="panel"><div class="panel-h"><h2>Themes</h2><span id="themenote" style="color:var(--ink2);font-size:12px"></span></div><div class="panel-b" id="bytheme"></div></div>
+    <div class="panel"><div class="panel-h"><h2>Themes</h2></div><div class="panel-b" id="bytheme"></div><div id="themenote" class="cap"></div></div>
     <div class="panel"><div class="panel-h"><h2>By asset class</h2></div><div class="panel-b" id="byac"></div></div>
     <div class="panel"><div class="panel-h"><h2>By author</h2></div><div class="panel-b" id="byauthor"></div></div>
   </div>
@@ -284,9 +288,9 @@ function renderThemes(rows){
   const tagged=rows.filter(r=>r.themes.length).length;
   const c=counts(rows.filter(r=>r.themes.length),"themes").slice(0,13),max=Math.max(1,...c.map(x=>x[1]));
   $("themenote").textContent=`Derived from note content · ${fmt(tagged)} of ${fmt(rows.length)} notes matched`;
-  $("bytheme").replaceChildren(c.length?h("table",null,h("tbody",null,c.map(([n,v])=>h("tr",null,
+  $("bytheme").replaceChildren(c.length?h("table",{class:"bars"},h("tbody",null,c.map(([n,v])=>h("tr",null,
     h("td",null,h("span",{class:"namecell"},h("span",{class:"nm"},n),filterBtn("themes",n))),
-    h("td",{style:"width:28%"},h("span",{class:"bar",style:`width:${v/max*100}%`})),h("td",{class:"num"},fmt(v)))))):
+    h("td",null,h("span",{class:"bar",style:`width:${v/max*100}%`})),h("td",{class:"num"},fmt(v)))))):
     h("div",{class:"empty"},"No themes detected. Themes are built from note content; see README (content themes)."));
 }
 
@@ -334,8 +338,8 @@ function renderQueue(rows){
 // ---- breakdown bars
 function renderBars(id,rows,k){
   const c=counts(rows,k).slice(0,10),max=Math.max(1,...c.map(x=>x[1]));
-  $(id).replaceChildren(c.length?h("table",null,h("tbody",null,c.map(([n,v])=>h("tr",null,
-    h("td",null,n),h("td",{style:"width:55%"},h("span",{class:"bar",style:`width:${v/max*100}%`})),h("td",{class:"num"},fmt(v)))))):h("div",{class:"empty"},"No data."));
+  $(id).replaceChildren(c.length?h("table",{class:"bars"},h("tbody",null,c.map(([n,v])=>h("tr",null,
+    h("td",null,n),h("td",null,h("span",{class:"bar",style:`width:${v/max*100}%`})),h("td",{class:"num"},fmt(v)))))):h("div",{class:"empty"},"No data."));
 }
 
 // ---- notes table + CSV
