@@ -253,7 +253,7 @@ function renderChart(rows){
   let keys=[...byB.keys()].sort();if(keys.length>26)keys=keys.slice(-26);
   const host=$("chart"),lg=$("legend");lg.replaceChildren();
   if(!keys.length){host.replaceChildren(h("div",{class:"empty"},"No notes match the current filters."));return}
-  const W=1000,H=260,L=40,B=34,T=10,R=10,bw=(W-L-R)/keys.length;
+  const W=Math.max(480,Math.round(host.clientWidth||1000)),H=280,L=40,B=34,T=10,R=10,bw=(W-L-R)/keys.length;
   const tot=k=>Object.values(byB.get(k)).reduce((a,b)=>a+b,0);
   const max=Math.max(...keys.map(tot));
   const top=Math.max(4,Math.ceil(max/4)*4),y=v=>T+(H-T-B)*(1-v/top);
@@ -288,7 +288,7 @@ function renderVolume(rows){
   const total=vals2.reduce((a,b)=>a+b,0),peak=Math.max(...vals2),pk=keys[vals2.indexOf(peak)];
   $("volkv").replaceChildren(h("span",null,"Total ",h("b",null,fmt(total))),h("span",null,"Peak ",h("b",null,fmt(peak))," in "+pk),
     h("span",null,"Avg per period ",h("b",null,(total/keys.length).toFixed(1))));
-  const W=1000,H=260,L=44,Rm=50,B=34,T=10,n=keys.length,px=i=>L+(n===1?(W-L-Rm)/2:i*(W-L-Rm)/(n-1));
+  const W=Math.max(480,Math.round($("volume").clientWidth||1000)),H=280,L=44,Rm=50,B=34,T=10,n=keys.length,px=i=>L+(n===1?(W-L-Rm)/2:i*(W-L-Rm)/(n-1));
   const top=Math.max(4,Math.ceil(peak/4)*4),ctop=Math.max(4,Math.ceil(total/4)*4);
   const y=v=>T+(H-T-B)*(1-v/top),yc=v=>T+(H-T-B)*(1-v/ctop);
   const NS="http://www.w3.org/2000/svg",s=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;return e};
@@ -425,6 +425,7 @@ $("to").onchange=e=>{state.to=e.target.value;state.page=0;render()};
 $("q").oninput=e=>{state.q=e.target.value;state.page=0;render()};
 $("prev").onclick=()=>{state.page--;render()};$("next").onclick=()=>{state.page++;render()};
 $("reset").onclick=()=>{state.sel={};state.from=state.to=state.q="";state.quick=null;state.page=0;$("from").value=$("to").value=$("q").value="";render()};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(render,150)});
 try{const h0=location.hash.slice(1);if(TABS.some(x=>x[0]===h0))state.tab=h0}catch(e){}
 render();
 })();
