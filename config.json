@@ -32,7 +32,7 @@
   "recent_days": 30,
   "publish": {
     "_comment": "Posts the dashboard to Bipsync App Engine. Merges item_key into section_key and sends everything else back unchanged. Credentials come from environment variables, never from this file.",
-    "enabled": false,
+    "enabled": true,
     "api_base_url": "https://staging-api.bipsync.io",
     "api_base_url_env": "BIPSYNC_API_URL",
     "endpoint": "/v1/page",

@@ -4,7 +4,7 @@ Research Command Center for Bipsync Asset Owner: one static dashboard showing re
 - `config.json`: search filters, coverage thresholds (Cooling / Stale), which review statuses count as open, build and publish settings
 - `build_dashboard.py`: turns saved `searchResearch` pages into one static HTML file (Python standard library only)
 - `template.html`: the dashboard (inline SVG, no network or CDN; edit this, never the output)
-- `publish_to_app_engine.py`: optional publish to Bipsync App Engine (disabled by default: `publish.enabled`)
+- `publish_to_app_engine.py`: optional publish to Bipsync App Engine (`publish.enabled`; credentials come from environment variables)
 - `sample/sample.json`: synthetic demo data (fictional managers) for trying the build offline
 
 ## What it shows
