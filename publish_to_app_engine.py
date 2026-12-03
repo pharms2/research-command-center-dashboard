@@ -243,14 +243,14 @@ def main() -> int:
         return 0
 
     try:
-        map_path = HERE / (args.map or cfg.get("source_html", "output/transaction-overview.html"))
+        map_path = HERE / (args.map or cfg.get("source_html", "output/research-command-center.html"))
         if not map_path.exists():
             raise PublishError(f"No map to publish at {map_path}.")
         html = map_path.read_text(encoding="utf-8")
         data = map_data(html)
         funds = len(data["rows"])
         if funds == 0:
-            raise PublishError("The dashboard has no transactions; not publishing an empty dashboard.")
+            raise PublishError("The dashboard has no notes; not publishing an empty dashboard.")
 
         values = {"generatedAt": data.get("generatedAt", ""), "generatedLabel": data.get("generatedLabel", "")}
         counter = [0]
@@ -263,7 +263,7 @@ def main() -> int:
 
         def describe(payload: dict) -> str:
             kb = len(json.dumps(payload).encode("utf-8")) / 1024
-            return f"{funds} transactions, {kb:.0f} KB payload, map {data.get('generatedAt','')} (sha {digest})"
+            return f"{funds} items, {kb:.0f} KB payload, map {data.get('generatedAt','')} (sha {digest})"
 
         if args.dry_run:
             problems = check_payload(merge_item({}, cfg, item))
