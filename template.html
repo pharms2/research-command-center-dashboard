@@ -69,7 +69,7 @@
 #rc table{width:100%;border-collapse:collapse;font-size:12px;line-height:15px;letter-spacing:.02em}
 #rc th{text-align:left;padding:8px 12px;font:500 12px/15px var(--sans);letter-spacing:.02em;color:var(--gray-700);border-bottom:1px solid var(--gray-300);white-space:nowrap;background:var(--gray-100);position:sticky;top:0;z-index:2;box-shadow:0 1px 0 var(--gray-300)}
 #rc th button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit}
-#rc td{padding:8px 12px;border-bottom:1px solid var(--gray-200);vertical-align:top;font-size:12px;line-height:15px}
+#rc td{padding:8px 12px;border-bottom:1px solid var(--gray-200);vertical-align:top;font-size:12px;line-height:20px}
 #rc td.num,#rc th.num{text-align:right;font-variant-numeric:tabular-nums}
 #rc a{color:var(--link)}
 #rc .nw{white-space:nowrap}
@@ -78,7 +78,8 @@
 #rc .pill.ok{--c:var(--success-green);--bg-t:var(--success-green-90l)}
 #rc .pill.warn{--c:var(--warning-amber);--bg-t:var(--warning-amber-90l)}
 #rc .pill.bad{--c:var(--error-red);--bg-t:var(--error-red-90l)}
-#rc .tag{display:inline-block;background:var(--gray-100);border:1px solid var(--gray-200);border-radius:4px;padding:0 8px;margin:0 4px 4px 0;font:400 13px/16px var(--sans);letter-spacing:.015em}
+#rc .ll{display:block;font:400 12px/20px var(--sans);letter-spacing:.015em}
+#rc .ll.more{color:var(--ink2);cursor:default}
 #rc .pager{display:flex;align-items:center;gap:16px;justify-content:flex-end;padding:16px 24px;color:var(--ink2);font-size:12px;line-height:15px}
 #rc .empty{padding:24px;text-align:center;color:var(--ink2)}
 #rc .namecell{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -301,7 +302,9 @@ function mkTable(cols,rows,sortKey,onSort,empty){
     onSort&&c.k?h("button",{type:"button",onclick:()=>onSort(c.k)},c.l+(sortKey&&sortKey[0]===c.k?(sortKey[1]>0?" ▲":" ▼"):"")):c.l)))),
     h("tbody",null,rows.map(r=>h("tr",null,cols.map(c=>h("td",{class:c.num?"num":""},c.f(r)))))));
 }
-const tags=(a,urls)=>a.map((x,i)=>h("span",{class:"tag"},urls&&urls[i]?h("a",{href:urls[i],target:"_blank",rel:"noopener"},x):x));
+const LIST_MAX=3; // table cells show the first few links, one per line; the rest are summarised as "+N more" (full list on hover)
+const tags=(a,urls)=>{const out=a.slice(0,LIST_MAX).map((x,i)=>h("span",{class:"ll"},urls&&urls[i]?h("a",{href:urls[i],target:"_blank",rel:"noopener"},x):x));
+  if(a.length>LIST_MAX)out.push(h("span",{class:"ll more",title:a.join(", ")},`+${a.length-LIST_MAX} more`));return out};
 const recLink=(name,url)=>url?h("a",{href:url,target:"_blank",rel:"noopener"},name):name;
 const filterBtn=(k,name)=>h("button",{type:"button",class:"fbtn",title:"Filter this page to "+name,"aria-label":"Filter this page to "+name,onclick:()=>{state.sel[k]=name;state.page=0;render()}},"Filter");
 const noteLink=r=>h("a",{href:r.url,target:"_blank",rel:"noopener"},r.title);
@@ -351,7 +354,7 @@ function renderTable(rows){
   const slice=sorted.slice(state.page*PAGE,(state.page+1)*PAGE);
   $("count").textContent="("+fmt(rows.length)+")";
   $("table").replaceChildren(mkTable([
-    {k:"title",l:"Title",f:noteLink},{k:"date",l:"Date",f:r=>h("span",{class:"nw"},r.date)},{k:"types",l:"Type",f:r=>tags(r.types)},
+    {k:"title",l:"Title",f:noteLink},{k:"date",l:"Date",f:r=>h("span",{class:"nw"},r.date)},{k:"types",l:"Type",f:r=>r.types.join(", ")},
     {k:"managers",l:"Managers",f:r=>tags(r.managers,r.managerUrls)},{k:"funds",l:"Funds",f:r=>tags(r.funds,r.fundUrls)},
     {k:"assetClasses",l:"Asset class",f:r=>tags(r.assetClasses,r.assetClassUrls)},{k:"author",l:"Author",f:r=>r.author},{k:"review",l:"Review",f:r=>r.review||""}],
     slice,state.sort,c=>{state.sort=[c,state.sort[0]===c?-state.sort[1]:1];render()},"No notes match the current filters."));
