@@ -30,12 +30,17 @@
 #rc h1{margin:0;font:700 26px/32px var(--display);letter-spacing:-.01em}
 #rc #stamp{color:var(--gray-200);font-size:12px;line-height:15px;letter-spacing:.02em}
 #rc main{padding:24px 32px 40px;max-width:1500px;margin:0 auto}
-#rc .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:16px;margin-bottom:16px}
+#rc .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#rc .filters .fields{display:contents}
+#rc .filters .wide{grid-column:span 2}
+@media (max-width:900px){#rc .filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){#rc .filters{grid-template-columns:1fr}#rc .filters .wide{grid-column:auto}}
 #rc .fgroup{background:var(--panel);border-radius:4px;box-shadow:var(--light-shadow);padding:16px 24px 24px;margin-bottom:24px}
 #rc .gh{display:flex;justify-content:space-between;align-items:center;margin:0 0 16px}
 #rc .gt{font:500 16px/20px var(--sans);letter-spacing:.01em}
 #rc label{display:block;font:500 14px/18px var(--sans);letter-spacing:.015em;color:var(--ink);margin-bottom:4px}
-#rc select,#rc input{width:100%;height:40px;padding:0 12px;border:1px solid var(--gray-400);border-radius:4px;background:var(--panel);color:var(--ink);font:400 13px/16px var(--sans);letter-spacing:.015em}
+#rc select{-webkit-appearance:none;appearance:none;padding-right:36px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2358585F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+#rc select,#rc input{width:100%;height:40px;padding:0 12px;border:1px solid var(--gray-400);border-radius:4px;background-color:var(--panel);color:var(--ink);font:400 13px/16px var(--sans);letter-spacing:.015em}
 #rc input::placeholder{color:var(--gray-600)}
 #rc .dr{display:flex;align-items:center;gap:8px}
 #rc button{font:500 13px/16px var(--sans);letter-spacing:.02em;cursor:pointer;color:var(--ink)}
@@ -106,11 +111,13 @@
 <main>
   <section class="fgroup" aria-label="Filters">
     <div class="gh"><span class="gt">Filters</span><button class="link" id="reset" type="button">Reset all</button></div>
-    <div class="filters" id="filters"></div>
     <div class="filters">
-      <div><label for="from">Date from</label><input type="date" id="from"></div>
-      <div><label for="to">Date to</label><input type="date" id="to"></div>
-      <div><label for="q">Search titles</label><input type="search" id="q" placeholder="Keyword"></div>
+      <div class="fields" id="filters"></div>
+      <div class="fields">
+        <div><label for="from">Date from</label><input type="date" id="from"></div>
+        <div><label for="to">Date to</label><input type="date" id="to"></div>
+        <div class="wide"><label for="q">Search titles</label><input type="search" id="q" placeholder="Keyword"></div>
+      </div>
     </div>
   </section>
 
