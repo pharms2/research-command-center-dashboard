@@ -166,7 +166,7 @@ const uniq=a=>[...new Set(a)];
 $("stamp").textContent=DATA.generatedLabel;
 
 // ---- filter state
-const DIMS=[["Note type","types"],["Sub type","subTypes"],["Manager","managers"],["Fund","funds"],["Asset class","assetClasses"],["Author","author"],["Review","review"],["Theme","topics"]];
+const DIMS=[["Note type","types"],["Sub type","subTypes"],["Manager","managers"],["Fund","funds"],["Asset class","assetClasses"],["Author","author"],["Review","review"],["Theme","themes"]];
 const state={sel:{},from:"",to:"",q:"",group:"month",sort:["date",-1],page:0,quick:null};
 const vals=(r,k)=>{const v=r[k];return Array.isArray(v)?v:[v||"None"]};
 function applyFilters(skip){
@@ -277,16 +277,15 @@ function renderVolume(rows){
   host.replaceChildren(svg);
 }
 
-// ---- themes (Topics field): click a bar to filter
+// ---- themes (derived from note content at build time): click Filter to narrow
 function renderThemes(rows){
-  const tagged=rows.filter(r=>r.topics.length).length;
-  const c=counts(rows.filter(r=>r.topics.length),"topics").slice(0,12),max=Math.max(1,...c.map(x=>x[1]));
-  const url={};for(const r of rows)r.topics.forEach((t,i)=>{if(!url[t])url[t]=r.topicUrls[i]||""});
-  $("themenote").textContent=`${fmt(tagged)} of ${fmt(rows.length)} notes have a theme`;
+  const tagged=rows.filter(r=>r.themes.length).length;
+  const c=counts(rows.filter(r=>r.themes.length),"themes").slice(0,13),max=Math.max(1,...c.map(x=>x[1]));
+  $("themenote").textContent=`Derived from note content · ${fmt(tagged)} of ${fmt(rows.length)} notes matched`;
   $("bytheme").replaceChildren(c.length?h("table",null,h("tbody",null,c.map(([n,v])=>h("tr",null,
-    h("td",null,recLink(n,url[n]),filterBtn("topics",n)),
+    h("td",null,n,filterBtn("themes",n)),
     h("td",{style:"width:45%"},h("span",{class:"bar",style:`width:${v/max*100}%`})),h("td",{class:"num"},fmt(v)))))):
-    h("div",{class:"empty"},"No themes tagged on the notes in view. Add Topics to notes in Bipsync and they will appear here."));
+    h("div",{class:"empty"},"No themes detected. Themes are built from note content; see README (content themes)."));
 }
 
 // ---- sortable table helper

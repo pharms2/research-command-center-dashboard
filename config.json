@@ -2,7 +2,7 @@
   "_readme": "Settings for the Research Command Center. Pulled from Bipsync with the Asset Owner MCP (searchResearch), rendered into one self-contained HTML file by build_dashboard.py.",
   "note_url": "https://assetowner.bipsync.com/#home/{id}",
   "search": {
-    "_comment": "Filters sent to searchResearch: type NOTE and createdAt.greaterThan = today minus since_days (365 = one year back to today), sorted by createdAt descending. Page with pageSize 25 (50 can fail with Bad Gateway on large pages), passing endCursor as cursor, until hasNextPage is false or max_pages is hit. No note body is requested.",
+    "_comment": "Filters sent to searchResearch: type NOTE and createdAt.greaterThan = today minus since_days (365 = one year back to today), sorted by createdAt descending. Page with pageSize 25 (50 can fail with Bad Gateway on large pages), passing endCursor as cursor, until hasNextPage is false or max_pages is hit. Note bodies are only requested for content themes (see README).",
     "type": "NOTE",
     "since_days": 365,
     "selected_fields": [
@@ -27,7 +27,9 @@
   },
   "review": {
     "_comment": "Review Status values that count as an open review. Complete is closed.",
-    "open": ["Pending"]
+    "open": [
+      "Pending"
+    ]
   },
   "recent_days": 30,
   "publish": {
@@ -41,29 +43,204 @@
     "client_secret_env": "BIPSYNC_API_CLIENT_SECRET",
     "team_id_env": "BIPSYNC_TEAM_ID",
     "team_id": "SET-YOUR-TEAM-ID",
-    "scopes": ["rest_api:write", "rest_api:read"],
+    "scopes": [
+      "rest_api:write",
+      "rest_api:read"
+    ],
     "authorization_header": "Bearer {access_token}",
     "verify_after_publish": true,
     "timeout_seconds": 60,
     "merge_with_existing": true,
     "section_key": "reports",
-    "section_defaults": {"name": "Reports", "usergroups": ["Everyone"], "order": 0, "icon": "bookmark"},
+    "section_defaults": {
+      "name": "Reports",
+      "usergroups": [
+        "Everyone"
+      ],
+      "order": 0,
+      "icon": "bookmark"
+    },
     "item_key": "research-command-center",
     "retire_item_keys": [],
     "item": {
       "name": "Research Command Center",
       "order": 2,
-      "usergroups": ["Everyone"],
+      "usergroups": [
+        "Everyone"
+      ],
       "icon": "compass",
       "fullscreen": true,
       "html": "{{generatedHtmlFile}}"
     },
-    "strip_fields": ["appUrl"],
+    "strip_fields": [
+      "appUrl"
+    ],
     "source_html": "output/research-command-center.html"
   },
   "build": {
     "template": "template.html",
     "window_days": 365,
     "output": "output/research-command-center.html"
+  },
+  "themes": {
+    "_comment": "Content-based themes. Each theme is a list of regex terms (word-bounded, case-insensitive) matched against the cleaned note/file body. A theme is assigned when >= min_terms distinct terms match (min_terms_short for bodies under short_text_chars). Edit freely; run `python3 themes.py \"content/*.json\" --suggest` to see frequent uncovered terms.",
+    "content_glob": "content/*.json",
+    "max_per_item": 2,
+    "min_terms": 3,
+    "min_terms_short": 1,
+    "short_text_chars": 1500,
+    "max_chars": 30000,
+    "taxonomy": {
+      "Capital calls & distributions": [
+        "capital calls?",
+        "distributions?",
+        "call amount",
+        "commitment",
+        "cumulative percent called",
+        "contributions?",
+        "unfunded",
+        "called capital"
+      ],
+      "Fundraising & fund closes": [
+        "first close",
+        "final close",
+        "fund ?raising",
+        "closing",
+        "subscription",
+        "limited partners?",
+        "\\bLPs?\\b",
+        "target size",
+        "hard cap",
+        "commitments"
+      ],
+      "Portfolio company updates": [
+        "portfolio compan(?:y|ies)",
+        "follow-on",
+        "add-on",
+        "exits?",
+        "realizations?",
+        "EBITDA",
+        "revenue growth",
+        "board seat",
+        "company showcase",
+        "acquisitions?"
+      ],
+      "Performance & returns": [
+        "IRR",
+        "TVPI",
+        "DPI",
+        "RVPI",
+        "MOIC",
+        "net returns?",
+        "gross returns?",
+        "benchmark",
+        "track record",
+        "outperform\\w*",
+        "quartile"
+      ],
+      "Valuation & reporting": [
+        "valuations?",
+        "\\bNAV\\b",
+        "net asset value",
+        "fair value",
+        "audited",
+        "financial statements?",
+        "quarterly (?:letter|report|update)",
+        "fund statement",
+        "capital account"
+      ],
+      "Due diligence & operational risk": [
+        "due diligence",
+        "\\bODD\\b",
+        "\\bDDQ\\b",
+        "background check",
+        "cyber\\w*",
+        "business continuity",
+        "disaster recovery",
+        "insurance",
+        "internal controls?",
+        "operational risk"
+      ],
+      "Legal, compliance & regulatory": [
+        "\\bLPA\\b",
+        "limited partnership agreement",
+        "side letter",
+        "regulat\\w+",
+        "\\bSEC\\b",
+        "compliance",
+        "\\bADV\\b",
+        "AIFMD",
+        "\\bKYC\\b",
+        "\\bAML\\b",
+        "tax",
+        "legal"
+      ],
+      "Governance & advisory committee": [
+        "advisory committee",
+        "\\bLPAC\\b",
+        "governance",
+        "key person",
+        "conflicts? of interest",
+        "voting",
+        "board of directors",
+        "committee"
+      ],
+      "Team & organization": [
+        "hir(?:e|ed|ing)",
+        "depart\\w+",
+        "promot\\w+",
+        "succession",
+        "managing partners?",
+        "principal",
+        "new partner",
+        "headcount",
+        "org chart",
+        "team changes?"
+      ],
+      "Events & meetings": [
+        "annual meeting",
+        "portfolio day",
+        "conference",
+        "\\bRSVP\\b",
+        "agenda",
+        "registration",
+        "dinner",
+        "webinar",
+        "site visit",
+        "venue"
+      ],
+      "Strategy & market outlook": [
+        "strateg\\w+",
+        "market outlook",
+        "macro\\w*",
+        "sector",
+        "deal flow",
+        "pipeline",
+        "thesis",
+        "vintage",
+        "dry powder",
+        "valuation multiples?"
+      ],
+      "Fund lifecycle": [
+        "portfolio construction",
+        "value creation",
+        "realization phase",
+        "wind-?down",
+        "extension",
+        "harvest\\w*",
+        "deploy\\w*",
+        "investment period",
+        "final realization"
+      ],
+      "ESG & impact": [
+        "\\bESG\\b",
+        "sustainab\\w+",
+        "impact",
+        "climate",
+        "diversity",
+        "responsible investing",
+        "net zero"
+      ]
+    }
   }
 }

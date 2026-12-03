@@ -42,7 +42,8 @@ def refs(value) -> list[dict]:
             for x in (value or []) if isinstance(x, dict) and x.get("name")]
 
 
-def normalize(items: list[dict], cfg: dict) -> tuple[list[dict], dict]:
+def normalize(items: list[dict], cfg: dict, themes: dict[str, list[str]] | None = None) -> tuple[list[dict], dict]:
+    themes = themes or {}
     open_reviews = set(cfg.get("review", {}).get("open", ["Pending"]))
     seen: set[str] = set()
     rows: list[dict] = []
@@ -78,6 +79,7 @@ def normalize(items: list[dict], cfg: dict) -> tuple[list[dict], dict]:
             "assetClassUrls": [a["url"] for a in refs(it.get("noteAssetClasses"))],
             "topics": [t["name"] for t in refs(it.get("noteTopics"))],
             "topicUrls": [t["url"] for t in refs(it.get("noteTopics"))],
+            "themes": themes.get(it["id"], []),
             "review": review,
             "reviewOpen": review in open_reviews,
             "untagged": not (it.get("noteManagers") or it.get("noteFunds") or it.get("noteAssetClasses")),
@@ -96,7 +98,14 @@ def main() -> int:
     args = ap.parse_args()
 
     cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
-    rows, skipped = normalize(load_items(args.inputs), cfg)
+    themes: dict[str, list[str]] = {}
+    tcfg = cfg.get("themes")
+    if tcfg:
+        import themes as th
+        contents = th.load_content([str(HERE / tcfg["content_glob"])])
+        themes = th.tag_all(contents, tcfg)
+        print(f"  content themes: {len(contents)} bodies read, {sum(1 for v in themes.values() if v)} tagged")
+    rows, skipped = normalize(load_items(args.inputs), cfg, themes)
     now = dt.datetime.now(ZoneInfo("America/New_York"))
     as_of = args.as_of or now.strftime("%Y-%m-%d")
     days = cfg["build"].get("window_days", 0) if args.days is None else args.days

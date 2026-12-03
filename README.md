@@ -33,3 +33,13 @@ python3 publish_to_app_engine.py                   # publish (publish.enabled, c
 The build keeps notes whose own date falls within `build.window_days` (365) before today; upcoming (future-dated) notes are kept but not counted as recent or as volume. Pulling by created date can include notes whose effective date is older or newer, so the window is applied again at build time. Change `search.since_days` and `build.window_days` together to use a different window.
 
 Open the HTML from disk. Note content is never requested, only titles, tags, authors and dates. Credentials for publishing come from environment variables, never from files.
+
+## Content-based themes
+
+The Themes panel and the Theme filter are derived from the **body text** of each note or file, not from the Topics field.
+
+1. Pull bodies with the same search (`type {"in":["NOTE"]}`, `createdAt.greaterThan` = today minus 365 days, `pageSize 25`, cursor paging) plus `includeNoteContent: true`, and save each page as `content/cNN.json`. Bodies stay local: `content/` is git-ignored and only the resulting theme names reach the dashboard.
+2. `python3 build_dashboard.py "pages/*.json"` reads `content/*.json`, strips HTML and Bipsync boilerplate, and scores each body against the keyword taxonomy in `config.json` (`themes.taxonomy`). A theme is assigned when at least `min_terms` distinct terms match (`min_terms_short` for short bodies), keeping the top `max_per_item`.
+3. Tune the taxonomy in `config.json`. `python3 themes.py "content/*.json"` prints theme counts; add `--suggest` to list frequent terms the taxonomy does not cover yet.
+
+Items with no matching body (or no `content/` files) simply have no theme.
