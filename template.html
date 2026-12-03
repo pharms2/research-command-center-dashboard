@@ -21,7 +21,7 @@
   /* chart series: neutrals + brand green only (green/teal/blue scales are for Marketing/HR) */
   --c1:var(--gray-900); --c2:var(--bipsync-green-30d); --c3:var(--gray-500); --c4:var(--bipsync-green-60l); --c5:var(--gray-300); --c6:var(--gray-700); --c7:var(--gray-400);
   /* activity-chart series: one distinct hue per note type, ordered so neighbouring stacks never look alike */
-  --s1:#232327; --s2:#04A66B; --s3:#1966F6; --s4:#FFC248; --s5:#E96B69; --s6:#B230E5; --s7:#9A9AA1;
+  --s1:#0EA5B7; --s2:#04A66B; --s3:#1966F6; --s4:#FFC248; --s5:#E96B69; --s6:#B230E5; --s7:#9A9AA1;
   --ok:var(--success-green); --warn:var(--warning-amber); --bad:var(--error-red);
 }
 #rc *{box-sizing:border-box}
@@ -81,7 +81,9 @@
 #rc .tag{display:inline-block;background:var(--gray-100);border:1px solid var(--gray-200);border-radius:4px;padding:0 8px;margin:0 4px 4px 0;font:400 13px/16px var(--sans);letter-spacing:.015em}
 #rc .pager{display:flex;align-items:center;gap:16px;justify-content:flex-end;padding:16px 24px;color:var(--ink2);font-size:12px;line-height:15px}
 #rc .empty{padding:24px;text-align:center;color:var(--ink2)}
-#rc .fbtn{background:none;border:1px solid var(--gray-300);border-radius:4px;padding:0 8px;margin-left:8px;font:500 12px/15px var(--sans);color:var(--gray-700)}
+#rc .namecell{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#rc .namecell .nm{min-width:0}
+#rc .fbtn{flex:none;background:none;border:1px solid var(--gray-300);border-radius:4px;padding:0 8px;margin-left:0;font:500 12px/15px var(--sans);color:var(--gray-700)}
 #rc .fbtn:hover{color:var(--ink);border-color:var(--gray-500);background:var(--gray-50)}
 #rc .bar{display:inline-block;height:8px;border-radius:4px;background:var(--bipsync-green-30d);vertical-align:middle}
 </style>
@@ -155,7 +157,7 @@ const DATA=/*__RESEARCH_DATA__*/null;
 const ROWS=DATA.rows, ASOF=new Date(DATA.asOf+"T00:00:00");
 const $=id=>document.getElementById(id);
 const DAY=864e5, PAGE=25;
-const COLORS=["--s1","--s2","--s3","--s4","--s5","--s6","--s7"]; // activity-chart series: distinct hues, each also named in the legend and tooltips
+const COLORS=["--s2","--s3","--s4","--s5","--s6","--s7","--s1"]; // activity-chart series: distinct hues, each also named in the legend and tooltips
 // element builder: text goes in as textContent, never as HTML
 function h(tag,attrs,...kids){const e=document.createElement(tag);
   for(const[k,v]of Object.entries(attrs||{})){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v)}
@@ -283,8 +285,8 @@ function renderThemes(rows){
   const c=counts(rows.filter(r=>r.themes.length),"themes").slice(0,13),max=Math.max(1,...c.map(x=>x[1]));
   $("themenote").textContent=`Derived from note content · ${fmt(tagged)} of ${fmt(rows.length)} notes matched`;
   $("bytheme").replaceChildren(c.length?h("table",null,h("tbody",null,c.map(([n,v])=>h("tr",null,
-    h("td",null,n,filterBtn("themes",n)),
-    h("td",{style:"width:45%"},h("span",{class:"bar",style:`width:${v/max*100}%`})),h("td",{class:"num"},fmt(v)))))):
+    h("td",null,h("span",{class:"namecell"},h("span",{class:"nm"},n),filterBtn("themes",n))),
+    h("td",{style:"width:28%"},h("span",{class:"bar",style:`width:${v/max*100}%`})),h("td",{class:"num"},fmt(v)))))):
     h("div",{class:"empty"},"No themes detected. Themes are built from note content; see README (content themes)."));
 }
 
@@ -313,7 +315,7 @@ function renderCoverage(rows){
   $("covnote").textContent=`Cooling >${DATA.coolingDays}d · Stale >${DATA.staleDays}d since last note`;
   const maxc=Math.max(1,...list.map(x=>x.count));
   $("coverage").replaceChildren(mkTable([
-    {k:"name",l:"Manager",f:x=>h("span",null,recLink(x.name,x.url),filterBtn("managers",x.name))},
+    {k:"name",l:"Manager",f:x=>h("span",{class:"namecell"},h("span",{class:"nm"},recLink(x.name,x.url)),filterBtn("managers",x.name))},
     {k:"days",l:"Last note",f:x=>h("span",{class:"nw"},x.last?x.last+" ("+x.days+"d)":"Upcoming only")},
     {k:"count",l:"Notes",num:true,f:x=>h("span",null,h("span",{class:"bar",style:`width:${Math.max(4,x.count/maxc*60)}px;margin-right:6px`}),x.count)},
     {k:"days",l:"Status",f:x=>{const[c,t]=status(x.days);return h("span",{class:"pill "+c},t)}}],
