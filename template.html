@@ -51,6 +51,12 @@
 #rc .card .lbl{font:500 14px/18px var(--sans);letter-spacing:.015em;color:var(--ink2)}
 #rc .card .val{font:700 30px/32px var(--display);letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;margin:4px 0}
 #rc .card .sub{color:var(--ink2);font-size:12px;line-height:15px;letter-spacing:.02em}
+#rc .tabs{display:flex;gap:4px;border-bottom:1px solid var(--gray-300);margin-bottom:24px;overflow-x:auto}
+#rc .tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 16px;margin-bottom:-1px;font:500 14px/20px var(--sans);color:var(--ink2);cursor:pointer;white-space:nowrap}
+#rc .tab:hover{color:var(--ink)}
+#rc .tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--bipsync-green-30d)}
+#rc .tab:focus-visible{outline:2px solid var(--focus,#1966F6);outline-offset:-2px}
+#rc .tabpanel[hidden]{display:none}
 #rc .panel{background:var(--panel);border-radius:4px;box-shadow:var(--light-shadow);margin-bottom:24px;overflow:hidden}
 #rc .panel-h{background:var(--panel2);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 #rc .panel-h h2{margin:0;font:500 20px/24px var(--display)}
@@ -110,6 +116,9 @@
 
   <div class="cards" id="cards"></div>
 
+  <div class="tabs" role="tablist" aria-label="Views" id="tabs"></div>
+
+  <div class="tabpanel" id="tab-overview" role="tabpanel">
   <div class="panel">
     <div class="panel-h"><h2>Research activity</h2>
       <div class="seg" role="group" aria-label="Group by">
@@ -131,21 +140,32 @@
       <div class="legend"><span><i style="background:var(--c1)"></i>Notes per period</span><span><i style="background:var(--c2)"></i>Moving average (3 periods)</span><span><i style="background:var(--c3)"></i>Cumulative (right axis)</span></div></div>
   </div>
 
-  <div class="grid2">
+  </div>
+
+  <div class="tabpanel" id="tab-coverage" role="tabpanel" hidden>
     <div class="panel">
       <div class="panel-h"><h2>Manager coverage</h2><span id="covnote" style="color:var(--ink2);font-size:12px"></span></div>
       <div class="scroll" id="coverage"></div>
     </div>
+  </div>
+
+  <div class="tabpanel" id="tab-themes" role="tabpanel" hidden>
+    <div class="panel"><div class="panel-h"><h2>Themes</h2></div><div class="panel-b" id="bytheme"></div><div id="themenote" class="cap"></div></div>
+  </div>
+
+  <div class="tabpanel" id="tab-assets" role="tabpanel" hidden>
+    <div class="panel"><div class="panel-h"><h2>By asset class</h2></div><div class="panel-b" id="byac"></div></div>
+  </div>
+
+  <div class="tabpanel" id="tab-authors" role="tabpanel" hidden>
+    <div class="panel"><div class="panel-h"><h2>By author</h2></div><div class="panel-b" id="byauthor"></div></div>
+  </div>
+
+  <div class="tabpanel" id="tab-queue" role="tabpanel" hidden>
     <div class="panel">
       <div class="panel-h"><h2>Attention queue</h2><span style="color:var(--ink2);font-size:12px">Open reviews and untagged notes</span></div>
       <div class="scroll" id="queue"></div>
     </div>
-  </div>
-
-  <div class="stack">
-    <div class="panel"><div class="panel-h"><h2>Themes</h2></div><div class="panel-b" id="bytheme"></div><div id="themenote" class="cap"></div></div>
-    <div class="panel"><div class="panel-h"><h2>By asset class</h2></div><div class="panel-b" id="byac"></div></div>
-    <div class="panel"><div class="panel-h"><h2>By author</h2></div><div class="panel-b" id="byauthor"></div></div>
   </div>
 
   <div class="panel">
@@ -175,7 +195,7 @@ $("stamp").textContent=DATA.generatedLabel;
 
 // ---- filter state
 const DIMS=[["Note type","types"],["Sub type","subTypes"],["Manager","managers"],["Fund","funds"],["Asset class","assetClasses"],["Author","author"],["Review","review"],["Theme","themes"]];
-const state={sel:{},from:"",to:"",q:"",group:"month",sort:["date",-1],page:0,quick:null};
+const state={sel:{},from:"",to:"",q:"",group:"month",sort:["date",-1],page:0,quick:null,tab:"overview"};
 const vals=(r,k)=>{const v=r[k];return Array.isArray(v)?v:[v||"None"]};
 function applyFilters(skip){
   return ROWS.filter(r=>{
@@ -379,11 +399,24 @@ function renderTable(rows){
     const a=h("a",{href:URL.createObjectURL(new Blob([csv],{type:"text/csv"})),download:"research-notes.csv"});document.body.append(a);a.click();a.remove()};
 }
 
+const TABS=[["overview","Overview"],["coverage","Manager coverage"],["themes","Themes"],["assets","Asset classes"],["authors","Authors"],["queue","Attention queue"]];
+function renderTabs(){
+  $("tabs").replaceChildren(...TABS.map(([id,l])=>h("button",{type:"button",class:"tab",role:"tab","aria-selected":String(state.tab===id),"aria-controls":"tab-"+id,onclick:()=>{state.tab=id;try{history.replaceState(null,"","#"+id)}catch(e){}render()}},l)));
+  for(const[id]of TABS)$("tab-"+id).hidden=state.tab!==id;
+}
 function render(){
   buildFilters();
   const rows=applyFilters();
-  renderCards(rows);renderChart(rows);renderVolume(rows);renderThemes(rows);renderCoverage(rows);renderQueue(rows);
-  renderGroup("byac",rows,"assetClasses","assetClassUrls","No data.");renderGroup("byauthor",rows,"author",null,"No data.");renderTable(rows);
+  renderTabs();
+  renderCards(rows);
+  // only the visible tab is drawn (charts need a laid-out width); the notes table is always drawn
+  if(state.tab==="overview"){renderChart(rows);renderVolume(rows)}
+  if(state.tab==="coverage")renderCoverage(rows);
+  if(state.tab==="themes")renderThemes(rows);
+  if(state.tab==="assets")renderGroup("byac",rows,"assetClasses","assetClassUrls","No data.");
+  if(state.tab==="authors")renderGroup("byauthor",rows,"author",null,"No data.");
+  if(state.tab==="queue")renderQueue(rows);
+  renderTable(rows);
   document.querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===state.group)));
 }
 document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{state.group=b.dataset.g;render()});
@@ -392,6 +425,7 @@ $("to").onchange=e=>{state.to=e.target.value;state.page=0;render()};
 $("q").oninput=e=>{state.q=e.target.value;state.page=0;render()};
 $("prev").onclick=()=>{state.page--;render()};$("next").onclick=()=>{state.page++;render()};
 $("reset").onclick=()=>{state.sel={};state.from=state.to=state.q="";state.quick=null;state.page=0;$("from").value=$("to").value=$("q").value="";render()};
+try{const h0=location.hash.slice(1);if(TABS.some(x=>x[0]===h0))state.tab=h0}catch(e){}
 render();
 })();
 </script>
