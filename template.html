@@ -56,8 +56,7 @@
 #rc .panel-h h2{margin:0;font:500 20px/24px var(--display)}
 #rc .panel-b{padding:16px 24px 24px}
 #rc .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-#rc .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-@media (max-width:1100px){#rc .grid3{grid-template-columns:1fr}}
+#rc .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 @media (max-width:1000px){#rc .grid2{grid-template-columns:1fr}}
 #rc .seg{display:flex;gap:8px}
 #rc svg{display:block;width:100%;height:auto}
@@ -85,10 +84,12 @@
 #rc .namecell{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #rc .namecell .nm{min-width:0}
 #rc .fbtn{flex:none;background:none;border:1px solid var(--gray-300);border-radius:4px;padding:0 8px;margin-left:0;font:500 12px/15px var(--sans);color:var(--gray-700)}
+#rc .fbtn.on{background:var(--bipsync-green-90l,#E6F6EF);border-color:var(--bipsync-green);color:var(--gray-900)}
 #rc .fbtn:hover{color:var(--ink);border-color:var(--gray-500);background:var(--gray-50)}
-#rc table.bars{table-layout:fixed;width:100%}
-#rc table.bars td:nth-child(2){width:34%}
-#rc table.bars td:nth-child(3){width:56px}
+#rc .grp table{table-layout:fixed;width:100%}
+#rc .grp :is(th,td):nth-child(2){width:200px}
+#rc .grp :is(th,td):nth-child(3){width:150px}
+#rc .grp :is(th,td):nth-child(4){width:110px}
 #rc .cap{color:var(--ink2);font-size:12px;padding:0 24px 16px}
 #rc .bar{display:inline-block;height:8px;border-radius:4px;background:var(--bipsync-green-30d);vertical-align:middle}
 </style>
@@ -141,7 +142,7 @@
     </div>
   </div>
 
-  <div class="grid3">
+  <div class="stack">
     <div class="panel"><div class="panel-h"><h2>Themes</h2></div><div class="panel-b" id="bytheme"></div><div id="themenote" class="cap"></div></div>
     <div class="panel"><div class="panel-h"><h2>By asset class</h2></div><div class="panel-b" id="byac"></div></div>
     <div class="panel"><div class="panel-h"><h2>By author</h2></div><div class="panel-b" id="byauthor"></div></div>
@@ -284,15 +285,11 @@ function renderVolume(rows){
   host.replaceChildren(svg);
 }
 
-// ---- themes (derived from note content at build time): click Filter to narrow
+// ---- themes are derived from note content at build time
 function renderThemes(rows){
   const tagged=rows.filter(r=>r.themes.length).length;
-  const c=counts(rows.filter(r=>r.themes.length),"themes").slice(0,13),max=Math.max(1,...c.map(x=>x[1]));
-  $("themenote").textContent=`Derived from note content · ${fmt(tagged)} of ${fmt(rows.length)} notes matched`;
-  $("bytheme").replaceChildren(c.length?h("table",{class:"bars"},h("tbody",null,c.map(([n,v])=>h("tr",null,
-    h("td",null,h("span",{class:"namecell"},h("span",{class:"nm"},n),filterBtn("themes",n))),
-    h("td",null,h("span",{class:"bar",style:`width:${v/max*100}%`})),h("td",{class:"num"},fmt(v)))))):
-    h("div",{class:"empty"},"No themes detected. Themes are built from note content; see README (content themes)."));
+  $("themenote").textContent=`Derived from note content \u00b7 ${fmt(tagged)} of ${fmt(rows.length)} notes matched`;
+  renderGroup("bytheme",rows.filter(r=>r.themes.length),"themes",null,"No themes detected. Themes are built from note content; see README (content themes).");
 }
 
 // ---- sortable table helper
@@ -306,7 +303,7 @@ const LIST_MAX=3; // table cells show the first few links, one per line; the res
 const tags=(a,urls)=>{const out=a.slice(0,LIST_MAX).map((x,i)=>h("span",{class:"ll"},urls&&urls[i]?h("a",{href:urls[i],target:"_blank",rel:"noopener"},x):x));
   if(a.length>LIST_MAX)out.push(h("span",{class:"ll more",title:a.join(", ")},`+${a.length-LIST_MAX} more`));return out};
 const recLink=(name,url)=>url?h("a",{href:url,target:"_blank",rel:"noopener"},name):name;
-const filterBtn=(k,name)=>h("button",{type:"button",class:"fbtn",title:"Filter this page to "+name,"aria-label":"Filter this page to "+name,onclick:()=>{state.sel[k]=name;state.page=0;render()}},"Filter");
+const filterBtn=(k,name)=>{const on=state.sel[k]===name;return h("button",{type:"button",class:"fbtn"+(on?" on":""),"aria-pressed":String(on),title:(on?"Remove filter: ":"Filter this page to ")+name,"aria-label":(on?"Remove filter ":"Filter this page to ")+name,onclick:()=>{if(state.sel[k]===name)delete state.sel[k];else state.sel[k]=name;state.page=0;render()}},on?"Filtered \u2713":"Filter")};
 const noteLink=r=>h("a",{href:r.url,target:"_blank",rel:"noopener"},r.title);
 
 // ---- manager coverage
@@ -339,10 +336,24 @@ function renderQueue(rows){
 }
 
 // ---- breakdown bars
-function renderBars(id,rows,k){
-  const c=counts(rows,k).slice(0,10),max=Math.max(1,...c.map(x=>x[1]));
-  $(id).replaceChildren(c.length?h("table",{class:"bars"},h("tbody",null,c.map(([n,v])=>h("tr",null,
-    h("td",null,n),h("td",null,h("span",{class:"bar",style:`width:${v/max*100}%`})),h("td",{class:"num"},fmt(v)))))):h("div",{class:"empty"},"No data."));
+// ---- group panels (themes, asset class, author): same columns as manager coverage
+const grpSort={};
+function renderGroup(id,rows,k,urlKey,empty){
+  const m=new Map();
+  for(const r of rows)vals(r,k).forEach((n,i)=>{const x=m.get(n)||{name:n,url:"",count:0,last:""};
+    if(!x.url&&urlKey&&r[urlKey])x.url=r[urlKey][i]||"";
+    x.count++;if(r.date<=DATA.asOf&&r.date>x.last)x.last=r.date;m.set(n,x)});
+  const list=[...m.values()].map(x=>({...x,days:x.last?daysAgo(x.last):9999}));
+  const st=grpSort[id]||(grpSort[id]=["count",-1]);
+  list.sort((a,b)=>{const[sk,d]=st;const av=a[sk],bv=b[sk];return(typeof av==="string"?av.localeCompare(bv):av-bv)*d||b.count-a.count});
+  const status=d=>d>DATA.staleDays?["bad","Stale"]:d>DATA.coolingDays?["warn","Cooling"]:["ok","Active"];
+  const maxc=Math.max(1,...list.map(x=>x.count));
+  $(id).classList.add("grp");$(id).replaceChildren(mkTable([
+    {k:"name",l:"Name",f:x=>h("span",{class:"namecell"},h("span",{class:"nm"},x.url?recLink(x.name,x.url):x.name),filterBtn(k,x.name))},
+    {k:"days",l:"Last note",f:x=>h("span",{class:"nw"},x.last?x.last+" ("+x.days+"d)":"Upcoming only")},
+    {k:"count",l:"Notes",num:true,f:x=>h("span",null,h("span",{class:"bar",style:`width:${Math.max(4,x.count/maxc*60)}px;margin-right:6px`}),fmt(x.count))},
+    {k:"days",l:"Status",f:x=>{const[c,tx]=status(x.days);return h("span",{class:"pill "+c},tx)}}],
+    list,st,sk=>{grpSort[id]=[sk,st[0]===sk?-st[1]:(sk==="name"?1:-1)];renderGroup(id,rows,k,urlKey,empty)},empty));
 }
 
 // ---- notes table + CSV
@@ -372,7 +383,7 @@ function render(){
   buildFilters();
   const rows=applyFilters();
   renderCards(rows);renderChart(rows);renderVolume(rows);renderThemes(rows);renderCoverage(rows);renderQueue(rows);
-  renderBars("byac",rows,"assetClasses");renderBars("byauthor",rows,"author");renderTable(rows);
+  renderGroup("byac",rows,"assetClasses","assetClassUrls","No data.");renderGroup("byauthor",rows,"author",null,"No data.");renderTable(rows);
   document.querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===state.group)));
 }
 document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{state.group=b.dataset.g;render()});
