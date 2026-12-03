@@ -64,6 +64,10 @@
 #rc .tag{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:0 4px 2px 0;font-size:12px}
 #rc .pager{display:flex;align-items:center;gap:10px;justify-content:flex-end;padding:10px 18px;color:var(--ink2);font-size:12px}
 #rc .empty{padding:24px;text-align:center;color:var(--ink2)}
+#rc .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){#rc .grid3{grid-template-columns:1fr}}
+#rc .kv{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 8px;color:var(--ink2);font-size:12px}
+#rc .kv b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
 #rc .bar{display:inline-block;height:8px;border-radius:4px;background:var(--c1);vertical-align:middle}
 </style>
 </head>
@@ -93,6 +97,17 @@
     <div class="panel-b"><div id="chart"></div><div class="legend" id="legend"></div></div>
   </div>
 
+  <div class="panel">
+    <div class="panel-h"><h2>Research volume over time</h2>
+      <div class="seg" role="group" aria-label="Group by">
+        <button class="btn" data-g="week" type="button">Week</button>
+        <button class="btn" data-g="month" type="button">Month</button>
+        <button class="btn" data-g="quarter" type="button">Quarter</button>
+      </div></div>
+    <div class="panel-b"><div class="kv" id="volkv"></div><div id="volume"></div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>Notes per period</span><span><i style="background:var(--c3)"></i>Moving average (3 periods)</span><span><i style="background:var(--c2)"></i>Cumulative (right axis)</span></div></div>
+  </div>
+
   <div class="grid2">
     <div class="panel">
       <div class="panel-h"><h2>Manager coverage</h2><span id="covnote" style="color:var(--ink2);font-size:12px"></span></div>
@@ -104,7 +119,8 @@
     </div>
   </div>
 
-  <div class="grid2">
+  <div class="grid3">
+    <div class="panel"><div class="panel-h"><h2>Themes</h2><span id="themenote" style="color:var(--ink2);font-size:12px"></span></div><div class="panel-b" id="bytheme"></div></div>
     <div class="panel"><div class="panel-h"><h2>By asset class</h2></div><div class="panel-b" id="byac"></div></div>
     <div class="panel"><div class="panel-h"><h2>By author</h2></div><div class="panel-b" id="byauthor"></div></div>
   </div>
@@ -135,7 +151,7 @@ const uniq=a=>[...new Set(a)];
 $("stamp").textContent=DATA.generatedLabel;
 
 // ---- filter state
-const DIMS=[["Note type","types"],["Sub type","subTypes"],["Manager","managers"],["Fund","funds"],["Asset class","assetClasses"],["Author","author"],["Review","review"]];
+const DIMS=[["Note type","types"],["Sub type","subTypes"],["Manager","managers"],["Fund","funds"],["Asset class","assetClasses"],["Author","author"],["Review","review"],["Theme","topics"]];
 const state={sel:{},from:"",to:"",q:"",group:"month",sort:["date",-1],page:0,quick:null};
 const vals=(r,k)=>{const v=r[k];return Array.isArray(v)?v:[v||"None"]};
 function applyFilters(skip){
@@ -210,6 +226,53 @@ function renderChart(rows){
   types.forEach((t,i)=>lg.append(h("span",null,h("i",{style:`background:var(${COLORS[i%COLORS.length]})`}),t)));
 }
 
+// ---- research volume over time (line + moving average + cumulative)
+function renderVolume(rows){
+  const g=state.group,byB=new Map();
+  for(const r of rows){if(r.date>DATA.asOf)continue;const b=bucket(r.date,g);byB.set(b,(byB.get(b)||0)+1)} // upcoming (future-dated) notes are not volume yet
+  let keys=[...byB.keys()].sort();
+  const host=$("volume");
+  if(!keys.length){host.replaceChildren(h("div",{class:"empty"},"No notes match the current filters."));$("volkv").replaceChildren();return}
+  // fill gaps so quiet periods show as zero
+  if(g!=="quarter"){const out=[],step=g==="week"?7:null;let k=keys[0];const last=keys[keys.length-1];
+    const next=k=>{if(g==="week"){const d=new Date(k+"T00:00:00");d.setDate(d.getDate()+7);return d.toISOString().slice(0,10)}
+      const[y,m]=k.split("-").map(Number);return m===12?(y+1)+"-01":y+"-"+String(m+1).padStart(2,"0")};
+    for(let i=0;i<400&&k<=last;i++){out.push(k);k=next(k)}keys=out}
+  if(keys.length>40)keys=keys.slice(-40);
+  const vals2=keys.map(k=>byB.get(k)||0);
+  const ma=vals2.map((_,i)=>{const w=vals2.slice(Math.max(0,i-2),i+1);return w.reduce((a,b)=>a+b,0)/w.length});
+  let c=0;const cum=vals2.map(v=>c+=v);
+  const total=vals2.reduce((a,b)=>a+b,0),peak=Math.max(...vals2),pk=keys[vals2.indexOf(peak)];
+  $("volkv").replaceChildren(h("span",null,"Total ",h("b",null,fmt(total))),h("span",null,"Peak ",h("b",null,fmt(peak))," in "+pk),
+    h("span",null,"Avg per period ",h("b",null,(total/keys.length).toFixed(1))));
+  const W=1000,H=260,L=44,Rm=50,B=34,T=10,n=keys.length,px=i=>L+(n===1?(W-L-Rm)/2:i*(W-L-Rm)/(n-1));
+  const top=Math.max(4,Math.ceil(peak/4)*4),ctop=Math.max(4,Math.ceil(total/4)*4);
+  const y=v=>T+(H-T-B)*(1-v/top),yc=v=>T+(H-T-B)*(1-v/ctop);
+  const NS="http://www.w3.org/2000/svg",s=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;return e};
+  const svg=s("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Notes per "+g+" over time"});
+  for(let i=0;i<=4;i++){const v=top*i/4;svg.append(s("line",{x1:L,x2:W-Rm,y1:y(v),y2:y(v),stroke:"var(--grid)"}),s("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},fmt(Math.round(v))),
+    s("text",{x:W-Rm+6,y:yc(ctop*i/4)+4},fmt(Math.round(ctop*i/4))))}
+  const pts=a=>a.map((v,i)=>px(i)+","+y(v)).join(" ");
+  svg.append(s("polygon",{points:`${px(0)},${y(0)} ${pts(vals2)} ${px(n-1)},${y(0)}`,fill:"var(--c1)","fill-opacity":".15"}),
+    s("polyline",{points:pts(vals2),fill:"none",stroke:"var(--c1)","stroke-width":2.5}),
+    s("polyline",{points:pts(ma),fill:"none",stroke:"var(--c3)","stroke-width":2,"stroke-dasharray":"6 4"}),
+    s("polyline",{points:cum.map((v,i)=>px(i)+","+yc(v)).join(" "),fill:"none",stroke:"var(--c2)","stroke-width":2}));
+  keys.forEach((k,i)=>{const d=s("circle",{cx:px(i),cy:y(vals2[i]),r:4,fill:"var(--c1)"});d.append(s("title",{},`${k}: ${vals2[i]} notes (cumulative ${cum[i]})`));svg.append(d);
+    if(n<=14||i%Math.ceil(n/14)===0)svg.append(s("text",{x:px(i),y:H-B+16,"text-anchor":"middle"},g==="week"?k.slice(5):k.length>7?k.slice(5):k))});
+  host.replaceChildren(svg);
+}
+
+// ---- themes (Topics field): click a bar to filter
+function renderThemes(rows){
+  const tagged=rows.filter(r=>r.topics.length).length;
+  const c=counts(rows.filter(r=>r.topics.length),"topics").slice(0,12),max=Math.max(1,...c.map(x=>x[1]));
+  $("themenote").textContent=`${fmt(tagged)} of ${fmt(rows.length)} notes have a theme`;
+  $("bytheme").replaceChildren(c.length?h("table",null,h("tbody",null,c.map(([n,v])=>h("tr",null,
+    h("td",null,h("a",{href:"#",onclick:e=>{e.preventDefault();state.sel.topics=n;state.page=0;render()}},n)),
+    h("td",{style:"width:45%"},h("span",{class:"bar",style:`width:${v/max*100}%`})),h("td",{class:"num"},fmt(v)))))):
+    h("div",{class:"empty"},"No themes tagged on the notes in view. Add Topics to notes in Bipsync and they will appear here."));
+}
+
 // ---- sortable table helper
 function mkTable(cols,rows,sortKey,onSort,empty){
   if(!rows.length)return h("div",{class:"empty"},empty);
@@ -281,7 +344,7 @@ function renderTable(rows){
 function render(){
   buildFilters();
   const rows=applyFilters();
-  renderCards(rows);renderChart(rows);renderCoverage(rows);renderQueue(rows);
+  renderCards(rows);renderChart(rows);renderVolume(rows);renderThemes(rows);renderCoverage(rows);renderQueue(rows);
   renderBars("byac",rows,"assetClasses");renderBars("byauthor",rows,"author");renderTable(rows);
   document.querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===state.group)));
 }
