@@ -1,0 +1,68 @@
+{
+  "_readme": "Settings for the Research Command Center. Pulled from Bipsync with the Asset Owner MCP (searchResearch), rendered into one self-contained HTML file by build_dashboard.py.",
+  "note_url": "https://assetowner.bipsync.com/#home/{id}",
+  "search": {
+    "_comment": "Filters sent to searchResearch. Sort by updatedAt descending and page (pageSize 50) until hasNextPage is false or max_pages is hit. No note body is requested.",
+    "type": "NOTE",
+    "since_days": 365,
+    "selected_fields": [
+      "noteAssetClasses",
+      "noteEffectiveDate",
+      "noteFunds",
+      "noteManagers",
+      "noteNoteType",
+      "noteReviewStatus",
+      "noteSubType",
+      "noteTopics"
+    ],
+    "sort_by": "UPDATED_AT",
+    "sort_direction": "Descending",
+    "page_size": 50,
+    "max_pages": 40
+  },
+  "coverage": {
+    "_comment": "A manager is Stale when its most recent note is older than stale_days, Cooling when older than cooling_days.",
+    "cooling_days": 45,
+    "stale_days": 90
+  },
+  "review": {
+    "_comment": "Review Status values that count as an open review. Complete is closed.",
+    "open": ["Pending"]
+  },
+  "recent_days": 30,
+  "publish": {
+    "_comment": "Posts the dashboard to Bipsync App Engine. Merges item_key into section_key and sends everything else back unchanged. Credentials come from environment variables, never from this file.",
+    "enabled": false,
+    "api_base_url": "https://staging-api.bipsync.io",
+    "api_base_url_env": "BIPSYNC_API_URL",
+    "endpoint": "/v1/page",
+    "token_endpoint": "/v1/oauth/token",
+    "client_id_env": "BIPSYNC_API_CLIENT_ID",
+    "client_secret_env": "BIPSYNC_API_CLIENT_SECRET",
+    "team_id_env": "BIPSYNC_TEAM_ID",
+    "team_id": "SET-YOUR-TEAM-ID",
+    "scopes": ["rest_api:write", "rest_api:read"],
+    "authorization_header": "Bearer {access_token}",
+    "verify_after_publish": true,
+    "timeout_seconds": 60,
+    "merge_with_existing": true,
+    "section_key": "reports",
+    "section_defaults": {"name": "Reports", "usergroups": ["Everyone"], "order": 0, "icon": "bookmark"},
+    "item_key": "research-command-center",
+    "retire_item_keys": [],
+    "item": {
+      "name": "Research Command Center",
+      "order": 2,
+      "usergroups": ["Everyone"],
+      "icon": "compass",
+      "fullscreen": true,
+      "html": "{{generatedHtmlFile}}"
+    },
+    "strip_fields": ["appUrl"],
+    "source_html": "output/research-command-center.html"
+  },
+  "build": {
+    "template": "template.html",
+    "output": "output/research-command-center.html"
+  }
+}

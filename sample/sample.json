@@ -1,0 +1,4323 @@
+{
+ "results": [
+  {
+   "id": "demo0001",
+   "title": "Aldridge Capital - Performance Report - 2026-09-15",
+   "webUrl": "https://example.invalid/note/1",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-09-15T12:00:00+00:00",
+   "updatedAt": "2026-09-15T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Aldridge Capital",
+     "name": "Aldridge Capital"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Aldridge Capital Fund IV",
+     "name": "Aldridge Capital Fund IV"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-09-15"
+  },
+  {
+   "id": "demo0002",
+   "title": "Aldridge Capital - IC Memo - 2026-03-17",
+   "webUrl": "https://example.invalid/note/2",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-03-17T12:00:00+00:00",
+   "updatedAt": "2026-03-17T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "Manager Write Up"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-03-17"
+  },
+  {
+   "id": "demo0003",
+   "title": "Aldridge Capital - Performance Report - 2026-10-16",
+   "webUrl": "https://example.invalid/note/3",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-10-16T12:00:00+00:00",
+   "updatedAt": "2026-10-16T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-10-16"
+  },
+  {
+   "id": "demo0004",
+   "title": "Aldridge Capital - Manager Write Up - 2026-11-06",
+   "webUrl": "https://example.invalid/note/4",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-11-06T12:00:00+00:00",
+   "updatedAt": "2026-11-06T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-11-06"
+  },
+  {
+   "id": "demo0005",
+   "title": "Aldridge Capital - Email - 2026-02-28",
+   "webUrl": "https://example.invalid/note/5",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-02-28T12:00:00+00:00",
+   "updatedAt": "2026-02-28T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Call"
+   ],
+   "noteManagers": [
+    {
+     "id": "Aldridge Capital",
+     "name": "Aldridge Capital"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-02-28"
+  },
+  {
+   "id": "demo0006",
+   "title": "Aldridge Capital - Manager Write Up - 2026-02-12",
+   "webUrl": "https://example.invalid/note/6",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-02-12T12:00:00+00:00",
+   "updatedAt": "2026-02-12T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "Manager Write Up"
+   ],
+   "noteManagers": [
+    {
+     "id": "Aldridge Capital",
+     "name": "Aldridge Capital"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Aldridge Capital Fund IV",
+     "name": "Aldridge Capital Fund IV"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-02-12"
+  },
+  {
+   "id": "demo0007",
+   "title": "Aldridge Capital - Manager Letter - 2026-03-04",
+   "webUrl": "https://example.invalid/note/7",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-03-04T12:00:00+00:00",
+   "updatedAt": "2026-03-04T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [
+    {
+     "id": "Aldridge Capital",
+     "name": "Aldridge Capital"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Aldridge Capital Fund IV",
+     "name": "Aldridge Capital Fund IV"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-03-04"
+  },
+  {
+   "id": "demo0008",
+   "title": "Aldridge Capital - IC Memo - 2026-08-31",
+   "webUrl": "https://example.invalid/note/8",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-08-31T12:00:00+00:00",
+   "updatedAt": "2026-08-31T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Aldridge Capital",
+     "name": "Aldridge Capital"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Aldridge Capital Fund IV",
+     "name": "Aldridge Capital Fund IV"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-08-31"
+  },
+  {
+   "id": "demo0009",
+   "title": "Aldridge Capital - In-Person - 2026-07-07",
+   "webUrl": "https://example.invalid/note/9",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-07-07T12:00:00+00:00",
+   "updatedAt": "2026-07-07T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "In-Person"
+   ],
+   "noteManagers": [
+    {
+     "id": "Aldridge Capital",
+     "name": "Aldridge Capital"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-07-07"
+  },
+  {
+   "id": "demo0010",
+   "title": "Aldridge Capital - Performance Report - 2026-03-26",
+   "webUrl": "https://example.invalid/note/10",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-03-26T12:00:00+00:00",
+   "updatedAt": "2026-03-26T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-03-26"
+  },
+  {
+   "id": "demo0011",
+   "title": "Aldridge Capital - Manager Letter - 2026-06-05",
+   "webUrl": "https://example.invalid/note/11",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-06-05T12:00:00+00:00",
+   "updatedAt": "2026-06-05T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Aldridge Capital",
+     "name": "Aldridge Capital"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Aldridge Capital Fund IV",
+     "name": "Aldridge Capital Fund IV"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-06-05"
+  },
+  {
+   "id": "demo0012",
+   "title": "Aldridge Capital - In-Person - 2026-10-29",
+   "webUrl": "https://example.invalid/note/12",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-10-29T12:00:00+00:00",
+   "updatedAt": "2026-10-29T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Email"
+   ],
+   "noteManagers": [
+    {
+     "id": "Aldridge Capital",
+     "name": "Aldridge Capital"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Aldridge Capital Fund IV",
+     "name": "Aldridge Capital Fund IV"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-10-29"
+  },
+  {
+   "id": "demo0013",
+   "title": "Aldridge Capital - Background Check - 2026-04-17",
+   "webUrl": "https://example.invalid/note/13",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-04-17T12:00:00+00:00",
+   "updatedAt": "2026-04-17T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "Background Check"
+   ],
+   "noteManagers": [
+    {
+     "id": "Aldridge Capital",
+     "name": "Aldridge Capital"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Aldridge Capital Fund IV",
+     "name": "Aldridge Capital Fund IV"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-04-17"
+  },
+  {
+   "id": "demo0014",
+   "title": "Aldridge Capital - In-Person - 2026-03-24",
+   "webUrl": "https://example.invalid/note/14",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-03-24T12:00:00+00:00",
+   "updatedAt": "2026-03-24T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Email"
+   ],
+   "noteManagers": [
+    {
+     "id": "Aldridge Capital",
+     "name": "Aldridge Capital"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-03-24"
+  },
+  {
+   "id": "demo0015",
+   "title": "Aldridge Capital - Manager Letter - 2026-05-15",
+   "webUrl": "https://example.invalid/note/15",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-05-15T12:00:00+00:00",
+   "updatedAt": "2026-05-15T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [
+    {
+     "id": "Aldridge Capital",
+     "name": "Aldridge Capital"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Aldridge Capital Fund IV",
+     "name": "Aldridge Capital Fund IV"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-05-15"
+  },
+  {
+   "id": "demo0016",
+   "title": "Aldridge Capital - Background Check - 2026-02-23",
+   "webUrl": "https://example.invalid/note/16",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-02-23T12:00:00+00:00",
+   "updatedAt": "2026-02-23T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "Background Check"
+   ],
+   "noteManagers": [
+    {
+     "id": "Aldridge Capital",
+     "name": "Aldridge Capital"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Aldridge Capital Fund IV",
+     "name": "Aldridge Capital Fund IV"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-02-23"
+  },
+  {
+   "id": "demo0017",
+   "title": "Aldridge Capital - Manager Write Up - 2026-10-20",
+   "webUrl": "https://example.invalid/note/17",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-10-20T12:00:00+00:00",
+   "updatedAt": "2026-10-20T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Aldridge Capital",
+     "name": "Aldridge Capital"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Aldridge Capital Fund IV",
+     "name": "Aldridge Capital Fund IV"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-10-20"
+  },
+  {
+   "id": "demo0018",
+   "title": "Aldridge Capital - Background Check - 2026-07-20",
+   "webUrl": "https://example.invalid/note/18",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-07-20T12:00:00+00:00",
+   "updatedAt": "2026-07-20T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "Background Check"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-07-20"
+  },
+  {
+   "id": "demo0019",
+   "title": "Beacon Crest Partners - Email - 2026-03-13",
+   "webUrl": "https://example.invalid/note/19",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-03-13T12:00:00+00:00",
+   "updatedAt": "2026-03-13T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "In-Person"
+   ],
+   "noteManagers": [
+    {
+     "id": "Beacon Crest Partners",
+     "name": "Beacon Crest Partners"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Beacon Crest Partners XIII",
+     "name": "Beacon Crest Partners XIII"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-03-13"
+  },
+  {
+   "id": "demo0020",
+   "title": "Beacon Crest Partners - In-Person - 2026-05-14",
+   "webUrl": "https://example.invalid/note/20",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-05-14T12:00:00+00:00",
+   "updatedAt": "2026-05-14T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Call"
+   ],
+   "noteManagers": [
+    {
+     "id": "Beacon Crest Partners",
+     "name": "Beacon Crest Partners"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-05-14"
+  },
+  {
+   "id": "demo0021",
+   "title": "Beacon Crest Partners - Manager Letter - 2026-08-17",
+   "webUrl": "https://example.invalid/note/21",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-08-17T12:00:00+00:00",
+   "updatedAt": "2026-08-17T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Beacon Crest Partners",
+     "name": "Beacon Crest Partners"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-08-17"
+  },
+  {
+   "id": "demo0022",
+   "title": "Beacon Crest Partners - Email - 2026-03-02",
+   "webUrl": "https://example.invalid/note/22",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-03-02T12:00:00+00:00",
+   "updatedAt": "2026-03-02T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Call"
+   ],
+   "noteManagers": [
+    {
+     "id": "Beacon Crest Partners",
+     "name": "Beacon Crest Partners"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Beacon Crest Partners XIII",
+     "name": "Beacon Crest Partners XIII"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-03-02"
+  },
+  {
+   "id": "demo0023",
+   "title": "Beacon Crest Partners - Manager Letter - 2026-01-21",
+   "webUrl": "https://example.invalid/note/23",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-01-21T12:00:00+00:00",
+   "updatedAt": "2026-01-21T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [
+    {
+     "id": "Beacon Crest Partners",
+     "name": "Beacon Crest Partners"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Beacon Crest Partners XIII",
+     "name": "Beacon Crest Partners XIII"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-01-21"
+  },
+  {
+   "id": "demo0024",
+   "title": "Beacon Crest Partners - Manager Letter - 2026-03-27",
+   "webUrl": "https://example.invalid/note/24",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-03-27T12:00:00+00:00",
+   "updatedAt": "2026-03-27T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Beacon Crest Partners",
+     "name": "Beacon Crest Partners"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-03-27"
+  },
+  {
+   "id": "demo0025",
+   "title": "Beacon Crest Partners - Performance Report - 2026-07-19",
+   "webUrl": "https://example.invalid/note/25",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-07-19T12:00:00+00:00",
+   "updatedAt": "2026-07-19T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Beacon Crest Partners",
+     "name": "Beacon Crest Partners"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-07-19"
+  },
+  {
+   "id": "demo0026",
+   "title": "Beacon Crest Partners - In-Person - 2026-09-17",
+   "webUrl": "https://example.invalid/note/26",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-09-17T12:00:00+00:00",
+   "updatedAt": "2026-09-17T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Call"
+   ],
+   "noteManagers": [
+    {
+     "id": "Beacon Crest Partners",
+     "name": "Beacon Crest Partners"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Beacon Crest Partners XIII",
+     "name": "Beacon Crest Partners XIII"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-09-17"
+  },
+  {
+   "id": "demo0027",
+   "title": "Beacon Crest Partners - Background Check - 2026-07-21",
+   "webUrl": "https://example.invalid/note/27",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-07-21T12:00:00+00:00",
+   "updatedAt": "2026-07-21T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "Background Check"
+   ],
+   "noteManagers": [
+    {
+     "id": "Beacon Crest Partners",
+     "name": "Beacon Crest Partners"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Beacon Crest Partners XIII",
+     "name": "Beacon Crest Partners XIII"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-07-21"
+  },
+  {
+   "id": "demo0028",
+   "title": "Beacon Crest Partners - Performance Report - 2026-08-01",
+   "webUrl": "https://example.invalid/note/28",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-08-01T12:00:00+00:00",
+   "updatedAt": "2026-08-01T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [
+    {
+     "id": "Beacon Crest Partners",
+     "name": "Beacon Crest Partners"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Beacon Crest Partners XIII",
+     "name": "Beacon Crest Partners XIII"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-08-01"
+  },
+  {
+   "id": "demo0029",
+   "title": "Beacon Crest Partners - DDQ - 2026-11-17",
+   "webUrl": "https://example.invalid/note/29",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-11-17T12:00:00+00:00",
+   "updatedAt": "2026-11-17T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "Background Check"
+   ],
+   "noteManagers": [
+    {
+     "id": "Beacon Crest Partners",
+     "name": "Beacon Crest Partners"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Beacon Crest Partners XIII",
+     "name": "Beacon Crest Partners XIII"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-11-17"
+  },
+  {
+   "id": "demo0030",
+   "title": "Beacon Crest Partners - Call - 2026-05-29",
+   "webUrl": "https://example.invalid/note/30",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-05-29T12:00:00+00:00",
+   "updatedAt": "2026-05-29T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Call"
+   ],
+   "noteManagers": [
+    {
+     "id": "Beacon Crest Partners",
+     "name": "Beacon Crest Partners"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Beacon Crest Partners XIII",
+     "name": "Beacon Crest Partners XIII"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Buyout",
+     "name": "Buyout"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-05-29"
+  },
+  {
+   "id": "demo0031",
+   "title": "Cobalt Ridge - Email - 2026-01-28",
+   "webUrl": "https://example.invalid/note/31",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-01-28T12:00:00+00:00",
+   "updatedAt": "2026-01-28T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Email"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-01-28"
+  },
+  {
+   "id": "demo0032",
+   "title": "Cobalt Ridge - Email - 2026-01-18",
+   "webUrl": "https://example.invalid/note/32",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-01-18T12:00:00+00:00",
+   "updatedAt": "2026-01-18T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "In-Person"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-01-18"
+  },
+  {
+   "id": "demo0033",
+   "title": "Cobalt Ridge - Background Check - 2026-03-17",
+   "webUrl": "https://example.invalid/note/33",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-03-17T12:00:00+00:00",
+   "updatedAt": "2026-03-17T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "Background Check"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-03-17"
+  },
+  {
+   "id": "demo0034",
+   "title": "Cobalt Ridge - Manager Write Up - 2026-05-27",
+   "webUrl": "https://example.invalid/note/34",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-05-27T12:00:00+00:00",
+   "updatedAt": "2026-05-27T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-05-27"
+  },
+  {
+   "id": "demo0035",
+   "title": "Cobalt Ridge - Manager Letter - 2026-01-31",
+   "webUrl": "https://example.invalid/note/35",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-01-31T12:00:00+00:00",
+   "updatedAt": "2026-01-31T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-01-31"
+  },
+  {
+   "id": "demo0036",
+   "title": "Cobalt Ridge - Manager Write Up - 2026-02-22",
+   "webUrl": "https://example.invalid/note/36",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-02-22T12:00:00+00:00",
+   "updatedAt": "2026-02-22T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "Manager Write Up"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-02-22"
+  },
+  {
+   "id": "demo0037",
+   "title": "Cobalt Ridge - IC Memo - 2026-02-28",
+   "webUrl": "https://example.invalid/note/37",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-02-28T12:00:00+00:00",
+   "updatedAt": "2026-02-28T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-02-28"
+  },
+  {
+   "id": "demo0038",
+   "title": "Cobalt Ridge - Manager Letter - 2026-04-07",
+   "webUrl": "https://example.invalid/note/38",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-04-07T12:00:00+00:00",
+   "updatedAt": "2026-04-07T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-04-07"
+  },
+  {
+   "id": "demo0039",
+   "title": "Cobalt Ridge - Manager Write Up - 2026-03-16",
+   "webUrl": "https://example.invalid/note/39",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-03-16T12:00:00+00:00",
+   "updatedAt": "2026-03-16T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "Manager Write Up"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-03-16"
+  },
+  {
+   "id": "demo0040",
+   "title": "Cobalt Ridge - Email - 2026-02-14",
+   "webUrl": "https://example.invalid/note/40",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-02-14T12:00:00+00:00",
+   "updatedAt": "2026-02-14T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Email"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-02-14"
+  },
+  {
+   "id": "demo0041",
+   "title": "Cobalt Ridge - In-Person - 2026-06-09",
+   "webUrl": "https://example.invalid/note/41",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-06-09T12:00:00+00:00",
+   "updatedAt": "2026-06-09T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Call"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-06-09"
+  },
+  {
+   "id": "demo0042",
+   "title": "Cobalt Ridge - Call - 2026-02-13",
+   "webUrl": "https://example.invalid/note/42",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-02-13T12:00:00+00:00",
+   "updatedAt": "2026-02-13T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "In-Person"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-02-13"
+  },
+  {
+   "id": "demo0043",
+   "title": "Cobalt Ridge - IC Memo - 2026-02-27",
+   "webUrl": "https://example.invalid/note/43",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-02-27T12:00:00+00:00",
+   "updatedAt": "2026-02-27T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-02-27"
+  },
+  {
+   "id": "demo0044",
+   "title": "Cobalt Ridge - DDQ - 2026-01-09",
+   "webUrl": "https://example.invalid/note/44",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-01-09T12:00:00+00:00",
+   "updatedAt": "2026-01-09T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-01-09"
+  },
+  {
+   "id": "demo0045",
+   "title": "Cobalt Ridge - DDQ - 2026-03-15",
+   "webUrl": "https://example.invalid/note/45",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-03-15T12:00:00+00:00",
+   "updatedAt": "2026-03-15T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-03-15"
+  },
+  {
+   "id": "demo0046",
+   "title": "Cobalt Ridge - IC Memo - 2026-06-05",
+   "webUrl": "https://example.invalid/note/46",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-06-05T12:00:00+00:00",
+   "updatedAt": "2026-06-05T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-06-05"
+  },
+  {
+   "id": "demo0047",
+   "title": "Cobalt Ridge - In-Person - 2026-05-11",
+   "webUrl": "https://example.invalid/note/47",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-05-11T12:00:00+00:00",
+   "updatedAt": "2026-05-11T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Email"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-05-11"
+  },
+  {
+   "id": "demo0048",
+   "title": "Cobalt Ridge - Manager Letter - 2026-05-26",
+   "webUrl": "https://example.invalid/note/48",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-05-26T12:00:00+00:00",
+   "updatedAt": "2026-05-26T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-05-26"
+  },
+  {
+   "id": "demo0049",
+   "title": "Cobalt Ridge - Background Check - 2026-06-13",
+   "webUrl": "https://example.invalid/note/49",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-06-13T12:00:00+00:00",
+   "updatedAt": "2026-06-13T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-06-13"
+  },
+  {
+   "id": "demo0050",
+   "title": "Cobalt Ridge - DDQ - 2026-04-13",
+   "webUrl": "https://example.invalid/note/50",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-04-13T12:00:00+00:00",
+   "updatedAt": "2026-04-13T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-04-13"
+  },
+  {
+   "id": "demo0051",
+   "title": "Cobalt Ridge - DDQ - 2026-06-15",
+   "webUrl": "https://example.invalid/note/51",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-06-15T12:00:00+00:00",
+   "updatedAt": "2026-06-15T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-06-15"
+  },
+  {
+   "id": "demo0052",
+   "title": "Cobalt Ridge - IC Memo - 2026-03-25",
+   "webUrl": "https://example.invalid/note/52",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-03-25T12:00:00+00:00",
+   "updatedAt": "2026-03-25T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-03-25"
+  },
+  {
+   "id": "demo0053",
+   "title": "Cobalt Ridge - Manager Write Up - 2026-01-11",
+   "webUrl": "https://example.invalid/note/53",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-01-11T12:00:00+00:00",
+   "updatedAt": "2026-01-11T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "Manager Write Up"
+   ],
+   "noteManagers": [
+    {
+     "id": "Cobalt Ridge",
+     "name": "Cobalt Ridge"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Cobalt Ridge Credit II",
+     "name": "Cobalt Ridge Credit II"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Private Credit",
+     "name": "Private Credit"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-01-11"
+  },
+  {
+   "id": "demo0054",
+   "title": "Dunmore Ventures - Manager Write Up - 2026-01-24",
+   "webUrl": "https://example.invalid/note/54",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-01-24T12:00:00+00:00",
+   "updatedAt": "2026-01-24T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "Manager Write Up"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-01-24"
+  },
+  {
+   "id": "demo0055",
+   "title": "Dunmore Ventures - Manager Letter - 2026-02-21",
+   "webUrl": "https://example.invalid/note/55",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-02-21T12:00:00+00:00",
+   "updatedAt": "2026-02-21T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Dunmore Ventures",
+     "name": "Dunmore Ventures"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Venture",
+     "name": "Venture"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-02-21"
+  },
+  {
+   "id": "demo0056",
+   "title": "Dunmore Ventures - Manager Write Up - 2026-10-06",
+   "webUrl": "https://example.invalid/note/56",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-10-06T12:00:00+00:00",
+   "updatedAt": "2026-10-06T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Dunmore Ventures",
+     "name": "Dunmore Ventures"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Dunmore Ventures VII",
+     "name": "Dunmore Ventures VII"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Venture",
+     "name": "Venture"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-10-06"
+  },
+  {
+   "id": "demo0057",
+   "title": "Dunmore Ventures - Performance Report - 2026-07-06",
+   "webUrl": "https://example.invalid/note/57",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-07-06T12:00:00+00:00",
+   "updatedAt": "2026-07-06T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [
+    {
+     "id": "Dunmore Ventures",
+     "name": "Dunmore Ventures"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Dunmore Ventures VII",
+     "name": "Dunmore Ventures VII"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Venture",
+     "name": "Venture"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-07-06"
+  },
+  {
+   "id": "demo0058",
+   "title": "Dunmore Ventures - Email - 2026-11-13",
+   "webUrl": "https://example.invalid/note/58",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-11-13T12:00:00+00:00",
+   "updatedAt": "2026-11-13T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Call"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-11-13"
+  },
+  {
+   "id": "demo0059",
+   "title": "Dunmore Ventures - Manager Letter - 2026-03-13",
+   "webUrl": "https://example.invalid/note/59",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-03-13T12:00:00+00:00",
+   "updatedAt": "2026-03-13T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [
+    {
+     "id": "Dunmore Ventures",
+     "name": "Dunmore Ventures"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Dunmore Ventures VII",
+     "name": "Dunmore Ventures VII"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Venture",
+     "name": "Venture"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-03-13"
+  },
+  {
+   "id": "demo0060",
+   "title": "Dunmore Ventures - DDQ - 2026-03-17",
+   "webUrl": "https://example.invalid/note/60",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-03-17T12:00:00+00:00",
+   "updatedAt": "2026-03-17T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [
+    {
+     "id": "Dunmore Ventures",
+     "name": "Dunmore Ventures"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Dunmore Ventures VII",
+     "name": "Dunmore Ventures VII"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Venture",
+     "name": "Venture"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-03-17"
+  },
+  {
+   "id": "demo0061",
+   "title": "Dunmore Ventures - DDQ - 2026-05-08",
+   "webUrl": "https://example.invalid/note/61",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-05-08T12:00:00+00:00",
+   "updatedAt": "2026-05-08T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [
+    {
+     "id": "Dunmore Ventures",
+     "name": "Dunmore Ventures"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Dunmore Ventures VII",
+     "name": "Dunmore Ventures VII"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Venture",
+     "name": "Venture"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-05-08"
+  },
+  {
+   "id": "demo0062",
+   "title": "Dunmore Ventures - IC Memo - 2026-04-25",
+   "webUrl": "https://example.invalid/note/62",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-04-25T12:00:00+00:00",
+   "updatedAt": "2026-04-25T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-04-25"
+  },
+  {
+   "id": "demo0063",
+   "title": "Dunmore Ventures - Call - 2026-07-04",
+   "webUrl": "https://example.invalid/note/63",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-07-04T12:00:00+00:00",
+   "updatedAt": "2026-07-04T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "In-Person"
+   ],
+   "noteManagers": [
+    {
+     "id": "Dunmore Ventures",
+     "name": "Dunmore Ventures"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Venture",
+     "name": "Venture"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-07-04"
+  },
+  {
+   "id": "demo0064",
+   "title": "Eastfield Real Assets - Background Check - 2026-06-16",
+   "webUrl": "https://example.invalid/note/64",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-06-16T12:00:00+00:00",
+   "updatedAt": "2026-06-16T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "Background Check"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-06-16"
+  },
+  {
+   "id": "demo0065",
+   "title": "Eastfield Real Assets - Email - 2026-05-20",
+   "webUrl": "https://example.invalid/note/65",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-05-20T12:00:00+00:00",
+   "updatedAt": "2026-05-20T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Call"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-05-20"
+  },
+  {
+   "id": "demo0066",
+   "title": "Eastfield Real Assets - Call - 2026-11-29",
+   "webUrl": "https://example.invalid/note/66",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-11-29T12:00:00+00:00",
+   "updatedAt": "2026-11-29T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "In-Person"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Eastfield Core Property",
+     "name": "Eastfield Core Property"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-11-29"
+  },
+  {
+   "id": "demo0067",
+   "title": "Eastfield Real Assets - Email - 2026-05-14",
+   "webUrl": "https://example.invalid/note/67",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-05-14T12:00:00+00:00",
+   "updatedAt": "2026-05-14T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Call"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Eastfield Core Property",
+     "name": "Eastfield Core Property"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-05-14"
+  },
+  {
+   "id": "demo0068",
+   "title": "Eastfield Real Assets - IC Memo - 2026-03-06",
+   "webUrl": "https://example.invalid/note/68",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-03-06T12:00:00+00:00",
+   "updatedAt": "2026-03-06T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-03-06"
+  },
+  {
+   "id": "demo0069",
+   "title": "Eastfield Real Assets - Performance Report - 2026-11-09",
+   "webUrl": "https://example.invalid/note/69",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-11-09T12:00:00+00:00",
+   "updatedAt": "2026-11-09T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Eastfield Core Property",
+     "name": "Eastfield Core Property"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-11-09"
+  },
+  {
+   "id": "demo0070",
+   "title": "Eastfield Real Assets - Email - 2026-10-19",
+   "webUrl": "https://example.invalid/note/70",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-10-19T12:00:00+00:00",
+   "updatedAt": "2026-10-19T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Call"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-10-19"
+  },
+  {
+   "id": "demo0071",
+   "title": "Eastfield Real Assets - Performance Report - 2026-05-23",
+   "webUrl": "https://example.invalid/note/71",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-05-23T12:00:00+00:00",
+   "updatedAt": "2026-05-23T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Eastfield Core Property",
+     "name": "Eastfield Core Property"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-05-23"
+  },
+  {
+   "id": "demo0072",
+   "title": "Eastfield Real Assets - Email - 2026-04-12",
+   "webUrl": "https://example.invalid/note/72",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-04-12T12:00:00+00:00",
+   "updatedAt": "2026-04-12T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Call"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Eastfield Core Property",
+     "name": "Eastfield Core Property"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-04-12"
+  },
+  {
+   "id": "demo0073",
+   "title": "Eastfield Real Assets - Performance Report - 2026-10-29",
+   "webUrl": "https://example.invalid/note/73",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-10-29T12:00:00+00:00",
+   "updatedAt": "2026-10-29T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Eastfield Core Property",
+     "name": "Eastfield Core Property"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-10-29"
+  },
+  {
+   "id": "demo0074",
+   "title": "Eastfield Real Assets - Manager Letter - 2026-08-05",
+   "webUrl": "https://example.invalid/note/74",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-08-05T12:00:00+00:00",
+   "updatedAt": "2026-08-05T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Eastfield Core Property",
+     "name": "Eastfield Core Property"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-08-05"
+  },
+  {
+   "id": "demo0075",
+   "title": "Eastfield Real Assets - Manager Write Up - 2026-11-08",
+   "webUrl": "https://example.invalid/note/75",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-11-08T12:00:00+00:00",
+   "updatedAt": "2026-11-08T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Eastfield Core Property",
+     "name": "Eastfield Core Property"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-11-08"
+  },
+  {
+   "id": "demo0076",
+   "title": "Eastfield Real Assets - Manager Write Up - 2026-01-17",
+   "webUrl": "https://example.invalid/note/76",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-01-17T12:00:00+00:00",
+   "updatedAt": "2026-01-17T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-01-17"
+  },
+  {
+   "id": "demo0077",
+   "title": "Eastfield Real Assets - Manager Letter - 2026-08-12",
+   "webUrl": "https://example.invalid/note/77",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-08-12T12:00:00+00:00",
+   "updatedAt": "2026-08-12T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Eastfield Core Property",
+     "name": "Eastfield Core Property"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-08-12"
+  },
+  {
+   "id": "demo0078",
+   "title": "Eastfield Real Assets - Manager Write Up - 2026-02-23",
+   "webUrl": "https://example.invalid/note/78",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-02-23T12:00:00+00:00",
+   "updatedAt": "2026-02-23T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "Manager Write Up"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-02-23"
+  },
+  {
+   "id": "demo0079",
+   "title": "Eastfield Real Assets - Manager Letter - 2026-03-17",
+   "webUrl": "https://example.invalid/note/79",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-03-17T12:00:00+00:00",
+   "updatedAt": "2026-03-17T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-03-17"
+  },
+  {
+   "id": "demo0080",
+   "title": "Eastfield Real Assets - DDQ - 2026-09-20",
+   "webUrl": "https://example.invalid/note/80",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-09-20T12:00:00+00:00",
+   "updatedAt": "2026-09-20T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "Background Check"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Eastfield Core Property",
+     "name": "Eastfield Core Property"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-09-20"
+  },
+  {
+   "id": "demo0081",
+   "title": "Eastfield Real Assets - Manager Letter - 2026-08-05",
+   "webUrl": "https://example.invalid/note/81",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-08-05T12:00:00+00:00",
+   "updatedAt": "2026-08-05T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-08-05"
+  },
+  {
+   "id": "demo0082",
+   "title": "Eastfield Real Assets - Performance Report - 2026-04-15",
+   "webUrl": "https://example.invalid/note/82",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-04-15T12:00:00+00:00",
+   "updatedAt": "2026-04-15T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [
+    {
+     "id": "Eastfield Real Assets",
+     "name": "Eastfield Real Assets"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Eastfield Core Property",
+     "name": "Eastfield Core Property"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Real Estate",
+     "name": "Real Estate"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-04-15"
+  },
+  {
+   "id": "demo0083",
+   "title": "Fairhaven Macro - Background Check - 2026-09-24",
+   "webUrl": "https://example.invalid/note/83",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-09-24T12:00:00+00:00",
+   "updatedAt": "2026-09-24T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Fairhaven Macro Fund",
+     "name": "Fairhaven Macro Fund"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-09-24"
+  },
+  {
+   "id": "demo0084",
+   "title": "Fairhaven Macro - Background Check - 2026-05-18",
+   "webUrl": "https://example.invalid/note/84",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-05-18T12:00:00+00:00",
+   "updatedAt": "2026-05-18T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-05-18"
+  },
+  {
+   "id": "demo0085",
+   "title": "Fairhaven Macro - Background Check - 2026-02-17",
+   "webUrl": "https://example.invalid/note/85",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-02-17T12:00:00+00:00",
+   "updatedAt": "2026-02-17T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Fairhaven Macro Fund",
+     "name": "Fairhaven Macro Fund"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-02-17"
+  },
+  {
+   "id": "demo0086",
+   "title": "Fairhaven Macro - IC Memo - 2026-07-10",
+   "webUrl": "https://example.invalid/note/86",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-07-10T12:00:00+00:00",
+   "updatedAt": "2026-07-10T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-07-10"
+  },
+  {
+   "id": "demo0087",
+   "title": "Fairhaven Macro - Email - 2026-02-17",
+   "webUrl": "https://example.invalid/note/87",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-02-17T12:00:00+00:00",
+   "updatedAt": "2026-02-17T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Email"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Fairhaven Macro Fund",
+     "name": "Fairhaven Macro Fund"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-02-17"
+  },
+  {
+   "id": "demo0088",
+   "title": "Fairhaven Macro - In-Person - 2026-08-14",
+   "webUrl": "https://example.invalid/note/88",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-08-14T12:00:00+00:00",
+   "updatedAt": "2026-08-14T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Email"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Fairhaven Macro Fund",
+     "name": "Fairhaven Macro Fund"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-08-14"
+  },
+  {
+   "id": "demo0089",
+   "title": "Fairhaven Macro - Performance Report - 2026-05-01",
+   "webUrl": "https://example.invalid/note/89",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-05-01T12:00:00+00:00",
+   "updatedAt": "2026-05-01T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-05-01"
+  },
+  {
+   "id": "demo0090",
+   "title": "Fairhaven Macro - Background Check - 2026-04-02",
+   "webUrl": "https://example.invalid/note/90",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-04-02T12:00:00+00:00",
+   "updatedAt": "2026-04-02T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Fairhaven Macro Fund",
+     "name": "Fairhaven Macro Fund"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-04-02"
+  },
+  {
+   "id": "demo0091",
+   "title": "Fairhaven Macro - Manager Write Up - 2026-07-25",
+   "webUrl": "https://example.invalid/note/91",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-07-25T12:00:00+00:00",
+   "updatedAt": "2026-07-25T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Fairhaven Macro Fund",
+     "name": "Fairhaven Macro Fund"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-07-25"
+  },
+  {
+   "id": "demo0092",
+   "title": "Fairhaven Macro - Performance Report - 2026-04-07",
+   "webUrl": "https://example.invalid/note/92",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-04-07T12:00:00+00:00",
+   "updatedAt": "2026-04-07T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-04-07"
+  },
+  {
+   "id": "demo0093",
+   "title": "Fairhaven Macro - Manager Write Up - 2026-04-14",
+   "webUrl": "https://example.invalid/note/93",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-04-14T12:00:00+00:00",
+   "updatedAt": "2026-04-14T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Fairhaven Macro Fund",
+     "name": "Fairhaven Macro Fund"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-04-14"
+  },
+  {
+   "id": "demo0094",
+   "title": "Fairhaven Macro - DDQ - 2026-03-16",
+   "webUrl": "https://example.invalid/note/94",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-03-16T12:00:00+00:00",
+   "updatedAt": "2026-03-16T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "Background Check"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Fairhaven Macro Fund",
+     "name": "Fairhaven Macro Fund"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-03-16"
+  },
+  {
+   "id": "demo0095",
+   "title": "Fairhaven Macro - Manager Write Up - 2026-07-22",
+   "webUrl": "https://example.invalid/note/95",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-07-22T12:00:00+00:00",
+   "updatedAt": "2026-07-22T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Fairhaven Macro Fund",
+     "name": "Fairhaven Macro Fund"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-07-22"
+  },
+  {
+   "id": "demo0096",
+   "title": "Fairhaven Macro - In-Person - 2026-04-18",
+   "webUrl": "https://example.invalid/note/96",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-04-18T12:00:00+00:00",
+   "updatedAt": "2026-04-18T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "In-Person"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Fairhaven Macro Fund",
+     "name": "Fairhaven Macro Fund"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-04-18"
+  },
+  {
+   "id": "demo0097",
+   "title": "Fairhaven Macro - Email - 2026-01-17",
+   "webUrl": "https://example.invalid/note/97",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-01-17T12:00:00+00:00",
+   "updatedAt": "2026-01-17T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "In-Person"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-01-17"
+  },
+  {
+   "id": "demo0098",
+   "title": "Fairhaven Macro - Manager Write Up - 2026-07-31",
+   "webUrl": "https://example.invalid/note/98",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-07-31T12:00:00+00:00",
+   "updatedAt": "2026-07-31T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-07-31"
+  },
+  {
+   "id": "demo0099",
+   "title": "Fairhaven Macro - Manager Write Up - 2026-09-24",
+   "webUrl": "https://example.invalid/note/99",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-09-24T12:00:00+00:00",
+   "updatedAt": "2026-09-24T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Fairhaven Macro Fund",
+     "name": "Fairhaven Macro Fund"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-09-24"
+  },
+  {
+   "id": "demo0100",
+   "title": "Fairhaven Macro - In-Person - 2026-02-13",
+   "webUrl": "https://example.invalid/note/100",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-02-13T12:00:00+00:00",
+   "updatedAt": "2026-02-13T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Email"
+   ],
+   "noteManagers": [
+    {
+     "id": "Fairhaven Macro",
+     "name": "Fairhaven Macro"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Hedge Funds",
+     "name": "Hedge Funds"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-02-13"
+  },
+  {
+   "id": "demo0101",
+   "title": "Granite Peak - In-Person - 2026-08-09",
+   "webUrl": "https://example.invalid/note/101",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-08-09T12:00:00+00:00",
+   "updatedAt": "2026-08-09T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "In-Person"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-08-09"
+  },
+  {
+   "id": "demo0102",
+   "title": "Granite Peak - Manager Write Up - 2026-06-23",
+   "webUrl": "https://example.invalid/note/102",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-06-23T12:00:00+00:00",
+   "updatedAt": "2026-06-23T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "Manager Write Up"
+   ],
+   "noteManagers": [
+    {
+     "id": "Granite Peak",
+     "name": "Granite Peak"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Infrastructure",
+     "name": "Infrastructure"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-06-23"
+  },
+  {
+   "id": "demo0103",
+   "title": "Granite Peak - In-Person - 2026-06-27",
+   "webUrl": "https://example.invalid/note/103",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-06-27T12:00:00+00:00",
+   "updatedAt": "2026-06-27T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Email"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-06-27"
+  },
+  {
+   "id": "demo0104",
+   "title": "Granite Peak - Email - 2026-04-30",
+   "webUrl": "https://example.invalid/note/104",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-04-30T12:00:00+00:00",
+   "updatedAt": "2026-04-30T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "In-Person"
+   ],
+   "noteManagers": [
+    {
+     "id": "Granite Peak",
+     "name": "Granite Peak"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Infrastructure",
+     "name": "Infrastructure"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-04-30"
+  },
+  {
+   "id": "demo0105",
+   "title": "Granite Peak - Background Check - 2026-11-14",
+   "webUrl": "https://example.invalid/note/105",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-11-14T12:00:00+00:00",
+   "updatedAt": "2026-11-14T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "Background Check"
+   ],
+   "noteManagers": [
+    {
+     "id": "Granite Peak",
+     "name": "Granite Peak"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Infrastructure",
+     "name": "Infrastructure"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-11-14"
+  },
+  {
+   "id": "demo0106",
+   "title": "Granite Peak - Call - 2026-03-18",
+   "webUrl": "https://example.invalid/note/106",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-03-18T12:00:00+00:00",
+   "updatedAt": "2026-03-18T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Call"
+   ],
+   "noteManagers": [
+    {
+     "id": "Granite Peak",
+     "name": "Granite Peak"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Infrastructure",
+     "name": "Infrastructure"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-03-18"
+  },
+  {
+   "id": "demo0107",
+   "title": "Granite Peak - Background Check - 2026-08-10",
+   "webUrl": "https://example.invalid/note/107",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-08-10T12:00:00+00:00",
+   "updatedAt": "2026-08-10T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "Background Check"
+   ],
+   "noteManagers": [
+    {
+     "id": "Granite Peak",
+     "name": "Granite Peak"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Granite Peak Infra III",
+     "name": "Granite Peak Infra III"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Infrastructure",
+     "name": "Infrastructure"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-08-10"
+  },
+  {
+   "id": "demo0108",
+   "title": "Granite Peak - Performance Report - 2026-03-28",
+   "webUrl": "https://example.invalid/note/108",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-03-28T12:00:00+00:00",
+   "updatedAt": "2026-03-28T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Granite Peak",
+     "name": "Granite Peak"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Granite Peak Infra III",
+     "name": "Granite Peak Infra III"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Infrastructure",
+     "name": "Infrastructure"
+    }
+   ],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-03-28"
+  },
+  {
+   "id": "demo0109",
+   "title": "Granite Peak - Call - 2026-08-14",
+   "webUrl": "https://example.invalid/note/109",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-08-14T12:00:00+00:00",
+   "updatedAt": "2026-08-14T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Call"
+   ],
+   "noteManagers": [
+    {
+     "id": "Granite Peak",
+     "name": "Granite Peak"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Granite Peak Infra III",
+     "name": "Granite Peak Infra III"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Infrastructure",
+     "name": "Infrastructure"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-08-14"
+  },
+  {
+   "id": "demo0110",
+   "title": "Granite Peak - Manager Letter - 2026-08-29",
+   "webUrl": "https://example.invalid/note/110",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-08-29T12:00:00+00:00",
+   "updatedAt": "2026-08-29T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Granite Peak",
+     "name": "Granite Peak"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Granite Peak Infra III",
+     "name": "Granite Peak Infra III"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Infrastructure",
+     "name": "Infrastructure"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-08-29"
+  },
+  {
+   "id": "demo0111",
+   "title": "Granite Peak - IC Memo - 2026-06-16",
+   "webUrl": "https://example.invalid/note/111",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-06-16T12:00:00+00:00",
+   "updatedAt": "2026-06-16T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Granite Peak",
+     "name": "Granite Peak"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Granite Peak Infra III",
+     "name": "Granite Peak Infra III"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Infrastructure",
+     "name": "Infrastructure"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-06-16"
+  },
+  {
+   "id": "demo0112",
+   "title": "Granite Peak - DDQ - 2026-05-24",
+   "webUrl": "https://example.invalid/note/112",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-05-24T12:00:00+00:00",
+   "updatedAt": "2026-05-24T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [
+    {
+     "id": "Granite Peak",
+     "name": "Granite Peak"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Infrastructure",
+     "name": "Infrastructure"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-05-24"
+  },
+  {
+   "id": "demo0113",
+   "title": "Granite Peak - Call - 2026-04-30",
+   "webUrl": "https://example.invalid/note/113",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-04-30T12:00:00+00:00",
+   "updatedAt": "2026-04-30T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "In-Person"
+   ],
+   "noteManagers": [
+    {
+     "id": "Granite Peak",
+     "name": "Granite Peak"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Granite Peak Infra III",
+     "name": "Granite Peak Infra III"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Infrastructure",
+     "name": "Infrastructure"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-04-30"
+  },
+  {
+   "id": "demo0114",
+   "title": "Granite Peak - Manager Letter - 2026-06-26",
+   "webUrl": "https://example.invalid/note/114",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-06-26T12:00:00+00:00",
+   "updatedAt": "2026-06-26T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [
+    {
+     "id": "Granite Peak",
+     "name": "Granite Peak"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Granite Peak Infra III",
+     "name": "Granite Peak Infra III"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Infrastructure",
+     "name": "Infrastructure"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-06-26"
+  },
+  {
+   "id": "demo0115",
+   "title": "Granite Peak - Background Check - 2026-08-25",
+   "webUrl": "https://example.invalid/note/115",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-08-25T12:00:00+00:00",
+   "updatedAt": "2026-08-25T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "Background Check"
+   ],
+   "noteManagers": [
+    {
+     "id": "Granite Peak",
+     "name": "Granite Peak"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Infrastructure",
+     "name": "Infrastructure"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-08-25"
+  },
+  {
+   "id": "demo0116",
+   "title": "Granite Peak - Performance Report - 2026-11-11",
+   "webUrl": "https://example.invalid/note/116",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-11-11T12:00:00+00:00",
+   "updatedAt": "2026-11-11T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-11-11"
+  },
+  {
+   "id": "demo0117",
+   "title": "Harbor Lane - Background Check - 2026-01-25",
+   "webUrl": "https://example.invalid/note/117",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-01-25T12:00:00+00:00",
+   "updatedAt": "2026-01-25T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [
+    {
+     "id": "Harbor Lane",
+     "name": "Harbor Lane"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Growth Equity",
+     "name": "Growth Equity"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-01-25"
+  },
+  {
+   "id": "demo0118",
+   "title": "Harbor Lane - DDQ - 2026-07-13",
+   "webUrl": "https://example.invalid/note/118",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-07-13T12:00:00+00:00",
+   "updatedAt": "2026-07-13T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": "Pending",
+   "noteEffectiveDate": "2026-07-13"
+  },
+  {
+   "id": "demo0119",
+   "title": "Harbor Lane - Manager Letter - 2026-04-02",
+   "webUrl": "https://example.invalid/note/119",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-04-02T12:00:00+00:00",
+   "updatedAt": "2026-04-02T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [
+    {
+     "id": "Harbor Lane",
+     "name": "Harbor Lane"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Harbor Lane Growth V",
+     "name": "Harbor Lane Growth V"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Growth Equity",
+     "name": "Growth Equity"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-04-02"
+  },
+  {
+   "id": "demo0120",
+   "title": "Harbor Lane - IC Memo - 2026-03-22",
+   "webUrl": "https://example.invalid/note/120",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-03-22T12:00:00+00:00",
+   "updatedAt": "2026-03-22T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "Manager Write Up"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-03-22"
+  },
+  {
+   "id": "demo0121",
+   "title": "Harbor Lane - DDQ - 2026-06-17",
+   "webUrl": "https://example.invalid/note/121",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-06-17T12:00:00+00:00",
+   "updatedAt": "2026-06-17T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [
+    {
+     "id": "Harbor Lane",
+     "name": "Harbor Lane"
+    }
+   ],
+   "noteFunds": [
+    {
+     "id": "Harbor Lane Growth V",
+     "name": "Harbor Lane Growth V"
+    }
+   ],
+   "noteAssetClasses": [
+    {
+     "id": "Growth Equity",
+     "name": "Growth Equity"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-06-17"
+  },
+  {
+   "id": "demo0122",
+   "title": "Harbor Lane - Performance Report - 2026-07-28",
+   "webUrl": "https://example.invalid/note/122",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-07-28T12:00:00+00:00",
+   "updatedAt": "2026-07-28T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Manager Letter"
+   ],
+   "noteManagers": [],
+   "noteFunds": [],
+   "noteAssetClasses": [],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-07-28"
+  },
+  {
+   "id": "demo0123",
+   "title": "Harbor Lane - In-Person - 2026-04-27",
+   "webUrl": "https://example.invalid/note/123",
+   "author": {
+    "id": "a",
+    "name": "Jordan Lee"
+   },
+   "createdAt": "2026-04-27T12:00:00+00:00",
+   "updatedAt": "2026-04-27T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Interaction"
+   ],
+   "noteSubType": [
+    "Call"
+   ],
+   "noteManagers": [
+    {
+     "id": "Harbor Lane",
+     "name": "Harbor Lane"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Growth Equity",
+     "name": "Growth Equity"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-04-27"
+  },
+  {
+   "id": "demo0124",
+   "title": "Harbor Lane - Manager Letter - 2026-04-30",
+   "webUrl": "https://example.invalid/note/124",
+   "author": {
+    "id": "a",
+    "name": "Alex Rivera"
+   },
+   "createdAt": "2026-04-30T12:00:00+00:00",
+   "updatedAt": "2026-04-30T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Manager Documents"
+   ],
+   "noteSubType": [
+    "Performance Report"
+   ],
+   "noteManagers": [
+    {
+     "id": "Harbor Lane",
+     "name": "Harbor Lane"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Growth Equity",
+     "name": "Growth Equity"
+    }
+   ],
+   "noteReviewStatus": null,
+   "noteEffectiveDate": "2026-04-30"
+  },
+  {
+   "id": "demo0125",
+   "title": "Harbor Lane - Manager Write Up - 2026-01-18",
+   "webUrl": "https://example.invalid/note/125",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-01-18T12:00:00+00:00",
+   "updatedAt": "2026-01-18T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Investment Research"
+   ],
+   "noteSubType": [
+    "IC Memo"
+   ],
+   "noteManagers": [
+    {
+     "id": "Harbor Lane",
+     "name": "Harbor Lane"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Growth Equity",
+     "name": "Growth Equity"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-01-18"
+  },
+  {
+   "id": "demo0126",
+   "title": "Harbor Lane - DDQ - 2026-05-25",
+   "webUrl": "https://example.invalid/note/126",
+   "author": {
+    "id": "a",
+    "name": "Sam Okafor"
+   },
+   "createdAt": "2026-05-25T12:00:00+00:00",
+   "updatedAt": "2026-05-25T12:00:00+00:00",
+   "type": "Note",
+   "noteNoteType": [
+    "Operational Due Diligence"
+   ],
+   "noteSubType": [
+    "DDQ"
+   ],
+   "noteManagers": [
+    {
+     "id": "Harbor Lane",
+     "name": "Harbor Lane"
+    }
+   ],
+   "noteFunds": [],
+   "noteAssetClasses": [
+    {
+     "id": "Growth Equity",
+     "name": "Growth Equity"
+    }
+   ],
+   "noteReviewStatus": "Complete",
+   "noteEffectiveDate": "2026-05-25"
+  }
+ ],
+ "hasNextPage": false
+}

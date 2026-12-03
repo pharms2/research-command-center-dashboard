@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""
+Build the Research Command Center from Bipsync searchResearch results.
+
+Input: one or more JSON files. Each is either a raw searchResearch response
+({"results": [...], "hasNextPage": ...}) or a plain list of result items, so
+every saved page can be passed as-is. Notes are de-duplicated by id.
+
+    python3 build_dashboard.py "pages/*.json"
+    python3 build_dashboard.py "sample/*.json" -o output/demo.html
+
+Output is a single static HTML file (no server, no network, no CDN). Open it
+from disk. Standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import glob
+import json
+import sys
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+HERE = Path(__file__).resolve().parent
+PLACEHOLDER = "/*__RESEARCH_DATA__*/null"
+
+
+def load_items(paths: list[str]) -> list[dict]:
+    files: list[str] = []
+    for p in paths:
+        files.extend(sorted(glob.glob(p)) or [p])
+    items: list[dict] = []
+    for f in files:
+        data = json.loads(Path(f).read_text(encoding="utf-8"))
+        items.extend(data["results"] if isinstance(data, dict) else data)
+    return items
+
+
+def refs(value) -> list[dict]:
+    return [{"id": x.get("id", ""), "name": x["name"]} for x in (value or []) if isinstance(x, dict) and x.get("name")]
+
+
+def normalize(items: list[dict], cfg: dict) -> tuple[list[dict], dict]:
+    open_reviews = set(cfg.get("review", {}).get("open", ["Pending"]))
+    seen: set[str] = set()
+    rows: list[dict] = []
+    skipped = {"duplicate": 0, "no_date": 0}
+
+    for it in items:
+        if it["id"] in seen:
+            skipped["duplicate"] += 1
+            continue
+        seen.add(it["id"])
+        date = it.get("noteEffectiveDate") or (it.get("createdAt") or "")[:10]
+        if not date:
+            skipped["no_date"] += 1
+            continue
+        author = it.get("author") or {}
+        review = it.get("noteReviewStatus")
+        review = review[0] if isinstance(review, list) and review else (review or "")
+        types = it.get("noteNoteType") or []
+        rows.append({
+            "id": it["id"],
+            "title": it.get("title") or "(untitled)",
+            "url": it.get("webUrl") or cfg["note_url"].replace("{id}", it["id"]),
+            "date": date[:10],
+            "updated": (it.get("updatedAt") or "")[:10],
+            "author": author.get("name") or "Unknown",
+            "types": types or ["Untyped"],
+            "subTypes": it.get("noteSubType") or [],
+            "managers": [m["name"] for m in refs(it.get("noteManagers"))],
+            "funds": [f["name"] for f in refs(it.get("noteFunds"))],
+            "assetClasses": [a["name"] for a in refs(it.get("noteAssetClasses"))],
+            "topics": [t["name"] for t in refs(it.get("noteTopics"))],
+            "review": review,
+            "reviewOpen": review in open_reviews,
+            "untagged": not (it.get("noteManagers") or it.get("noteFunds") or it.get("noteAssetClasses")),
+        })
+    rows.sort(key=lambda r: (r["date"], r["title"]))
+    return rows, skipped
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("inputs", nargs="+", help="searchResearch result files (globs allowed)")
+    ap.add_argument("-o", "--output", default=None, help="default: build.output in config.json")
+    ap.add_argument("--config", default=str(HERE / "config.json"))
+    ap.add_argument("--as-of", default=None, help="YYYY-MM-DD used for recency and staleness (default: today, New York)")
+    args = ap.parse_args()
+
+    cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
+    rows, skipped = normalize(load_items(args.inputs), cfg)
+    if not rows:
+        print("No usable notes found in the input.", file=sys.stderr)
+        return 1
+
+    now = dt.datetime.now(ZoneInfo("America/New_York"))
+    as_of = args.as_of or now.strftime("%Y-%m-%d")
+    data = {
+        "generatedAt": dt.datetime.now().isoformat(timespec="seconds"),
+        "generatedLabel": now.strftime("Data as of %b %-d, %Y %-I:%M %p %Z"),
+        "asOf": as_of,
+        "coolingDays": cfg["coverage"]["cooling_days"],
+        "staleDays": cfg["coverage"]["stale_days"],
+        "recentDays": cfg.get("recent_days", 30),
+        "rows": rows,
+    }
+    bcfg = cfg["build"]
+    template = (HERE / bcfg["template"]).read_text(encoding="utf-8")
+    if PLACEHOLDER not in template:
+        print("Template is missing the data placeholder.", file=sys.stderr)
+        return 1
+    payload = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
+    out = HERE / (args.output or bcfg["output"])
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(template.replace(PLACEHOLDER, payload), encoding="utf-8")
+
+    print(f"Wrote {out}")
+    print(f"  {len(rows)} notes, {rows[0]['date']} to {rows[-1]['date']}")
+    print(f"  managers {len({m for r in rows for m in r['managers']})}, funds {len({f for r in rows for f in r['funds']})}, authors {len({r['author'] for r in rows})}")
+    print(f"  open reviews {sum(r['reviewOpen'] for r in rows)}, untagged {sum(r['untagged'] for r in rows)}")
+    print(f"  skipped: {skipped}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
