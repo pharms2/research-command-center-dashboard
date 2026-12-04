@@ -198,9 +198,9 @@
 </main>
 </div>
 <script>
-const DATA=/*__RESEARCH_DATA__*/null;
 (function(){
 "use strict";
+const DATA=/*__RESEARCH_DATA__*/null;
 const ROWS=DATA.rows, ASOF=new Date(DATA.asOf+"T00:00:00");
 const $=id=>document.getElementById(id);
 const DAY=864e5, PAGE=25;
@@ -486,7 +486,9 @@ $("to").onchange=e=>{state.to=e.target.value;state.page=0;render()};
 $("q").oninput=e=>{state.q=e.target.value;state.page=0;render()};
 $("prev").onclick=()=>{state.page--;render()};$("next").onclick=()=>{state.page++;render()};
 $("reset").onclick=()=>{state.sel={};state.from=state.to=state.q="";state.page=0;$("from").value=$("to").value=$("q").value="";render()};
-let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(render,150)});
+// the host app may run this script again when you navigate back: drop the previous run's listener so renders are not duplicated
+let rz;if(window.__rccResize)removeEventListener("resize",window.__rccResize);
+window.__rccResize=()=>{clearTimeout(rz);rz=setTimeout(render,150)};addEventListener("resize",window.__rccResize);
 try{const h0=location.hash.slice(1);if(TABS.some(x=>x[0]===h0))state.tab=h0}catch(e){}
 render();
 })();
