@@ -52,6 +52,7 @@
 #rc .btn[aria-pressed=true]{background:var(--gray-900);color:var(--white);border-color:var(--gray-900)}
 #rc .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
 #rc .card{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;background:var(--panel);border-radius:4px;border:0;border-left:4px solid var(--c);padding:16px;box-shadow:var(--light-shadow);text-align:left;width:100%}
+#rc button.card{cursor:pointer;font:inherit}
 #rc button.card:hover{background:var(--gray-50)}
 #rc .card .lbl{font:500 14px/18px var(--sans);letter-spacing:.015em;color:var(--ink2)}
 #rc .card .val{font:700 30px/32px var(--display);letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;margin:4px 0}
@@ -241,8 +242,8 @@ function renderCards(rows){
   const stale=[...mgrs.values()].filter(d=>daysAgo(d)>DATA.staleDays).length;
   const recent=rows.filter(r=>r.date<=DATA.asOf&&daysAgo(r.date)<=DATA.recentDays).length;
   const open=rows.filter(r=>r.reviewOpen).length, untagged=rows.filter(r=>r.untagged).length;
-  const card=(cls,lbl,val,sub,quick)=>h("button",{class:"card",type:"button","aria-pressed":quick?String(state.quick===quick):false,style:"--c:var(--"+cls+")",
-    onclick:quick?()=>{state.quick=state.quick===quick?null:quick;state.page=0;render()}:null},
+  const card=(cls,lbl,val,sub,quick)=>h(quick?"button":"div",quick?{class:"card",type:"button","aria-pressed":String(state.quick===quick),style:"--c:var(--"+cls+")",
+    onclick:()=>{state.quick=state.quick===quick?null:quick;state.page=0;render()}}:{class:"card",style:"--c:var(--"+cls+")"},
     h("div",{class:"lbl"},lbl),h("div",{class:"val"},fmt(val)),h("div",{class:"sub"},sub));
   $("cards").replaceChildren(
     card("c1","Notes in view",rows.length,"matching current filters"),
