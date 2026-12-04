@@ -213,8 +213,20 @@ def merge_item(existing: dict, cfg: dict, item: dict) -> dict:
     for old in cfg.get("retire_item_keys", []):  # a renamed page: drop its old key in the same request
         if old != item_key:
             section["items"].pop(old, None)
+    if cfg.get("sort_items_alphabetically"):
+        sort_items(section["items"], int(cfg.get("order_step", 10)))
     strip_fields(merged, cfg.get("strip_fields", []))
     return merged
+
+
+def sort_items(items: dict, step: int) -> None:
+    """Re-number the pages in a section alphabetically by name (App Engine shows pages by their `order` value), and list them in that order too."""
+    ranked = sorted(items.items(), key=lambda kv: (str((kv[1] or {}).get("name") or kv[0]).casefold(), kv[0]))
+    for i, (_, page) in enumerate(ranked):
+        if isinstance(page, dict):
+            page["order"] = i * step
+    items.clear()
+    items.update(ranked)
 
 
 def find_html(node, html_marker: str) -> bool:
@@ -289,8 +301,8 @@ def main() -> int:
         summary = f"{describe(payload)}, {len(kept)} other page(s) kept"
 
         if args.preview_merge:
-            items = list(payload[section_key]["items"])
-            print(f"PREVIEW MERGE OK (nothing posted): {summary}. Section '{section_key}' would hold: {', '.join(items)}.")
+            items = [f"{v.get('name', k)} (order {v.get('order')})" for k, v in payload[section_key]["items"].items()]
+            print(f"PREVIEW MERGE OK (nothing posted): {summary}. Section '{section_key}' would hold: {'; '.join(items)}.")
             return 0
 
         status, text = request("POST", url, body=payload, headers=auth, timeout=timeout)
