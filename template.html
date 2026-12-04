@@ -96,10 +96,18 @@
 #rc .fbtn{flex:none;background:none;border:1px solid var(--gray-300);border-radius:4px;padding:0 8px;margin-left:0;font:500 12px/15px var(--sans);color:var(--gray-700)}
 #rc .fbtn.on{background:var(--bipsync-green-90l,#E6F6EF);border-color:var(--bipsync-green);color:var(--gray-900)}
 #rc .fbtn:hover{color:var(--ink);border-color:var(--gray-500);background:var(--gray-50)}
-#rc .grp table{table-layout:fixed;width:100%}
-#rc .grp :is(th,td):nth-child(2){width:200px}
+#rc .grp{overflow-x:auto}
+#rc .grp table{table-layout:fixed;width:100%;min-width:1020px}
+#rc .grp :is(th,td):nth-child(2){width:100px}
 #rc .grp :is(th,td):nth-child(3){width:150px}
-#rc .grp :is(th,td):nth-child(4){width:110px}
+#rc .grp :is(th,td):nth-child(4){width:130px}
+#rc .grp :is(th,td):nth-child(5){width:64px}
+#rc .grp :is(th,td):nth-child(n+6):nth-child(-n+8){width:84px}
+#rc .grp :is(th,td):nth-child(9){width:96px}
+#rc .dlt{font-weight:500;white-space:nowrap}
+#rc .dlt.up{color:var(--bipsync-green-30d)}
+#rc .dlt.down{color:var(--error-red)}
+#rc .dlt.flat{color:var(--ink2);font-weight:400}
 #rc .cap{color:var(--ink2);font-size:12px;padding:0 24px 16px}
 #rc .bar{display:inline-block;height:8px;border-radius:4px;background:var(--bipsync-green-30d);vertical-align:middle}
 </style>
@@ -328,22 +336,43 @@ const recLink=(name,url)=>url?h("a",{href:url,target:"_blank",rel:"noopener"},na
 const filterBtn=(k,name)=>{const on=state.sel[k]===name;return h("button",{type:"button",class:"fbtn"+(on?" on":""),"aria-pressed":String(on),title:(on?"Remove filter: ":"Filter this page to ")+name,"aria-label":(on?"Remove filter ":"Filter this page to ")+name,onclick:()=>{if(state.sel[k]===name)delete state.sel[k];else state.sel[k]=name;state.page=0;render()}},on?"Filtered \u2713":"Filter")};
 const noteLink=r=>h("a",{href:r.url,target:"_blank",rel:"noopener"},r.title);
 
+// ---- shared per-group stats: first/last note, share of notes, % change vs the previous equal window (30/60/90 days)
+const WINS=[30,60,90];
+function newAcc(name){return{name,url:"",count:0,first:"",last:"",w:WINS.map(()=>[0,0])}}
+function addAcc(x,r){x.count++;
+  if(r.date>DATA.asOf)return;
+  if(!x.first||r.date<x.first)x.first=r.date;if(r.date>x.last)x.last=r.date;
+  const a=daysAgo(r.date);WINS.forEach((n,i)=>{if(a<n)x.w[i][0]++;else if(a<2*n)x.w[i][1]++})}
+function finishAcc(x){return{...x,share:x.count,days:x.last?daysAgo(x.last):9999,age:x.first?daysAgo(x.first):-1,
+  ...Object.fromEntries(WINS.map((n,i)=>["d"+n,x.w[i][1]?(x.w[i][0]-x.w[i][1])/x.w[i][1]:(x.w[i][0]?Infinity:null)]))}}
+const dltCell=(v,cur,prev,n)=>{const t=`Last ${n}d: ${cur} notes \u00b7 previous ${n}d: ${prev}`;
+  if(v===null)return h("span",{class:"dlt flat",title:t},"\u2013");
+  if(v===Infinity)return h("span",{class:"dlt up",title:t},"new");
+  const p=Math.round(v*100);return h("span",{class:"dlt "+(p>0?"up":p<0?"down":"flat"),title:t},(p>0?"+":"")+p+"%")};
+const statCols=(list,total)=>[
+  {k:"age",l:"First note",f:x=>h("span",{class:"nw"},x.first||"\u2013")},
+  {k:"days",l:"Last note",f:x=>h("span",{class:"nw"},x.last?x.last+" ("+x.days+"d)":"Upcoming only")}];
+const shareCol=total=>({k:"share",l:"Share",num:true,f:x=>total?(x.count/total*100).toFixed(x.count/total<.1?1:0)+"%":"\u2013"});
+const deltaCols=()=>WINS.map((n,i)=>({k:"d"+n,l:"\u0394 "+n+"d",num:true,f:x=>dltCell(x["d"+n],x.w[i][0],x.w[i][1],n)}));
+const sortNum=(av,bv)=>(av===null?-Infinity:av)-(bv===null?-Infinity:bv)||0;
+
 // ---- manager coverage
 let covSort=["days",-1];
 function renderCoverage(rows){
   const m=new Map();
-  for(const r of rows)for(const n of r.managers){const x=m.get(n)||{name:n,url:"",count:0,last:"",recent:0};
+  for(const r of rows)for(const n of r.managers){const x=m.get(n)||newAcc(n);
     if(!x.url)x.url=r.managerUrls[r.managers.indexOf(n)]||"";
-    x.count++;if(r.date<=DATA.asOf){if(r.date>x.last)x.last=r.date;if(daysAgo(r.date)<=DATA.recentDays)x.recent++}m.set(n,x)}
-  const list=[...m.values()].map(x=>({...x,days:x.last?daysAgo(x.last):9999}));
-  list.sort((a,b)=>{const[k,d]=covSort;const av=a[k],bv=b[k];return(typeof av==="string"?av.localeCompare(bv):av-bv)*d});
+    addAcc(x,r);m.set(n,x)}
+  const list=[...m.values()].map(finishAcc);
+  list.sort((a,b)=>{const[k,d]=covSort;const av=a[k],bv=b[k];return(typeof av==="string"?av.localeCompare(bv):sortNum(av,bv))*d||b.count-a.count});
   const status=d=>d>DATA.staleDays?["bad","Stale"]:d>DATA.coolingDays?["warn","Cooling"]:["ok","Active"];
-  $("covnote").textContent=`Cooling >${DATA.coolingDays}d · Stale >${DATA.staleDays}d since last note`;
-  const maxc=Math.max(1,...list.map(x=>x.count));
-  $("coverage").replaceChildren(mkTable([
+  $("covnote").textContent=`Cooling >${DATA.coolingDays}d \u00b7 Stale >${DATA.staleDays}d since last note \u00b7 \u0394 = notes in the last N days vs the previous N days`;
+  const maxc=Math.max(1,...list.map(x=>x.count));const total=rows.filter(r=>r.managers.length).length;
+  $("coverage").classList.add("grp");$("coverage").replaceChildren(mkTable([
     {k:"name",l:"Manager",f:x=>h("span",{class:"namecell"},h("span",{class:"nm"},recLink(x.name,x.url)),filterBtn("managers",x.name))},
-    {k:"days",l:"Last note",f:x=>h("span",{class:"nw"},x.last?x.last+" ("+x.days+"d)":"Upcoming only")},
+    ...statCols(),
     {k:"count",l:"Notes",num:true,f:x=>h("span",null,h("span",{class:"bar",style:`width:${Math.max(4,x.count/maxc*60)}px;margin-right:6px`}),x.count)},
+    shareCol(total),...deltaCols(),
     {k:"days",l:"Status",f:x=>{const[c,t]=status(x.days);return h("span",{class:"pill "+c},t)}}],
     list,covSort,k=>{covSort=[k,covSort[0]===k?-covSort[1]:(k==="name"?1:-1)];renderCoverage(rows)},"No managers in view."));
 }
@@ -362,18 +391,19 @@ function renderQueue(rows){
 const grpSort={};
 function renderGroup(id,rows,k,urlKey,empty){
   const m=new Map();
-  for(const r of rows)vals(r,k).forEach((n,i)=>{const x=m.get(n)||{name:n,url:"",count:0,last:""};
+  for(const r of rows)vals(r,k).forEach((n,i)=>{const x=m.get(n)||newAcc(n);
     if(!x.url&&urlKey&&r[urlKey])x.url=r[urlKey][i]||"";
-    x.count++;if(r.date<=DATA.asOf&&r.date>x.last)x.last=r.date;m.set(n,x)});
-  const list=[...m.values()].map(x=>({...x,days:x.last?daysAgo(x.last):9999}));
+    addAcc(x,r);m.set(n,x)});
+  const list=[...m.values()].map(finishAcc);
   const st=grpSort[id]||(grpSort[id]=["count",-1]);
-  list.sort((a,b)=>{const[sk,d]=st;const av=a[sk],bv=b[sk];return(typeof av==="string"?av.localeCompare(bv):av-bv)*d||b.count-a.count});
+  list.sort((a,b)=>{const[sk,d]=st;const av=a[sk],bv=b[sk];return(typeof av==="string"?av.localeCompare(bv):sortNum(av,bv))*d||b.count-a.count});
   const status=d=>d>DATA.staleDays?["bad","Stale"]:d>DATA.coolingDays?["warn","Cooling"]:["ok","Active"];
-  const maxc=Math.max(1,...list.map(x=>x.count));
+  const maxc=Math.max(1,...list.map(x=>x.count));const total=rows.length;
   $(id).classList.add("grp");$(id).replaceChildren(mkTable([
     {k:"name",l:"Name",f:x=>h("span",{class:"namecell"},h("span",{class:"nm"},x.url?recLink(x.name,x.url):x.name),filterBtn(k,x.name))},
-    {k:"days",l:"Last note",f:x=>h("span",{class:"nw"},x.last?x.last+" ("+x.days+"d)":"Upcoming only")},
+    ...statCols(),
     {k:"count",l:"Notes",num:true,f:x=>h("span",null,h("span",{class:"bar",style:`width:${Math.max(4,x.count/maxc*60)}px;margin-right:6px`}),fmt(x.count))},
+    shareCol(total),...deltaCols(),
     {k:"days",l:"Status",f:x=>{const[c,tx]=status(x.days);return h("span",{class:"pill "+c},tx)}}],
     list,st,sk=>{grpSort[id]=[sk,st[0]===sk?-st[1]:(sk==="name"?1:-1)];renderGroup(id,rows,k,urlKey,empty)},empty));
 }
