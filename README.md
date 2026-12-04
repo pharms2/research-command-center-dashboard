@@ -18,9 +18,9 @@ Research Command Center for Bipsync Asset Owner: one static dashboard showing re
 ## Refresh
 Pull one year of notes, from 365 days ago through today, with the Asset Owner MCP `searchResearch` tool (the `search` block of `config.json` holds the settings):
 
-1. Set `type` to `NOTE`, `createdAt.greaterThan` to today minus 365 days (for example `2025-12-03T00:00:00Z`), `sortBy` to `CREATED_AT` descending, and `selectedFields` to the list in `config.json`. Do not request note content.
-2. Use `pageSize` 25. Pass each response's `endCursor` as `cursor` and repeat until `hasNextPage` is false. A year can take well over 30 pages (bulk imports put many notes on one day); 50 per page can fail with Bad Gateway.
-3. Save each page, unchanged, as `pages/p01.json`, `pages/p02.json`, and so on (git-ignored). Large responses are saved to a file by the tool; copy that file instead of retyping it.
+1. Set `type` to `{"in": ["NOTE"]}` (`equals` does not exclude imported Files), `createdAt.greaterThan` to today minus 365 days (for example `2025-12-03T00:00:00Z`), `sortBy` to `CREATED_AT` descending, `selectedFields` to the list in `config.json`, and `includeNoteContent` to `true` (the bodies feed the content themes and keep every page large enough to be saved to a file).
+2. Use `pageSize` 50 (the tool maximum; drop that page to 25 if it returns Bad Gateway). Pass each response's `endCursor` as `cursor` and repeat until `hasNextPage` is false. A year is about 29 pages (bulk imports put many notes on one day).
+3. Save each page, unchanged, as `pages/p01.json`, `pages/p02.json`, and so on (git-ignored). Large responses are saved to a file by the tool; copy that file instead of retyping it. Only the final, small page comes back inline: write it unchanged as JSON (the expiring `fileDownloadUrl` may be dropped), then check it parses, has the same item count as the response, and repeats no id from earlier pages.
 4. Build and, optionally, publish:
 
 ```bash
@@ -38,8 +38,8 @@ Open the HTML from disk. Note content is never requested, only titles, tags, aut
 
 The Themes panel and the Theme filter are derived from the **body text** of each note or file, not from the Topics field.
 
-1. Pull items and bodies in ONE pass: the same search (`type {"in":["NOTE"]}`, `createdAt.greaterThan` = today minus 365 days, cursor paging, `pageSize 50`, 25 on Bad Gateway) with `includeNoteContent: true` and the metadata `selectedFields`, saving each page as `pages/pNN.json`. Including bodies makes every page large enough for the tool to save it to disk (small pages come back inline and cannot be copied reliably). Bodies stay local: `content/` is git-ignored and only the resulting theme names reach the dashboard.
-2. `python3 build_dashboard.py "pages/*.json"` reads `content/*.json`, strips HTML and Bipsync boilerplate, and scores each body against the keyword taxonomy in `config.json` (`themes.taxonomy`). A theme is assigned when at least `min_terms` distinct terms match (`min_terms_short` for short bodies), keeping the top `max_per_item`.
-3. Tune the taxonomy in `config.json`. `python3 themes.py "content/*.json"` prints theme counts; add `--suggest` to list frequent terms the taxonomy does not cover yet.
+1. Pull items and bodies in ONE pass: the same search (`type {"in":["NOTE"]}`, `createdAt.greaterThan` = today minus 365 days, cursor paging, `pageSize 50`, 25 on Bad Gateway) with `includeNoteContent: true` and the metadata `selectedFields`, saving each page as `pages/pNN.json`. Including bodies makes every page large enough for the tool to save it to disk (small pages come back inline and cannot be copied reliably). Bodies stay local: `pages/` and `content/` are git-ignored and only the resulting theme names reach the dashboard.
+2. `python3 build_dashboard.py "pages/*.json"` reads the bodies from `pages/*.json` (and any older `content/*.json`), strips HTML and Bipsync boilerplate, and scores each body against the keyword taxonomy in `config.json` (`themes.taxonomy`). A theme is assigned when at least `min_terms` distinct terms match (`min_terms_short` for short bodies), keeping the top `max_per_item`.
+3. Tune the taxonomy in `config.json`. `python3 themes.py "pages/*.json"` prints theme counts; add `--suggest` to list frequent terms the taxonomy does not cover yet.
 
-Items with no matching body (or no `content/` files) simply have no theme.
+Items with no matching body (or no saved bodies) simply have no theme.
