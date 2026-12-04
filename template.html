@@ -104,6 +104,11 @@
 #rc .grp :is(th,td):nth-child(5){width:64px}
 #rc .grp :is(th,td):nth-child(n+6):nth-child(-n+8){width:84px}
 #rc .grp :is(th,td):nth-child(9){width:96px}
+#rc .ntip{position:fixed;z-index:50;max-width:420px;padding:16px 20px;border-radius:10px;background:var(--gray-900);color:var(--white,#fff);font:400 13px/20px var(--sans);box-shadow:0 6px 24px rgba(0,0,0,.25);pointer-events:none}
+#rc .ntip b{font-weight:600}
+#rc .ntip .t{font:600 14px/20px var(--sans);margin-bottom:6px}
+#rc .nlink{color:var(--link,#2563eb);text-decoration:none}
+#rc .nlink:hover,#rc .nlink:focus{text-decoration:underline}
 #rc .dlt{font-weight:500;white-space:nowrap}
 #rc .dlt.up{color:var(--bipsync-green-30d)}
 #rc .dlt.down{color:var(--error-red)}
@@ -338,10 +343,10 @@ const noteLink=r=>h("a",{href:r.url,target:"_blank",rel:"noopener"},r.title);
 
 // ---- shared per-group stats: first/last note, share of notes, % change vs the previous equal window (30/60/90 days)
 const WINS=[30,60,90];
-function newAcc(name){return{name,url:"",count:0,first:"",last:"",w:WINS.map(()=>[0,0])}}
+function newAcc(name){return{name,url:"",count:0,first:"",last:"",fr:null,lr:null,w:WINS.map(()=>[0,0])}}
 function addAcc(x,r){x.count++;
   if(r.date>DATA.asOf)return;
-  if(!x.first||r.date<x.first)x.first=r.date;if(r.date>x.last)x.last=r.date;
+  if(!x.first||r.date<x.first){x.first=r.date;x.fr=r}if(!x.last||r.date>x.last){x.last=r.date;x.lr=r}
   const a=daysAgo(r.date);WINS.forEach((n,i)=>{if(a<n)x.w[i][0]++;else if(a<2*n)x.w[i][1]++})}
 function finishAcc(x){return{...x,share:x.count,days:x.last?daysAgo(x.last):9999,age:x.first?daysAgo(x.first):-1,
   ...Object.fromEntries(WINS.map((n,i)=>["d"+n,x.w[i][1]?(x.w[i][0]-x.w[i][1])/x.w[i][1]:(x.w[i][0]?Infinity:null)]))}}
@@ -349,9 +354,21 @@ const dltCell=(v,cur,prev,n)=>{const t=`Last ${n}d: ${cur} notes \u00b7 previous
   if(v===null)return h("span",{class:"dlt flat",title:t},"\u2013");
   if(v===Infinity)return h("span",{class:"dlt up",title:t},"new");
   const p=Math.round(v*100);return h("span",{class:"dlt "+(p>0?"up":p<0?"down":"flat"),title:t},(p>0?"+":"")+p+"%")};
-const statCols=(list,total)=>[
-  {k:"age",l:"First note",f:x=>h("span",{class:"nw"},x.first||"\u2013")},
-  {k:"days",l:"Last note",f:x=>h("span",{class:"nw"},x.last?x.last+" ("+x.days+"d)":"Upcoming only")}];
+// ---- hover card with the attributes of a note
+let tipEl=null;
+const longDate=d=>new Date(d+"T00:00:00").toLocaleDateString("en-US",{weekday:"short",year:"numeric",month:"long",day:"numeric"});
+function noteTip(r){const rows=[["Effective Date",longDate(r.date)],["Type",r.types.join(", ")],["Sub Type",r.subTypes.join(", ")],["Manager",r.managers.join(", ")],["Fund",r.funds.join(", ")],
+  ["Asset Class",r.assetClasses.join(", ")],["Author",r.author],["Review",r.review],["Themes",r.themes.join(", ")]].filter(x=>x[1]);
+  return h("div",{class:"ntip",role:"tooltip"},h("div",{class:"t"},r.title),rows.map(([k,v])=>h("div",null,h("b",null,k+": "),v)))}
+function showTip(ev,r){hideTip();const root=$("rc")||document.body;tipEl=noteTip(r);tipEl.style.visibility="hidden";root.append(tipEl);
+  const b=ev.currentTarget.getBoundingClientRect(),w=tipEl.offsetWidth,ht=tipEl.offsetHeight;
+  let top=b.bottom+8;if(top+ht>innerHeight-8)top=Math.max(8,b.top-ht-8);
+  tipEl.style.left=Math.max(8,Math.min(b.left,innerWidth-w-8))+"px";tipEl.style.top=top+"px";tipEl.style.visibility=""}
+function hideTip(){if(tipEl){tipEl.remove();tipEl=null}}
+const noteDateLink=(r,date)=>r?h("a",{class:"nlink",href:r.url,target:"_blank",rel:"noopener","aria-label":r.title+" ("+date+")",onmouseenter:e=>showTip(e,r),onmouseleave:hideTip,onfocus:e=>showTip(e,r),onblur:hideTip},date):date;
+const statCols=()=>[
+  {k:"age",l:"First note",f:x=>h("span",{class:"nw"},x.first?noteDateLink(x.fr,x.first):"\u2013")},
+  {k:"days",l:"Last note",f:x=>h("span",{class:"nw"},x.last?[noteDateLink(x.lr,x.last)," ("+x.days+"d)"]:"Upcoming only")}];
 const shareCol=total=>({k:"share",l:"Share",num:true,f:x=>total?(x.count/total*100).toFixed(x.count/total<.1?1:0)+"%":"\u2013"});
 const deltaCols=()=>WINS.map((n,i)=>({k:"d"+n,l:"\u0394 "+n+"d",num:true,f:x=>dltCell(x["d"+n],x.w[i][0],x.w[i][1],n)}));
 const sortNum=(av,bv)=>(av===null?-Infinity:av)-(bv===null?-Infinity:bv)||0;
