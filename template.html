@@ -30,7 +30,8 @@
 #rc h1{margin:0;font:700 26px/32px var(--display);letter-spacing:-.01em}
 #rc #stamp{color:var(--gray-200);font-size:12px;line-height:15px;letter-spacing:.02em}
 #rc .shell{display:flex;align-items:flex-start;max-width:1900px;margin:0 auto;position:relative}
-#rc .side{flex:none;width:340px;box-sizing:border-box;padding:24px 0 24px 24px;position:sticky;top:var(--stick-top,0);max-height:100vh;overflow-y:auto;transition:width .2s ease,padding .2s ease}
+/* the pane scrolls with the page (no inner scrollbar, so the wheel never gets caught); only its handle stays in view */
+#rc .side{flex:none;width:340px;box-sizing:border-box;padding:24px 0 24px 24px;transition:width .2s ease,padding .2s ease}
 #rc .side.closed{width:0;padding-left:0;padding-right:0;overflow:hidden;visibility:hidden}
 #rc .side .fgroup{margin-bottom:0}
 #rc .side .filters{grid-template-columns:1fr;gap:12px}
