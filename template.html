@@ -452,8 +452,12 @@ function renderTable(rows){
 }
 
 const TABS=[["overview","Overview"],["coverage","Manager coverage"],["themes","Themes"],["assets","Asset classes"],["authors","Authors"],["queue","Attention queue"]];
+// after switching tabs, bring the top of the new panel back into view just under the sticky tab bar (only scrolls up, never down)
+function revealPanel(){const bar=$("tabs"),panel=$("tab-"+state.tab);if(!bar||!panel)return;
+  const stick=parseFloat(getComputedStyle(bar).top)||0,gap=16,top=panel.getBoundingClientRect().top-(stick+bar.offsetHeight+gap);
+  if(top<0){const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollBy({top,behavior:calm?"auto":"smooth"})}}
 function renderTabs(){
-  $("tabs").replaceChildren(...TABS.map(([id,l])=>h("button",{type:"button",class:"tab",role:"tab","aria-selected":String(state.tab===id),"aria-controls":"tab-"+id,onclick:()=>{state.tab=id;try{history.replaceState(null,"","#"+id)}catch(e){}render()}},l)));
+  $("tabs").replaceChildren(...TABS.map(([id,l])=>h("button",{type:"button",class:"tab",role:"tab","aria-selected":String(state.tab===id),"aria-controls":"tab-"+id,onclick:()=>{state.tab=id;try{history.replaceState(null,"","#"+id)}catch(e){}render();revealPanel()}},l)));
   for(const[id]of TABS)$("tab-"+id).hidden=state.tab!==id;
 }
 function render(){
