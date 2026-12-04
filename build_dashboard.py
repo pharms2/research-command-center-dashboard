@@ -38,10 +38,12 @@ def load_items(paths: list[str]) -> list[dict]:
 
 
 def refs(value) -> list[dict]:
-    return [{"id": x.get("id", ""), "name": x["name"]} for x in (value or []) if isinstance(x, dict) and x.get("name")]
+    return [{"id": x.get("id", ""), "name": x["name"], "url": x.get("webUrl") or ""}
+            for x in (value or []) if isinstance(x, dict) and x.get("name")]
 
 
-def normalize(items: list[dict], cfg: dict) -> tuple[list[dict], dict]:
+def normalize(items: list[dict], cfg: dict, themes: dict[str, list[str]] | None = None) -> tuple[list[dict], dict]:
+    themes = themes or {}
     open_reviews = set(cfg.get("review", {}).get("open", ["Pending"]))
     seen: set[str] = set()
     rows: list[dict] = []
@@ -65,14 +67,20 @@ def normalize(items: list[dict], cfg: dict) -> tuple[list[dict], dict]:
             "title": it.get("title") or "(untitled)",
             "url": it.get("webUrl") or cfg["note_url"].replace("{id}", it["id"]),
             "date": date[:10],
+            "created": (it.get("createdAt") or "")[:10] or date[:10],
             "updated": (it.get("updatedAt") or "")[:10],
             "author": author.get("name") or "Unknown",
             "types": types or ["Untyped"],
             "subTypes": it.get("noteSubType") or [],
             "managers": [m["name"] for m in refs(it.get("noteManagers"))],
+            "managerUrls": [m["url"] for m in refs(it.get("noteManagers"))],
             "funds": [f["name"] for f in refs(it.get("noteFunds"))],
+            "fundUrls": [f["url"] for f in refs(it.get("noteFunds"))],
             "assetClasses": [a["name"] for a in refs(it.get("noteAssetClasses"))],
+            "assetClassUrls": [a["url"] for a in refs(it.get("noteAssetClasses"))],
             "topics": [t["name"] for t in refs(it.get("noteTopics"))],
+            "topicUrls": [t["url"] for t in refs(it.get("noteTopics"))],
+            "themes": themes.get(it["id"], []),
             "review": review,
             "reviewOpen": review in open_reviews,
             "untagged": not (it.get("noteManagers") or it.get("noteFunds") or it.get("noteAssetClasses")),
@@ -86,17 +94,33 @@ def main() -> int:
     ap.add_argument("inputs", nargs="+", help="searchResearch result files (globs allowed)")
     ap.add_argument("-o", "--output", default=None, help="default: build.output in config.json")
     ap.add_argument("--config", default=str(HERE / "config.json"))
+    ap.add_argument("--days", type=int, default=None, help="only keep notes dated within this many days before --as-of (default: build.window_days in config.json; 0 = all)")
     ap.add_argument("--as-of", default=None, help="YYYY-MM-DD used for recency and staleness (default: today, New York)")
     args = ap.parse_args()
 
     cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
-    rows, skipped = normalize(load_items(args.inputs), cfg)
+    themes: dict[str, list[str]] = {}
+    tcfg = cfg.get("themes")
+    if tcfg:
+        import themes as th
+        globs = tcfg["content_glob"]
+        globs = [globs] if isinstance(globs, str) else globs
+        contents = th.load_content([str(HERE / g) for g in globs])
+        themes = th.tag_all(contents, tcfg)
+        print(f"  content themes: {len(contents)} bodies read, {sum(1 for v in themes.values() if v)} tagged")
+    rows, skipped = normalize(load_items(args.inputs), cfg, themes)
+    now = dt.datetime.now(ZoneInfo("America/New_York"))
+    as_of = args.as_of or now.strftime("%Y-%m-%d")
+    days = cfg["build"].get("window_days", 0) if args.days is None else args.days
+    if days:
+        cutoff = (dt.date.fromisoformat(as_of) - dt.timedelta(days=days)).isoformat()
+        before = len(rows)
+        rows = [r for r in rows if r["date"] >= cutoff]  # future-dated notes (upcoming meetings) are kept
+        skipped["outside_window"] = before - len(rows)
     if not rows:
         print("No usable notes found in the input.", file=sys.stderr)
         return 1
 
-    now = dt.datetime.now(ZoneInfo("America/New_York"))
-    as_of = args.as_of or now.strftime("%Y-%m-%d")
     data = {
         "generatedAt": dt.datetime.now().isoformat(timespec="seconds"),
         "generatedLabel": now.strftime("Data as of %b %-d, %Y %-I:%M %p %Z"),
