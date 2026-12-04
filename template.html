@@ -55,7 +55,7 @@
 #rc .card .lbl{font:500 14px/18px var(--sans);letter-spacing:.015em;color:var(--ink2)}
 #rc .card .val{font:700 30px/32px var(--display);letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;margin:4px 0}
 #rc .card .sub{color:var(--ink2);font-size:12px;line-height:15px;letter-spacing:.02em}
-#rc .tabs{display:flex;gap:4px;border-bottom:1px solid var(--gray-300);margin-bottom:24px;overflow-x:auto}
+#rc .tabs{display:flex;gap:4px;border-bottom:1px solid var(--gray-300);margin-bottom:24px;overflow-x:auto;position:sticky;top:var(--stick-top,0);z-index:20;background:var(--panel,#fff);box-shadow:0 2px 6px rgba(0,0,0,.08)}
 #rc .tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 16px;margin-bottom:-1px;font:500 14px/20px var(--sans);color:var(--ink2);cursor:pointer;white-space:nowrap}
 #rc .tab:hover{color:var(--ink)}
 #rc .tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--bipsync-green-30d)}
@@ -96,10 +96,25 @@
 #rc .fbtn{flex:none;background:none;border:1px solid var(--gray-300);border-radius:4px;padding:0 8px;margin-left:0;font:500 12px/15px var(--sans);color:var(--gray-700)}
 #rc .fbtn.on{background:var(--bipsync-green-90l,#E6F6EF);border-color:var(--bipsync-green);color:var(--gray-900)}
 #rc .fbtn:hover{color:var(--ink);border-color:var(--gray-500);background:var(--gray-50)}
-#rc .grp table{table-layout:fixed;width:100%}
-#rc .grp :is(th,td):nth-child(2){width:200px}
+#rc .grp{overflow-x:auto}
+#rc .grp table{table-layout:fixed;width:100%;min-width:1020px}
+#rc .grp :is(th,td):nth-child(2){width:100px}
 #rc .grp :is(th,td):nth-child(3){width:150px}
-#rc .grp :is(th,td):nth-child(4){width:110px}
+#rc .grp :is(th,td):nth-child(4){width:130px}
+#rc .grp :is(th,td):nth-child(5){width:64px}
+#rc .grp :is(th,td):nth-child(n+6):nth-child(-n+8){width:84px}
+#rc .grp :is(th,td):nth-child(9){width:96px}
+#rc .ntip{position:fixed;z-index:50;max-width:420px;padding:16px 20px;border-radius:10px;background:var(--gray-900);color:var(--white,#fff);font:400 13px/20px var(--sans);box-shadow:0 6px 24px rgba(0,0,0,.25);pointer-events:none}
+#rc .ntip b{font-weight:600}
+#rc .ntip .t{font:600 14px/20px var(--sans);margin-bottom:6px}
+#rc .nlink{color:var(--link,#2563eb);text-decoration:none}
+#rc .nlink:hover,#rc .nlink:focus{text-decoration:underline}
+#rc th .sub{display:block;font:400 11px/14px var(--sans);letter-spacing:.01em;text-transform:none;color:var(--ink2);white-space:nowrap}
+#rc th.num .sub{text-align:right}
+#rc .dlt{font-weight:500;white-space:nowrap}
+#rc .dlt.up{color:var(--bipsync-green-30d)}
+#rc .dlt.down{color:var(--error-red)}
+#rc .dlt.flat{color:var(--ink2);font-weight:400}
 #rc .cap{color:var(--ink2);font-size:12px;padding:0 24px 16px}
 #rc .bar{display:inline-block;height:8px;border-radius:4px;background:var(--bipsync-green-30d);vertical-align:middle}
 </style>
@@ -317,8 +332,9 @@ function renderThemes(rows){
 // ---- sortable table helper
 function mkTable(cols,rows,sortKey,onSort,empty){
   if(!rows.length)return h("div",{class:"empty"},empty);
-  return h("table",null,h("thead",null,h("tr",null,cols.map(c=>h("th",{class:c.num?"num":"","aria-sort":sortKey&&sortKey[0]===c.k?(sortKey[1]>0?"ascending":"descending"):false},
-    onSort&&c.k?h("button",{type:"button",onclick:()=>onSort(c.k)},c.l+(sortKey&&sortKey[0]===c.k?(sortKey[1]>0?" ▲":" ▼"):"")):c.l)))),
+  return h("table",null,h("thead",null,h("tr",null,cols.map(c=>h("th",{class:c.num?"num":"",title:c.d||false,"aria-sort":sortKey&&sortKey[0]===c.k?(sortKey[1]>0?"ascending":"descending"):false},
+    onSort&&c.k?h("button",{type:"button",onclick:()=>onSort(c.k)},c.l+(sortKey&&sortKey[0]===c.k?(sortKey[1]>0?" ▲":" ▼"):"")):c.l,
+    c.sub?h("span",{class:"sub"},c.sub):null)))),
     h("tbody",null,rows.map(r=>h("tr",null,cols.map(c=>h("td",{class:c.num?"num":""},c.f(r)))))));
 }
 const LIST_MAX=3; // table cells show the first few links, one per line; the rest are summarised as "+N more" (full list on hover)
@@ -328,22 +344,55 @@ const recLink=(name,url)=>url?h("a",{href:url,target:"_blank",rel:"noopener"},na
 const filterBtn=(k,name)=>{const on=state.sel[k]===name;return h("button",{type:"button",class:"fbtn"+(on?" on":""),"aria-pressed":String(on),title:(on?"Remove filter: ":"Filter this page to ")+name,"aria-label":(on?"Remove filter ":"Filter this page to ")+name,onclick:()=>{if(state.sel[k]===name)delete state.sel[k];else state.sel[k]=name;state.page=0;render()}},on?"Filtered \u2713":"Filter")};
 const noteLink=r=>h("a",{href:r.url,target:"_blank",rel:"noopener"},r.title);
 
+// ---- shared per-group stats: first/last note, share of notes, % change vs the previous equal window (30/60/90 days)
+const WINS=[30,60,90];
+function newAcc(name){return{name,url:"",count:0,first:"",last:"",fr:null,lr:null,w:WINS.map(()=>[0,0])}}
+function addAcc(x,r){x.count++;
+  if(r.date>DATA.asOf)return;
+  if(!x.first||r.date<x.first){x.first=r.date;x.fr=r}if(!x.last||r.date>x.last){x.last=r.date;x.lr=r}
+  const a=daysAgo(r.date);WINS.forEach((n,i)=>{if(a<n)x.w[i][0]++;else if(a<2*n)x.w[i][1]++})}
+function finishAcc(x){return{...x,share:x.count,days:x.last?daysAgo(x.last):9999,age:x.first?daysAgo(x.first):-1,
+  ...Object.fromEntries(WINS.map((n,i)=>["d"+n,x.w[i][1]?(x.w[i][0]-x.w[i][1])/x.w[i][1]:(x.w[i][0]?Infinity:null)]))}}
+const dltCell=(v,cur,prev,n)=>{const t=`Last ${n}d: ${cur} notes \u00b7 previous ${n}d: ${prev}`;
+  if(v===null)return h("span",{class:"dlt flat",title:t},"\u2013");
+  if(v===Infinity)return h("span",{class:"dlt up",title:t},"new");
+  const p=Math.round(v*100);return h("span",{class:"dlt "+(p>0?"up":p<0?"down":"flat"),title:t},(p>0?"+":"")+p+"%")};
+// ---- hover card with the attributes of a note
+let tipEl=null;
+const longDate=d=>new Date(d+"T00:00:00").toLocaleDateString("en-US",{weekday:"short",year:"numeric",month:"long",day:"numeric"});
+function noteTip(r){const rows=[["Effective Date",longDate(r.date)],["Type",r.types.join(", ")],["Sub Type",r.subTypes.join(", ")],["Manager",r.managers.join(", ")],["Fund",r.funds.join(", ")],
+  ["Asset Class",r.assetClasses.join(", ")],["Author",r.author],["Review",r.review],["Themes",r.themes.join(", ")]].filter(x=>x[1]);
+  return h("div",{class:"ntip",role:"tooltip"},h("div",{class:"t"},r.title),rows.map(([k,v])=>h("div",null,h("b",null,k+": "),v)))}
+function showTip(ev,r){hideTip();const root=$("rc")||document.body;tipEl=noteTip(r);tipEl.style.visibility="hidden";root.append(tipEl);
+  const b=ev.currentTarget.getBoundingClientRect(),w=tipEl.offsetWidth,ht=tipEl.offsetHeight;
+  let top=b.bottom+8;if(top+ht>innerHeight-8)top=Math.max(8,b.top-ht-8);
+  tipEl.style.left=Math.max(8,Math.min(b.left,innerWidth-w-8))+"px";tipEl.style.top=top+"px";tipEl.style.visibility=""}
+function hideTip(){if(tipEl){tipEl.remove();tipEl=null}}
+const noteDateLink=(r,date)=>r?h("a",{class:"nlink",href:r.url,target:"_blank",rel:"noopener","aria-label":r.title+" ("+date+")",onmouseenter:e=>showTip(e,r),onmouseleave:hideTip,onfocus:e=>showTip(e,r),onblur:hideTip},date):date;
+const statCols=()=>[
+  {k:"age",l:"First note",sub:"earliest in view",d:"Effective date of the earliest note in the current filter. Click the date to open it.",f:x=>h("span",{class:"nw"},x.first?noteDateLink(x.fr,x.first):"\u2013")},
+  {k:"days",l:"Last note",sub:"days since",d:"Effective date of the most recent note up to today, with days elapsed since. Upcoming-dated notes are ignored. Click the date to open it.",f:x=>h("span",{class:"nw"},x.last?[noteDateLink(x.lr,x.last)," ("+x.days+"d)"]:"Upcoming only")}];
+const shareCol=total=>({k:"share",l:"Share",sub:"of total",d:"This row\u2019s notes as a percentage of all notes in the current table. Notes can carry several values, so shares may add up to more than 100%.",num:true,f:x=>total?(x.count/total*100).toFixed(x.count/total<.1?1:0)+"%":"\u2013"});
+const deltaCols=()=>WINS.map((n,i)=>({k:"d"+n,l:"\u0394 "+n+"d",sub:"vs prior "+n+"d",d:"Change in note count: the last "+n+" days compared with the "+n+" days before that (days "+(n+1)+"\u2013"+2*n+" ago). \u201cnew\u201d = no notes in the earlier window; \u2013 = none in either. Hover a value for the raw counts.",num:true,f:x=>dltCell(x["d"+n],x.w[i][0],x.w[i][1],n)}));
+const sortNum=(av,bv)=>(av===null?-Infinity:av)-(bv===null?-Infinity:bv)||0;
+
 // ---- manager coverage
 let covSort=["days",-1];
 function renderCoverage(rows){
   const m=new Map();
-  for(const r of rows)for(const n of r.managers){const x=m.get(n)||{name:n,url:"",count:0,last:"",recent:0};
+  for(const r of rows)for(const n of r.managers){const x=m.get(n)||newAcc(n);
     if(!x.url)x.url=r.managerUrls[r.managers.indexOf(n)]||"";
-    x.count++;if(r.date<=DATA.asOf){if(r.date>x.last)x.last=r.date;if(daysAgo(r.date)<=DATA.recentDays)x.recent++}m.set(n,x)}
-  const list=[...m.values()].map(x=>({...x,days:x.last?daysAgo(x.last):9999}));
-  list.sort((a,b)=>{const[k,d]=covSort;const av=a[k],bv=b[k];return(typeof av==="string"?av.localeCompare(bv):av-bv)*d});
+    addAcc(x,r);m.set(n,x)}
+  const list=[...m.values()].map(finishAcc);
+  list.sort((a,b)=>{const[k,d]=covSort;const av=a[k],bv=b[k];return(typeof av==="string"?av.localeCompare(bv):sortNum(av,bv))*d||b.count-a.count});
   const status=d=>d>DATA.staleDays?["bad","Stale"]:d>DATA.coolingDays?["warn","Cooling"]:["ok","Active"];
-  $("covnote").textContent=`Cooling >${DATA.coolingDays}d · Stale >${DATA.staleDays}d since last note`;
-  const maxc=Math.max(1,...list.map(x=>x.count));
-  $("coverage").replaceChildren(mkTable([
+  $("covnote").textContent=`Cooling >${DATA.coolingDays}d \u00b7 Stale >${DATA.staleDays}d since last note \u00b7 \u0394 = notes in the last N days vs the previous N days`;
+  const maxc=Math.max(1,...list.map(x=>x.count));const total=rows.filter(r=>r.managers.length).length;
+  $("coverage").classList.add("grp");$("coverage").replaceChildren(mkTable([
     {k:"name",l:"Manager",f:x=>h("span",{class:"namecell"},h("span",{class:"nm"},recLink(x.name,x.url)),filterBtn("managers",x.name))},
-    {k:"days",l:"Last note",f:x=>h("span",{class:"nw"},x.last?x.last+" ("+x.days+"d)":"Upcoming only")},
-    {k:"count",l:"Notes",num:true,f:x=>h("span",null,h("span",{class:"bar",style:`width:${Math.max(4,x.count/maxc*60)}px;margin-right:6px`}),x.count)},
+    ...statCols(),
+    {k:"count",l:"Notes",sub:"total in view",d:"Number of notes in the current filter, all dates.",num:true,f:x=>h("span",null,h("span",{class:"bar",style:`width:${Math.max(4,x.count/maxc*60)}px;margin-right:6px`}),x.count)},
+    shareCol(total),...deltaCols(),
     {k:"days",l:"Status",f:x=>{const[c,t]=status(x.days);return h("span",{class:"pill "+c},t)}}],
     list,covSort,k=>{covSort=[k,covSort[0]===k?-covSort[1]:(k==="name"?1:-1)];renderCoverage(rows)},"No managers in view."));
 }
@@ -362,18 +411,19 @@ function renderQueue(rows){
 const grpSort={};
 function renderGroup(id,rows,k,urlKey,empty){
   const m=new Map();
-  for(const r of rows)vals(r,k).forEach((n,i)=>{const x=m.get(n)||{name:n,url:"",count:0,last:""};
+  for(const r of rows)vals(r,k).forEach((n,i)=>{const x=m.get(n)||newAcc(n);
     if(!x.url&&urlKey&&r[urlKey])x.url=r[urlKey][i]||"";
-    x.count++;if(r.date<=DATA.asOf&&r.date>x.last)x.last=r.date;m.set(n,x)});
-  const list=[...m.values()].map(x=>({...x,days:x.last?daysAgo(x.last):9999}));
+    addAcc(x,r);m.set(n,x)});
+  const list=[...m.values()].map(finishAcc);
   const st=grpSort[id]||(grpSort[id]=["count",-1]);
-  list.sort((a,b)=>{const[sk,d]=st;const av=a[sk],bv=b[sk];return(typeof av==="string"?av.localeCompare(bv):av-bv)*d||b.count-a.count});
+  list.sort((a,b)=>{const[sk,d]=st;const av=a[sk],bv=b[sk];return(typeof av==="string"?av.localeCompare(bv):sortNum(av,bv))*d||b.count-a.count});
   const status=d=>d>DATA.staleDays?["bad","Stale"]:d>DATA.coolingDays?["warn","Cooling"]:["ok","Active"];
-  const maxc=Math.max(1,...list.map(x=>x.count));
+  const maxc=Math.max(1,...list.map(x=>x.count));const total=rows.length;
   $(id).classList.add("grp");$(id).replaceChildren(mkTable([
     {k:"name",l:"Name",f:x=>h("span",{class:"namecell"},h("span",{class:"nm"},x.url?recLink(x.name,x.url):x.name),filterBtn(k,x.name))},
-    {k:"days",l:"Last note",f:x=>h("span",{class:"nw"},x.last?x.last+" ("+x.days+"d)":"Upcoming only")},
-    {k:"count",l:"Notes",num:true,f:x=>h("span",null,h("span",{class:"bar",style:`width:${Math.max(4,x.count/maxc*60)}px;margin-right:6px`}),fmt(x.count))},
+    ...statCols(),
+    {k:"count",l:"Notes",sub:"total in view",d:"Number of notes in the current filter, all dates.",num:true,f:x=>h("span",null,h("span",{class:"bar",style:`width:${Math.max(4,x.count/maxc*60)}px;margin-right:6px`}),fmt(x.count))},
+    shareCol(total),...deltaCols(),
     {k:"days",l:"Status",f:x=>{const[c,tx]=status(x.days);return h("span",{class:"pill "+c},tx)}}],
     list,st,sk=>{grpSort[id]=[sk,st[0]===sk?-st[1]:(sk==="name"?1:-1)];renderGroup(id,rows,k,urlKey,empty)},empty));
 }
@@ -402,8 +452,12 @@ function renderTable(rows){
 }
 
 const TABS=[["overview","Overview"],["coverage","Manager coverage"],["themes","Themes"],["assets","Asset classes"],["authors","Authors"],["queue","Attention queue"]];
+// after switching tabs, bring the top of the new panel back into view just under the sticky tab bar (only scrolls up, never down)
+function revealPanel(){const bar=$("tabs"),panel=$("tab-"+state.tab);if(!bar||!panel)return;
+  const stick=parseFloat(getComputedStyle(bar).top)||0,gap=16,top=panel.getBoundingClientRect().top-(stick+bar.offsetHeight+gap);
+  if(top<0){const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollBy({top,behavior:calm?"auto":"smooth"})}}
 function renderTabs(){
-  $("tabs").replaceChildren(...TABS.map(([id,l])=>h("button",{type:"button",class:"tab",role:"tab","aria-selected":String(state.tab===id),"aria-controls":"tab-"+id,onclick:()=>{state.tab=id;try{history.replaceState(null,"","#"+id)}catch(e){}render()}},l)));
+  $("tabs").replaceChildren(...TABS.map(([id,l])=>h("button",{type:"button",class:"tab",role:"tab","aria-selected":String(state.tab===id),"aria-controls":"tab-"+id,onclick:()=>{state.tab=id;try{history.replaceState(null,"","#"+id)}catch(e){}render();revealPanel()}},l)));
   for(const[id]of TABS)$("tab-"+id).hidden=state.tab!==id;
 }
 function render(){
