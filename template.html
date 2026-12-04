@@ -26,12 +26,14 @@
 }
 #rc *{box-sizing:border-box}
 #rc{margin:0;background:var(--bg);color:var(--ink);font:400 14px/18px var(--sans);letter-spacing:.015em;min-height:100vh}
-#rc header{max-width:1900px;margin:0 auto;padding:24px 32px 0;display:flex;align-items:flex-end;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+#rc header{padding:0 0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+#rc .hright{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#rc .hright .btn{display:inline-flex;align-items:center;gap:8px;padding:6px 12px}
 #rc .titles{min-width:0}
 #rc .subline{margin-top:4px;color:var(--ink2);font-size:13px;line-height:16px;letter-spacing:.015em}
 #rc h1{margin:0;font:700 26px/32px var(--display);letter-spacing:-.01em;color:var(--ink)}
 #rc #stamp{color:var(--ink2);font-size:12px;line-height:15px;letter-spacing:.02em}
-#rc .shell{display:flex;align-items:flex-start;max-width:1900px;margin:0 auto;position:relative}
+#rc .shell{display:flex;align-items:flex-start;position:relative}
 /* the pane scrolls with the page (no inner scrollbar, so the wheel never gets caught); only its handle stays in view */
 #rc .side{flex:none;width:var(--sidew);box-sizing:border-box;padding:24px 0 24px 24px;transition:width .2s ease,padding .2s ease}
 #rc .side.closed{width:0;padding-left:0;padding-right:0;overflow:hidden;visibility:hidden}
@@ -54,12 +56,13 @@
 #rc .sidehandle{position:sticky;top:max(24px,calc(50vh - 40px));flex:none;width:0;z-index:30;align-self:flex-start}
 #rc .sidetab{position:absolute;left:0;top:0;width:24px;min-height:64px;padding:0;border:1px solid var(--gray-300);border-left:0;border-radius:0 10px 10px 0;background:var(--panel);box-shadow:var(--light-shadow);color:var(--gray-700);font:500 18px/20px var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 #rc .sidetab:hover{color:var(--ink);background:var(--gray-50)}
-#rc .sidetab .stxt{display:none}
+#rc .sidetab .stxt,#rc .sidetab .sbadge{display:none}
 #rc .sbadge{background:var(--bipsync-green);color:var(--gray-900);border-radius:999px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;font:600 11px/16px var(--sans);text-align:center}
 #rc main{flex:1;min-width:0;padding:24px 32px 40px}
+#rc .side.closed~main{padding-left:48px} /* clear of the tab that sits on the left edge */
 @media (max-width:900px){
   #rc .shell{display:flex;flex-direction:column;align-items:stretch}
-  #rc .sidehandle{order:-1}
+  #rc .sidehandle{display:none} /* the Show/Hide filters button in the header does the job on small screens */
   #rc .sidegrip{display:none}
   #rc .side{width:auto;position:static;max-height:none;padding:16px 16px 0}
   #rc .side.closed{display:none}
@@ -194,7 +197,6 @@
 </head>
 <body style="margin:0">
 <div id="rc">
-<header><div class="titles"><h1>Research Command Center</h1><div class="subline" id="subline"></div></div><div id="stamp"></div></header>
 <div class="shell" id="shell">
 <aside class="side" id="side" aria-label="Filters">
   <section class="fgroup">
@@ -215,6 +217,7 @@
 <div class="sidegrip" id="sidegrip" role="separator" aria-orientation="vertical" aria-label="Resize filters: drag, or use the left and right arrow keys" tabindex="0"></div>
 <div class="sidehandle"><button type="button" class="sidetab" id="sidetab" aria-controls="side" aria-expanded="true" title="Collapse filters" aria-label="Collapse filters"><span class="chev" aria-hidden="true">&lsaquo;</span><span class="stxt">Filters</span><span class="sbadge" id="sbadge" hidden></span></button></div>
 <main>
+<header><div class="titles"><h1>Research Command Center</h1><div class="subline" id="subline"></div></div><div class="hright"><button type="button" class="btn" id="filtbtn" aria-controls="side" aria-expanded="true">Hide filters<span class="sbadge" id="hbadge" hidden></span></button><div id="stamp"></div></div></header>
 
 
   <div class="cards" id="cards"></div>
@@ -608,7 +611,7 @@ function renderTabs(){
 }
 function renderChips(){const c=$("chips");c.replaceChildren();
   const nAct=Object.values(state.sel).filter(Boolean).length+(state.from||state.to?1:0)+(state.q?1:0)+(chartDated()?1:0),bd=$("sbadge");
-  bd.hidden=!nAct;bd.textContent=nAct;$("fcount").textContent=nAct?nAct+(nAct===1?" filter":" filters")+" applied":"No filters applied";
+  bd.hidden=!nAct;bd.textContent=nAct;const hb=$("hbadge");hb.hidden=!nAct;hb.textContent=nAct;$("fcount").textContent=nAct?nAct+(nAct===1?" filter":" filters")+" applied":"No filters applied";
   if(chartDated())c.append(h("button",{type:"button",class:"chip",title:"Remove the chart period filter","aria-label":"Remove chart period filter: created "+state.clabel,
     onclick:()=>{state.cfrom=state.cto=state.clabel="";state.page=0;render()}},"Created: "+state.clabel+" \u00d7"))}
 const RANGE=(()=>{const c=ROWS.map(r=>r.created).filter(Boolean).sort();const f=d=>new Date(d+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});return c.length?f(c[0])+" \u2013 "+f(c[c.length-1]):""})();
@@ -634,7 +637,7 @@ $("to").onchange=e=>{state.to=e.target.value;state.page=0;render()};
 $("q").oninput=e=>{state.q=e.target.value;state.page=0;render()};
 $("prev").onclick=()=>{state.page--;render()};$("next").onclick=()=>{state.page++;render()};
 // ---- collapsible, resizable filter pane (left). Drag the edge (or the tab) to resize; drag it narrow to collapse, drag the tab out to expand; click the tab to toggle.
-const side=$("side"),stab=$("sidetab"),grip=$("sidegrip"),shell=$("shell"),MINW=260,MAXW=560,SNAP=140;
+const side=$("side"),fb=$("filtbtn"),stab=$("sidetab"),grip=$("sidegrip"),shell=$("shell"),MINW=260,MAXW=560,SNAP=140;
 let sideW=340,suppress=false;
 try{const v=+localStorage.getItem("rcc-filters-w");if(v>=MINW&&v<=MAXW)sideW=v}catch(e){}
 const applyW=w=>{shell.style.setProperty("--sidew",w+"px");grip.setAttribute("aria-valuenow",String(Math.round(w)))};
@@ -642,6 +645,7 @@ applyW(sideW);grip.setAttribute("aria-valuemin",String(MINW));grip.setAttribute(
 const narrow=()=>!!(window.matchMedia&&matchMedia("(max-width:900px)").matches);
 function setSide(open,persist,instant){side.classList.toggle("closed",!open);if(!open)side.setAttribute("inert","");else side.removeAttribute("inert");
   stab.setAttribute("aria-expanded",String(open));const t=open?"Collapse filters":"Expand filters";stab.title=t;stab.setAttribute("aria-label",t);
+  fb.setAttribute("aria-expanded",String(open));fb.firstChild.nodeValue=open?"Hide filters":"Show filters";
   stab.querySelector(".chev").textContent=open?"\u2039":"\u203a";
   if(persist){try{localStorage.setItem("rcc-filters-open",open?"1":"0")}catch(e){}}
   setTimeout(render,instant?0:230)} // charts are measured at draw time, so draw again once the width has settled
@@ -664,12 +668,13 @@ function startDrag(ev,el){
 grip.addEventListener("pointerdown",e=>startDrag(e,grip));
 stab.addEventListener("pointerdown",e=>startDrag(e,stab));
 stab.onclick=()=>{if(suppress)return;setSide(side.classList.contains("closed"),true)};
+fb.onclick=()=>setSide(side.classList.contains("closed"),true);
 grip.addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();sideW=Math.max(MINW,Math.min(MAXW,sideW+(e.key==="ArrowRight"?24:-24)));applyW(sideW);try{localStorage.setItem("rcc-filters-w",String(sideW))}catch(x){}setTimeout(render,0)}
   else if(e.key==="Enter"||e.key===" "){e.preventDefault();setSide(false,true)}});
 let pref=null;try{pref=localStorage.getItem("rcc-filters-open")}catch(e){}
 if(pref==null&&narrow())pref="0"; // phones start collapsed
-if(pref==="0"){side.classList.add("closed");side.setAttribute("inert","");stab.setAttribute("aria-expanded","false");stab.title="Expand filters";stab.setAttribute("aria-label","Expand filters");stab.querySelector(".chev").textContent="\u203a"}
+if(pref==="0"){fb.setAttribute("aria-expanded","false");fb.firstChild.nodeValue="Show filters";side.classList.add("closed");side.setAttribute("inert","");stab.setAttribute("aria-expanded","false");stab.title="Expand filters";stab.setAttribute("aria-label","Expand filters");stab.querySelector(".chev").textContent="\u203a"}
 $("reset").onclick=()=>{state.sel={};state.from=state.to=state.cfrom=state.cto=state.clabel=state.q="";state.page=0;$("from").value=$("to").value=$("q").value="";render()};
 // the host app may run this script again when you navigate back: drop the previous run's listener so renders are not duplicated
 let rz;if(window.__rccResize)removeEventListener("resize",window.__rccResize);
