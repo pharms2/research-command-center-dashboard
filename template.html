@@ -109,6 +109,8 @@
 #rc .ntip .t{font:600 14px/20px var(--sans);margin-bottom:6px}
 #rc .nlink{color:var(--link,#2563eb);text-decoration:none}
 #rc .nlink:hover,#rc .nlink:focus{text-decoration:underline}
+#rc th .sub{display:block;font:400 11px/14px var(--sans);letter-spacing:.01em;text-transform:none;color:var(--ink2);white-space:nowrap}
+#rc th.num .sub{text-align:right}
 #rc .dlt{font-weight:500;white-space:nowrap}
 #rc .dlt.up{color:var(--bipsync-green-30d)}
 #rc .dlt.down{color:var(--error-red)}
@@ -330,8 +332,9 @@ function renderThemes(rows){
 // ---- sortable table helper
 function mkTable(cols,rows,sortKey,onSort,empty){
   if(!rows.length)return h("div",{class:"empty"},empty);
-  return h("table",null,h("thead",null,h("tr",null,cols.map(c=>h("th",{class:c.num?"num":"","aria-sort":sortKey&&sortKey[0]===c.k?(sortKey[1]>0?"ascending":"descending"):false},
-    onSort&&c.k?h("button",{type:"button",onclick:()=>onSort(c.k)},c.l+(sortKey&&sortKey[0]===c.k?(sortKey[1]>0?" ▲":" ▼"):"")):c.l)))),
+  return h("table",null,h("thead",null,h("tr",null,cols.map(c=>h("th",{class:c.num?"num":"",title:c.d||false,"aria-sort":sortKey&&sortKey[0]===c.k?(sortKey[1]>0?"ascending":"descending"):false},
+    onSort&&c.k?h("button",{type:"button",onclick:()=>onSort(c.k)},c.l+(sortKey&&sortKey[0]===c.k?(sortKey[1]>0?" ▲":" ▼"):"")):c.l,
+    c.sub?h("span",{class:"sub"},c.sub):null)))),
     h("tbody",null,rows.map(r=>h("tr",null,cols.map(c=>h("td",{class:c.num?"num":""},c.f(r)))))));
 }
 const LIST_MAX=3; // table cells show the first few links, one per line; the rest are summarised as "+N more" (full list on hover)
@@ -367,10 +370,10 @@ function showTip(ev,r){hideTip();const root=$("rc")||document.body;tipEl=noteTip
 function hideTip(){if(tipEl){tipEl.remove();tipEl=null}}
 const noteDateLink=(r,date)=>r?h("a",{class:"nlink",href:r.url,target:"_blank",rel:"noopener","aria-label":r.title+" ("+date+")",onmouseenter:e=>showTip(e,r),onmouseleave:hideTip,onfocus:e=>showTip(e,r),onblur:hideTip},date):date;
 const statCols=()=>[
-  {k:"age",l:"First note",f:x=>h("span",{class:"nw"},x.first?noteDateLink(x.fr,x.first):"\u2013")},
-  {k:"days",l:"Last note",f:x=>h("span",{class:"nw"},x.last?[noteDateLink(x.lr,x.last)," ("+x.days+"d)"]:"Upcoming only")}];
-const shareCol=total=>({k:"share",l:"Share",num:true,f:x=>total?(x.count/total*100).toFixed(x.count/total<.1?1:0)+"%":"\u2013"});
-const deltaCols=()=>WINS.map((n,i)=>({k:"d"+n,l:"\u0394 "+n+"d",num:true,f:x=>dltCell(x["d"+n],x.w[i][0],x.w[i][1],n)}));
+  {k:"age",l:"First note",sub:"earliest in view",d:"Effective date of the earliest note in the current filter. Click the date to open it.",f:x=>h("span",{class:"nw"},x.first?noteDateLink(x.fr,x.first):"\u2013")},
+  {k:"days",l:"Last note",sub:"days since",d:"Effective date of the most recent note up to today, with days elapsed since. Upcoming-dated notes are ignored. Click the date to open it.",f:x=>h("span",{class:"nw"},x.last?[noteDateLink(x.lr,x.last)," ("+x.days+"d)"]:"Upcoming only")}];
+const shareCol=total=>({k:"share",l:"Share",sub:"of total",d:"This row\u2019s notes as a percentage of all notes in the current table. Notes can carry several values, so shares may add up to more than 100%.",num:true,f:x=>total?(x.count/total*100).toFixed(x.count/total<.1?1:0)+"%":"\u2013"});
+const deltaCols=()=>WINS.map((n,i)=>({k:"d"+n,l:"\u0394 "+n+"d",sub:"vs prior "+n+"d",d:"Change in note count: the last "+n+" days compared with the "+n+" days before that (days "+(n+1)+"\u2013"+2*n+" ago). \u201cnew\u201d = no notes in the earlier window; \u2013 = none in either. Hover a value for the raw counts.",num:true,f:x=>dltCell(x["d"+n],x.w[i][0],x.w[i][1],n)}));
 const sortNum=(av,bv)=>(av===null?-Infinity:av)-(bv===null?-Infinity:bv)||0;
 
 // ---- manager coverage
@@ -388,7 +391,7 @@ function renderCoverage(rows){
   $("coverage").classList.add("grp");$("coverage").replaceChildren(mkTable([
     {k:"name",l:"Manager",f:x=>h("span",{class:"namecell"},h("span",{class:"nm"},recLink(x.name,x.url)),filterBtn("managers",x.name))},
     ...statCols(),
-    {k:"count",l:"Notes",num:true,f:x=>h("span",null,h("span",{class:"bar",style:`width:${Math.max(4,x.count/maxc*60)}px;margin-right:6px`}),x.count)},
+    {k:"count",l:"Notes",sub:"total in view",d:"Number of notes in the current filter, all dates.",num:true,f:x=>h("span",null,h("span",{class:"bar",style:`width:${Math.max(4,x.count/maxc*60)}px;margin-right:6px`}),x.count)},
     shareCol(total),...deltaCols(),
     {k:"days",l:"Status",f:x=>{const[c,t]=status(x.days);return h("span",{class:"pill "+c},t)}}],
     list,covSort,k=>{covSort=[k,covSort[0]===k?-covSort[1]:(k==="name"?1:-1)];renderCoverage(rows)},"No managers in view."));
@@ -419,7 +422,7 @@ function renderGroup(id,rows,k,urlKey,empty){
   $(id).classList.add("grp");$(id).replaceChildren(mkTable([
     {k:"name",l:"Name",f:x=>h("span",{class:"namecell"},h("span",{class:"nm"},x.url?recLink(x.name,x.url):x.name),filterBtn(k,x.name))},
     ...statCols(),
-    {k:"count",l:"Notes",num:true,f:x=>h("span",null,h("span",{class:"bar",style:`width:${Math.max(4,x.count/maxc*60)}px;margin-right:6px`}),fmt(x.count))},
+    {k:"count",l:"Notes",sub:"total in view",d:"Number of notes in the current filter, all dates.",num:true,f:x=>h("span",null,h("span",{class:"bar",style:`width:${Math.max(4,x.count/maxc*60)}px;margin-right:6px`}),fmt(x.count))},
     shareCol(total),...deltaCols(),
     {k:"days",l:"Status",f:x=>{const[c,tx]=status(x.days);return h("span",{class:"pill "+c},tx)}}],
     list,st,sk=>{grpSort[id]=[sk,st[0]===sk?-st[1]:(sk==="name"?1:-1)];renderGroup(id,rows,k,urlKey,empty)},empty));
