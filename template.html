@@ -52,8 +52,6 @@
 #rc .btn[aria-pressed=true]{background:var(--gray-900);color:var(--white);border-color:var(--gray-900)}
 #rc .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
 #rc .card{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;background:var(--panel);border-radius:4px;border:0;border-left:4px solid var(--c);padding:16px;box-shadow:var(--light-shadow);text-align:left;width:100%}
-#rc button.card{cursor:pointer;font:inherit}
-#rc button.card:hover{background:var(--gray-50)}
 #rc .card .lbl{font:500 14px/18px var(--sans);letter-spacing:.015em;color:var(--ink2)}
 #rc .card .val{font:700 30px/32px var(--display);letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;margin:4px 0}
 #rc .card .sub{color:var(--ink2);font-size:12px;line-height:15px;letter-spacing:.02em}
@@ -203,7 +201,7 @@ $("stamp").textContent=DATA.generatedLabel;
 
 // ---- filter state
 const DIMS=[["Note type","types"],["Sub type","subTypes"],["Manager","managers"],["Fund","funds"],["Asset class","assetClasses"],["Author","author"],["Review","review"],["Theme","themes"]];
-const state={sel:{},from:"",to:"",q:"",group:"month",sort:["date",-1],page:0,quick:null,tab:"overview"};
+const state={sel:{},from:"",to:"",q:"",group:"month",sort:["date",-1],page:0,tab:"overview"};
 const vals=(r,k)=>{const v=r[k];return Array.isArray(v)?v:[v||"None"]};
 function applyFilters(skip){
   return ROWS.filter(r=>{
@@ -211,9 +209,6 @@ function applyFilters(skip){
     if(state.from&&r.date<state.from)return false;
     if(state.to&&r.date>state.to)return false;
     if(state.q&&!r.title.toLowerCase().includes(state.q.toLowerCase()))return false;
-    if(state.quick==="open"&&!r.reviewOpen)return false;
-    if(state.quick==="untagged"&&!r.untagged)return false;
-    if(state.quick==="recent"&&(r.date>DATA.asOf||daysAgo(r.date)>DATA.recentDays))return false;
     return true});
 }
 function buildFilters(){
@@ -242,15 +237,14 @@ function renderCards(rows){
   const stale=[...mgrs.values()].filter(d=>daysAgo(d)>DATA.staleDays).length;
   const recent=rows.filter(r=>r.date<=DATA.asOf&&daysAgo(r.date)<=DATA.recentDays).length;
   const open=rows.filter(r=>r.reviewOpen).length, untagged=rows.filter(r=>r.untagged).length;
-  const card=(cls,lbl,val,sub,quick)=>h(quick?"button":"div",quick?{class:"card",type:"button","aria-pressed":String(state.quick===quick),style:"--c:var(--"+cls+")",
-    onclick:()=>{state.quick=state.quick===quick?null:quick;state.page=0;render()}}:{class:"card",style:"--c:var(--"+cls+")"},
+  const card=(cls,lbl,val,sub)=>h("div",{class:"card",style:"--c:var(--"+cls+")"},
     h("div",{class:"lbl"},lbl),h("div",{class:"val"},fmt(val)),h("div",{class:"sub"},sub));
   $("cards").replaceChildren(
     card("c1","Notes in view",rows.length,"matching current filters"),
-    card("c2","Last "+DATA.recentDays+" days",recent,"click to filter","recent"),
+    card("c2","Last "+DATA.recentDays+" days",recent,"recent activity"),
     card("c3","Managers covered",mgrs.size,stale+" stale (>"+DATA.staleDays+"d)"),
-    card("warn","Open reviews",open,"pending, click to filter","open"),
-    card("bad","Untagged notes",untagged,"no manager, fund or asset class","untagged"));
+    card("warn","Open reviews",open,"pending review"),
+    card("bad","Untagged notes",untagged,"no manager, fund or asset class"));
 }
 
 // ---- stacked bar chart (inline SVG)
@@ -432,7 +426,7 @@ $("from").onchange=e=>{state.from=e.target.value;state.page=0;render()};
 $("to").onchange=e=>{state.to=e.target.value;state.page=0;render()};
 $("q").oninput=e=>{state.q=e.target.value;state.page=0;render()};
 $("prev").onclick=()=>{state.page--;render()};$("next").onclick=()=>{state.page++;render()};
-$("reset").onclick=()=>{state.sel={};state.from=state.to=state.q="";state.quick=null;state.page=0;$("from").value=$("to").value=$("q").value="";render()};
+$("reset").onclick=()=>{state.sel={};state.from=state.to=state.q="";state.page=0;$("from").value=$("to").value=$("q").value="";render()};
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(render,150)});
 try{const h0=location.hash.slice(1);if(TABS.some(x=>x[0]===h0))state.tab=h0}catch(e){}
 render();
