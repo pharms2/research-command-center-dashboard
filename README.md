@@ -38,7 +38,7 @@ Open the HTML from disk. Note content is never requested, only titles, tags, aut
 
 The Themes panel and the Theme filter are derived from the **body text** of each note or file, not from the Topics field.
 
-1. Pull bodies with the same search (`type {"in":["NOTE"]}`, `createdAt.greaterThan` = today minus 365 days, `pageSize 25`, cursor paging) plus `includeNoteContent: true`, and save each page as `content/cNN.json`. Bodies stay local: `content/` is git-ignored and only the resulting theme names reach the dashboard.
+1. Pull items and bodies in ONE pass: the same search (`type {"in":["NOTE"]}`, `createdAt.greaterThan` = today minus 365 days, cursor paging, `pageSize 50`, 25 on Bad Gateway) with `includeNoteContent: true` and the metadata `selectedFields`, saving each page as `pages/pNN.json`. Including bodies makes every page large enough for the tool to save it to disk (small pages come back inline and cannot be copied reliably). Bodies stay local: `content/` is git-ignored and only the resulting theme names reach the dashboard.
 2. `python3 build_dashboard.py "pages/*.json"` reads `content/*.json`, strips HTML and Bipsync boilerplate, and scores each body against the keyword taxonomy in `config.json` (`themes.taxonomy`). A theme is assigned when at least `min_terms` distinct terms match (`min_terms_short` for short bodies), keeping the top `max_per_item`.
 3. Tune the taxonomy in `config.json`. `python3 themes.py "content/*.json"` prints theme counts; add `--suggest` to list frequent terms the taxonomy does not cover yet.
 

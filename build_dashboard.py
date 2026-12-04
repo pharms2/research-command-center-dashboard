@@ -102,7 +102,9 @@ def main() -> int:
     tcfg = cfg.get("themes")
     if tcfg:
         import themes as th
-        contents = th.load_content([str(HERE / tcfg["content_glob"])])
+        globs = tcfg["content_glob"]
+        globs = [globs] if isinstance(globs, str) else globs
+        contents = th.load_content([str(HERE / g) for g in globs])
         themes = th.tag_all(contents, tcfg)
         print(f"  content themes: {len(contents)} bodies read, {sum(1 for v in themes.values() if v)} tagged")
     rows, skipped = normalize(load_items(args.inputs), cfg, themes)

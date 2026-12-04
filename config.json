@@ -83,8 +83,11 @@
     "output": "output/research-command-center.html"
   },
   "themes": {
-    "_comment": "Content-based themes. Each theme is a list of regex terms (word-bounded, case-insensitive) matched against the cleaned note/file body. A theme is assigned when >= min_terms distinct terms match (min_terms_short for bodies under short_text_chars). Edit freely; run `python3 themes.py \"content/*.json\" --suggest` to see frequent uncovered terms.",
-    "content_glob": "content/*.json",
+    "_comment": "Content-based themes. Each theme is a list of regex terms (word-bounded, case-insensitive) matched against the cleaned note/file body. A theme is assigned when >= min_terms distinct terms match (min_terms_short for bodies under short_text_chars). Bodies are read from any saved searchResearch page that includes note content (pages/*.json, or content/*.json from the older two-pass pull). Edit freely; run `python3 themes.py \"content/*.json\" --suggest` to see frequent uncovered terms.",
+    "content_glob": [
+      "pages/*.json",
+      "content/*.json"
+    ],
     "max_per_item": 2,
     "min_terms": 3,
     "min_terms_short": 1,
