@@ -55,7 +55,7 @@
 #rc .card .lbl{font:500 14px/18px var(--sans);letter-spacing:.015em;color:var(--ink2)}
 #rc .card .val{font:700 30px/32px var(--display);letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;margin:4px 0}
 #rc .card .sub{color:var(--ink2);font-size:12px;line-height:15px;letter-spacing:.02em}
-#rc .tabs{display:flex;gap:4px;border-bottom:1px solid var(--gray-300);margin-bottom:24px;overflow-x:auto}
+#rc .tabs{display:flex;gap:4px;border-bottom:1px solid var(--gray-300);margin-bottom:24px;overflow-x:auto;position:sticky;top:var(--stick-top,0);z-index:20;background:var(--panel,#fff);box-shadow:0 2px 6px rgba(0,0,0,.08)}
 #rc .tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 16px;margin-bottom:-1px;font:500 14px/20px var(--sans);color:var(--ink2);cursor:pointer;white-space:nowrap}
 #rc .tab:hover{color:var(--ink)}
 #rc .tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--bipsync-green-30d)}
