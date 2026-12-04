@@ -67,6 +67,7 @@ def normalize(items: list[dict], cfg: dict, themes: dict[str, list[str]] | None 
             "title": it.get("title") or "(untitled)",
             "url": it.get("webUrl") or cfg["note_url"].replace("{id}", it["id"]),
             "date": date[:10],
+            "created": (it.get("createdAt") or "")[:10] or date[:10],
             "updated": (it.get("updatedAt") or "")[:10],
             "author": author.get("name") or "Unknown",
             "types": types or ["Untyped"],

@@ -111,6 +111,10 @@
 #rc .nlink:hover,#rc .nlink:focus{text-decoration:underline}
 #rc th .sub{display:block;font:400 11px/14px var(--sans);letter-spacing:.01em;text-transform:none;color:var(--ink2);white-space:nowrap}
 #rc th.num .sub{text-align:right}
+#rc .sub2{font:400 12px/16px var(--sans);color:var(--ink2);margin-left:8px;letter-spacing:.02em}
+#rc #chips{margin:0 auto 0 12px}
+#rc .chip{background:var(--bipsync-green-90l,#E6F6EF);border:1px solid var(--bipsync-green);border-radius:999px;padding:2px 12px;font:500 12px/16px var(--sans);color:var(--gray-900);cursor:pointer}
+#rc .chip:hover{background:var(--gray-100)}
 #rc .hit{fill:transparent;cursor:pointer;outline:none}
 #rc .hit:hover,#rc .hit:focus-visible{fill:rgba(35,35,39,.06)}
 #rc .hit.sel{fill:rgba(0,168,107,.10)}
@@ -149,12 +153,12 @@
 <header><h1>Research Command Center</h1><div id="stamp"></div></header>
 <main>
   <section class="fgroup" aria-label="Filters">
-    <div class="gh"><span class="gt">Filters</span><button class="link" id="reset" type="button">Reset All</button></div>
+    <div class="gh"><span class="gt">Filters</span><span id="chips"></span><button class="link" id="reset" type="button">Reset All</button></div>
     <div class="filters">
       <div class="fields" id="filters"></div>
       <div class="fields">
-        <div><label for="from">Date From</label><input type="date" id="from"></div>
-        <div><label for="to">Date To</label><input type="date" id="to"></div>
+        <div><label for="from">Effective Date From</label><input type="date" id="from"></div>
+        <div><label for="to">Effective Date To</label><input type="date" id="to"></div>
         <div class="wide"><label for="q">Search Titles</label><input type="search" id="q" placeholder="Keyword"></div>
       </div>
     </div>
@@ -166,7 +170,7 @@
 
   <div class="tabpanel" id="tab-overview" role="tabpanel">
   <div class="panel">
-    <div class="panel-h"><h2>Research Activity</h2>
+    <div class="panel-h"><h2>Research Activity <span class="sub2">by created date</span></h2>
       <div class="seg" role="group" aria-label="Group by">
         <button class="btn" data-g="week" type="button">Week</button>
         <button class="btn" data-g="month" type="button">Month</button>
@@ -176,7 +180,7 @@
   </div>
 
   <div class="panel">
-    <div class="panel-h"><h2>Research Volume Over Time</h2>
+    <div class="panel-h"><h2>Research Volume Over Time <span class="sub2">by created date</span></h2>
       <div class="seg" role="group" aria-label="Group by">
         <button class="btn" data-g="week" type="button">Week</button>
         <button class="btn" data-g="month" type="button">Month</button>
@@ -241,13 +245,15 @@ $("stamp").textContent=DATA.generatedLabel;
 
 // ---- filter state
 const DIMS=[["Note Type","types"],["Sub Type","subTypes"],["Manager","managers"],["Fund","funds"],["Asset Class","assetClasses"],["Author","author"],["Review","review"],["Theme","themes"]];
-const state={sel:{},from:"",to:"",q:"",group:"month",sort:["date",-1],page:0,tab:"overview"};
+const state={sel:{},from:"",to:"",cfrom:"",cto:"",clabel:"",q:"",group:"month",sort:["date",-1],page:0,tab:"overview"};
 const vals=(r,k)=>{const v=r[k];return Array.isArray(v)?v:[v||"None"]};
 function applyFilters(skip,noDate){
   return ROWS.filter(r=>{
     for(const[,k]of DIMS){if(k===skip)continue;const s=state.sel[k];if(s&&!vals(r,k).includes(s))return false}
     if(!noDate&&state.from&&r.date<state.from)return false;
     if(!noDate&&state.to&&r.date>state.to)return false;
+    if(!noDate&&state.cfrom&&r.created<state.cfrom)return false; // set by clicking a chart period (created date)
+    if(!noDate&&state.cto&&r.created>state.cto)return false;
     if(state.q&&!r.title.toLowerCase().includes(state.q.toLowerCase()))return false;
     return true});
 }
@@ -297,8 +303,9 @@ function periodLabel(k,g){
   if(g==="month"){const[y,m]=k.split("-").map(Number);return new Date(Date.UTC(y,m-1,1)).toLocaleDateString("en-US",{month:"long",year:"numeric",timeZone:"UTC"})}
   if(g==="quarter"){const[y,q]=k.split("-Q");return"Q"+q+" "+y}
   return"Week of "+new Date(k+"T00:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})}
-const inRange=(r,g)=>r.date>=g.from&&r.date<=g.to;
-const periodOn=(k)=>{const g=bucketRange(k,state.group);return!!(state.from||state.to)&&g.from>=(state.from||"0000")&&g.to<=(state.to||"9999")};
+const inRange=(r,g)=>r.created>=g.from&&r.created<=g.to;
+const chartDated=()=>!!(state.cfrom||state.cto);
+const periodOn=(k)=>{const g=bucketRange(k,state.group);return chartDated()&&g.from>=(state.cfrom||"0000")&&g.to<=(state.cto||"9999")};
 let pop=null;
 function popKey(e){if(e.key==="Escape")closePop()}
 function popOutside(e){if(pop&&!pop.contains(e.target))closePop()}
@@ -314,7 +321,7 @@ function openPop(o){closePop();
     h("div",{class:"prow"},h("i",{style:"background:"+(o.color||"var(--c1)")}),h("b",null,"Date"),h("span",null," \u00b7 "+periodLabel(o.key,state.group))),
     radios,sum,
     h("div",{class:"pact"},
-      h("button",{type:"button",class:"pri",onclick:()=>{state.from=g.from;state.to=g.to;$("from").value=g.from;$("to").value=g.to;
+      h("button",{type:"button",class:"pri",onclick:()=>{state.cfrom=g.from;state.cto=g.to;state.clabel=periodLabel(o.key,state.group);
         if(o.types){state.sel.types=type==="Any"?undefined:type}state.page=0;render()}},"Apply Filter"),
       h("button",{type:"button",class:"cancel",onclick:closePop},"Cancel")));
   upd();(document.getElementById("rc")||document.body).append(pop);
@@ -331,7 +338,7 @@ const actv=(e,label,fn)=>{e.setAttribute("tabindex","0");e.setAttribute("role","
 function renderChart(rows){
   const types=counts(rows,"types").map(x=>x[0]);
   const byB=new Map();
-  for(const r of rows){const b=bucket(r.date,state.group);if(!byB.has(b))byB.set(b,{});for(const t of r.types)byB.get(b)[t]=(byB.get(b)[t]||0)+1}
+  for(const r of rows){const b=bucket(r.created,state.group);if(!byB.has(b))byB.set(b,{});for(const t of r.types)byB.get(b)[t]=(byB.get(b)[t]||0)+1}
   let keys=[...byB.keys()].sort();if(keys.length>26)keys=keys.slice(-26);
   const host=$("chart"),lg=$("legend");lg.replaceChildren();
   if(!keys.length){host.replaceChildren(h("div",{class:"empty"},"No notes match the current filters."));return}
@@ -349,7 +356,7 @@ function renderChart(rows){
     svg.append(actv(s("rect",{class:"hit"+(on?" sel":""),x:L+i*bw,y:T,width:bw,height:H-T-B}),"Filter to "+lbl,e=>openPop({ev:e,key:k,rows,types:present,type:selType&&present.includes(selType)?selType:"Any"})));
     types.forEach((t,ti)=>{const n=byB.get(k)[t]||0;if(!n)return;
       const fill=`var(${COLORS[ti%COLORS.length]})`;
-      const r=actv(s("rect",{class:"seg-bar",x,y:y(acc+n),width:w,height:y(acc)-y(acc+n),fill,stroke:"var(--white)","stroke-width":1,opacity:selType&&selType!==t?".3":(state.from||state.to)&&!on?".45":"1"}),`${lbl}, ${t}: ${n} notes. Filter`,e=>openPop({ev:e,key:k,rows,types:present,type:t,color:fill}));
+      const r=actv(s("rect",{class:"seg-bar",x,y:y(acc+n),width:w,height:y(acc)-y(acc+n),fill,stroke:"var(--white)","stroke-width":1,opacity:selType&&selType!==t?".3":chartDated()&&!on?".45":"1"}),`${lbl}, ${t}: ${n} notes. Filter`,e=>openPop({ev:e,key:k,rows,types:present,type:t,color:fill}));
       r.append(s("title",{},`${lbl} \u00b7 ${t}: ${n} (click to filter)`));svg.append(r);acc+=n});
     if(keys.length<=14||i%2===0){const tx=actv(s("text",{class:"xl"+(on?" sel":""),x:x+w/2,y:H-B+16,"text-anchor":"middle"},k.length>7?k.slice(5):k),"Filter to "+lbl,e=>openPop({ev:e,key:k,rows,types:present,type:selType&&present.includes(selType)?selType:"Any"}));svg.append(tx)}});
   host.replaceChildren(svg);
@@ -361,7 +368,7 @@ function renderChart(rows){
 // ---- research volume over time (line + moving average + cumulative)
 function renderVolume(rows){
   const g=state.group,byB=new Map();
-  for(const r of rows){if(r.date>DATA.asOf)continue;const b=bucket(r.date,g);byB.set(b,(byB.get(b)||0)+1)} // upcoming (future-dated) notes are not volume yet
+  for(const r of rows){const b=bucket(r.created,g);byB.set(b,(byB.get(b)||0)+1)}
   let keys=[...byB.keys()].sort();
   const host=$("volume");
   if(!keys.length){host.replaceChildren(h("div",{class:"empty"},"No notes match the current filters."));$("volkv").replaceChildren();return}
@@ -539,8 +546,11 @@ function renderTabs(){
   $("tabs").replaceChildren(...TABS.map(([id,l])=>h("button",{type:"button",class:"tab",role:"tab","aria-selected":String(state.tab===id),"aria-controls":"tab-"+id,onclick:()=>{state.tab=id;try{history.replaceState(null,"","#"+id)}catch(e){}render();revealPanel()}},l)));
   for(const[id]of TABS)$("tab-"+id).hidden=state.tab!==id;
 }
+function renderChips(){const c=$("chips");c.replaceChildren();
+  if(chartDated())c.append(h("button",{type:"button",class:"chip",title:"Remove the chart period filter","aria-label":"Remove chart period filter: created "+state.clabel,
+    onclick:()=>{state.cfrom=state.cto=state.clabel="";state.page=0;render()}},"Created: "+state.clabel+" \u00d7"))}
 function render(){
-  closePop();buildFilters();
+  closePop();buildFilters();renderChips();
   const rows=applyFilters();
   renderTabs();
   renderCards(rows);
@@ -559,7 +569,7 @@ $("from").onchange=e=>{state.from=e.target.value;state.page=0;render()};
 $("to").onchange=e=>{state.to=e.target.value;state.page=0;render()};
 $("q").oninput=e=>{state.q=e.target.value;state.page=0;render()};
 $("prev").onclick=()=>{state.page--;render()};$("next").onclick=()=>{state.page++;render()};
-$("reset").onclick=()=>{state.sel={};state.from=state.to=state.q="";state.page=0;$("from").value=$("to").value=$("q").value="";render()};
+$("reset").onclick=()=>{state.sel={};state.from=state.to=state.cfrom=state.cto=state.clabel=state.q="";state.page=0;$("from").value=$("to").value=$("q").value="";render()};
 // the host app may run this script again when you navigate back: drop the previous run's listener so renders are not duplicated
 let rz;if(window.__rccResize)removeEventListener("resize",window.__rccResize);
 window.__rccResize=()=>{clearTimeout(rz);rz=setTimeout(render,150)};addEventListener("resize",window.__rccResize);
