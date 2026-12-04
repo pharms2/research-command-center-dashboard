@@ -124,13 +124,13 @@
 <header><h1>Research Command Center</h1><div id="stamp"></div></header>
 <main>
   <section class="fgroup" aria-label="Filters">
-    <div class="gh"><span class="gt">Filters</span><button class="link" id="reset" type="button">Reset all</button></div>
+    <div class="gh"><span class="gt">Filters</span><button class="link" id="reset" type="button">Reset All</button></div>
     <div class="filters">
       <div class="fields" id="filters"></div>
       <div class="fields">
-        <div><label for="from">Date from</label><input type="date" id="from"></div>
-        <div><label for="to">Date to</label><input type="date" id="to"></div>
-        <div class="wide"><label for="q">Search titles</label><input type="search" id="q" placeholder="Keyword"></div>
+        <div><label for="from">Date From</label><input type="date" id="from"></div>
+        <div><label for="to">Date To</label><input type="date" id="to"></div>
+        <div class="wide"><label for="q">Search Titles</label><input type="search" id="q" placeholder="Keyword"></div>
       </div>
     </div>
   </section>
@@ -141,7 +141,7 @@
 
   <div class="tabpanel" id="tab-overview" role="tabpanel">
   <div class="panel">
-    <div class="panel-h"><h2>Research activity</h2>
+    <div class="panel-h"><h2>Research Activity</h2>
       <div class="seg" role="group" aria-label="Group by">
         <button class="btn" data-g="week" type="button">Week</button>
         <button class="btn" data-g="month" type="button">Month</button>
@@ -151,7 +151,7 @@
   </div>
 
   <div class="panel">
-    <div class="panel-h"><h2>Research volume over time</h2>
+    <div class="panel-h"><h2>Research Volume Over Time</h2>
       <div class="seg" role="group" aria-label="Group by">
         <button class="btn" data-g="week" type="button">Week</button>
         <button class="btn" data-g="month" type="button">Month</button>
@@ -165,7 +165,7 @@
 
   <div class="tabpanel" id="tab-coverage" role="tabpanel" hidden>
     <div class="panel">
-      <div class="panel-h"><h2>Manager coverage</h2><span id="covnote" style="color:var(--ink2);font-size:12px"></span></div>
+      <div class="panel-h"><h2>Manager Coverage</h2><span id="covnote" style="color:var(--ink2);font-size:12px"></span></div>
       <div class="scroll" id="coverage"></div>
     </div>
   </div>
@@ -175,7 +175,7 @@
   </div>
 
   <div class="tabpanel" id="tab-assets" role="tabpanel" hidden>
-    <div class="panel"><div class="panel-h"><h2>By asset class</h2></div><div class="panel-b" id="byac"></div></div>
+    <div class="panel"><div class="panel-h"><h2>By Asset Class</h2></div><div class="panel-b" id="byac"></div></div>
   </div>
 
   <div class="tabpanel" id="tab-authors" role="tabpanel" hidden>
@@ -184,7 +184,7 @@
 
   <div class="tabpanel" id="tab-queue" role="tabpanel" hidden>
     <div class="panel">
-      <div class="panel-h"><h2>Attention queue</h2><span style="color:var(--ink2);font-size:12px">Open reviews and untagged notes</span></div>
+      <div class="panel-h"><h2>Attention Queue</h2><span style="color:var(--ink2);font-size:12px">Open reviews and untagged notes</span></div>
       <div class="scroll" id="queue"></div>
     </div>
   </div>
@@ -215,7 +215,7 @@ const uniq=a=>[...new Set(a)];
 $("stamp").textContent=DATA.generatedLabel;
 
 // ---- filter state
-const DIMS=[["Note type","types"],["Sub type","subTypes"],["Manager","managers"],["Fund","funds"],["Asset class","assetClasses"],["Author","author"],["Review","review"],["Theme","themes"]];
+const DIMS=[["Note Type","types"],["Sub Type","subTypes"],["Manager","managers"],["Fund","funds"],["Asset Class","assetClasses"],["Author","author"],["Review","review"],["Theme","themes"]];
 const state={sel:{},from:"",to:"",q:"",group:"month",sort:["date",-1],page:0,tab:"overview"};
 const vals=(r,k)=>{const v=r[k];return Array.isArray(v)?v:[v||"None"]};
 function applyFilters(skip){
@@ -255,11 +255,11 @@ function renderCards(rows){
   const card=(cls,lbl,val,sub)=>h("div",{class:"card",style:"--c:var(--"+cls+")"},
     h("div",{class:"lbl"},lbl),h("div",{class:"val"},fmt(val)),h("div",{class:"sub"},sub));
   $("cards").replaceChildren(
-    card("c1","Notes in view",rows.length,"matching current filters"),
-    card("c2","Last "+DATA.recentDays+" days",recent,"recent activity"),
-    card("c3","Managers covered",mgrs.size,stale+" stale (>"+DATA.staleDays+"d)"),
-    card("warn","Open reviews",open,"pending review"),
-    card("bad","Untagged notes",untagged,"no manager, fund or asset class"));
+    card("c1","Notes in View",rows.length,"matching current filters"),
+    card("c2","Last "+DATA.recentDays+" Days",recent,"recent activity"),
+    card("c3","Managers Covered",mgrs.size,stale+" stale (>"+DATA.staleDays+"d)"),
+    card("warn","Open Reviews",open,"pending review"),
+    card("bad","Untagged Notes",untagged,"no manager, fund or asset class"));
 }
 
 // ---- stacked bar chart (inline SVG)
@@ -370,8 +370,8 @@ function showTip(ev,r){hideTip();const root=$("rc")||document.body;tipEl=noteTip
 function hideTip(){if(tipEl){tipEl.remove();tipEl=null}}
 const noteDateLink=(r,date)=>r?h("a",{class:"nlink",href:r.url,target:"_blank",rel:"noopener","aria-label":r.title+" ("+date+")",onmouseenter:e=>showTip(e,r),onmouseleave:hideTip,onfocus:e=>showTip(e,r),onblur:hideTip},date):date;
 const statCols=()=>[
-  {k:"age",l:"First note",sub:"earliest in view",d:"Effective date of the earliest note in the current filter. Click the date to open it.",f:x=>h("span",{class:"nw"},x.first?noteDateLink(x.fr,x.first):"\u2013")},
-  {k:"days",l:"Last note",sub:"days since",d:"Effective date of the most recent note up to today, with days elapsed since. Upcoming-dated notes are ignored. Click the date to open it.",f:x=>h("span",{class:"nw"},x.last?[noteDateLink(x.lr,x.last)," ("+x.days+"d)"]:"Upcoming only")}];
+  {k:"age",l:"First Note",sub:"earliest in view",d:"Effective date of the earliest note in the current filter. Click the date to open it.",f:x=>h("span",{class:"nw"},x.first?noteDateLink(x.fr,x.first):"\u2013")},
+  {k:"days",l:"Last Note",sub:"days since",d:"Effective date of the most recent note up to today, with days elapsed since. Upcoming-dated notes are ignored. Click the date to open it.",f:x=>h("span",{class:"nw"},x.last?[noteDateLink(x.lr,x.last)," ("+x.days+"d)"]:"Upcoming only")}];
 const shareCol=total=>({k:"share",l:"Share",sub:"of total",d:"This row\u2019s notes as a percentage of all notes in the current table. Notes can carry several values, so shares may add up to more than 100%.",num:true,f:x=>total?(x.count/total*100).toFixed(x.count/total<.1?1:0)+"%":"\u2013"});
 const deltaCols=()=>WINS.map((n,i)=>({k:"d"+n,l:"\u0394 "+n+"d",sub:"vs prior "+n+"d",d:"Change in note count: the last "+n+" days compared with the "+n+" days before that (days "+(n+1)+"\u2013"+2*n+" ago). \u201cnew\u201d = no notes in the earlier window; \u2013 = none in either. Hover a value for the raw counts.",num:true,f:x=>dltCell(x["d"+n],x.w[i][0],x.w[i][1],n)}));
 const sortNum=(av,bv)=>(av===null?-Infinity:av)-(bv===null?-Infinity:bv)||0;
@@ -439,23 +439,26 @@ function renderTable(rows){
   $("table").replaceChildren(mkTable([
     {k:"title",l:"Title",f:noteLink},{k:"date",l:"Date",f:r=>h("span",{class:"nw"},r.date)},{k:"types",l:"Type",f:r=>r.types.join(", ")},
     {k:"managers",l:"Managers",f:r=>tags(r.managers,r.managerUrls)},{k:"funds",l:"Funds",f:r=>tags(r.funds,r.fundUrls)},
-    {k:"assetClasses",l:"Asset class",f:r=>tags(r.assetClasses,r.assetClassUrls)},{k:"author",l:"Author",f:r=>r.author},{k:"review",l:"Review",f:r=>r.review||""}],
+    {k:"assetClasses",l:"Asset Class",f:r=>tags(r.assetClasses,r.assetClassUrls)},{k:"author",l:"Author",f:r=>r.author},{k:"review",l:"Review",f:r=>r.review||""}],
     slice,state.sort,c=>{state.sort=[c,state.sort[0]===c?-state.sort[1]:1];render()},"No notes match the current filters."));
   $("pg").textContent=`Page ${state.page+1} of ${pages}`;
   $("prev").disabled=state.page===0;$("next").disabled=state.page>=pages-1;
   $("csv").onclick=()=>{
     const cell=v=>{let s=Array.isArray(v)?v.join("; "):String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s; // neutralise spreadsheet formulas
       return '"'+s.replace(/"/g,'""')+'"'};
-    const cols=[["Title","title"],["Date","date"],["Type","types"],["Sub type","subTypes"],["Managers","managers"],["Funds","funds"],["Asset classes","assetClasses"],["Author","author"],["Review","review"],["URL","url"]];
+    const cols=[["Title","title"],["Date","date"],["Type","types"],["Sub Type","subTypes"],["Managers","managers"],["Funds","funds"],["Asset Classes","assetClasses"],["Author","author"],["Review","review"],["URL","url"]];
     const csv=[cols.map(c=>c[0]).join(",")].concat(sorted.map(r=>cols.map(c=>cell(r[c[1]])).join(","))).join("\r\n");
     const a=h("a",{href:URL.createObjectURL(new Blob([csv],{type:"text/csv"})),download:"research-notes.csv"});document.body.append(a);a.click();a.remove()};
 }
 
-const TABS=[["overview","Overview"],["coverage","Manager coverage"],["themes","Themes"],["assets","Asset classes"],["authors","Authors"],["queue","Attention queue"]];
+const TABS=[["overview","Overview"],["coverage","Manager Coverage"],["themes","Themes"],["assets","Asset Classes"],["authors","Authors"],["queue","Attention Queue"]];
 // after switching tabs, bring the top of the new panel back into view just under the sticky tab bar (only scrolls up, never down)
 function revealPanel(){const bar=$("tabs"),panel=$("tab-"+state.tab);if(!bar||!panel)return;
   const stick=parseFloat(getComputedStyle(bar).top)||0,gap=16,top=panel.getBoundingClientRect().top-(stick+bar.offsetHeight+gap);
-  if(top<0){const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollBy({top,behavior:calm?"auto":"smooth"})}}
+  const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,behavior=calm?"auto":"smooth";
+  if(top<0)window.scrollBy({top,behavior});
+  // inside a frame that is as tall as its content (e.g. App Engine) our own window never scrolls: ask the browser to scroll the tab bar into view in the parent instead
+  if(window.self!==window.top)bar.scrollIntoView({block:"start",behavior})}
 function renderTabs(){
   $("tabs").replaceChildren(...TABS.map(([id,l])=>h("button",{type:"button",class:"tab",role:"tab","aria-selected":String(state.tab===id),"aria-controls":"tab-"+id,onclick:()=>{state.tab=id;try{history.replaceState(null,"","#"+id)}catch(e){}render();revealPanel()}},l)));
   for(const[id]of TABS)$("tab-"+id).hidden=state.tab!==id;
